@@ -1,5 +1,7 @@
 services:
   frontend:
+    image: m0hamedsaad159/dsp-frontend:latest
+    pull_policy: always
     build:
       context: .
       dockerfile: Dockerfile
