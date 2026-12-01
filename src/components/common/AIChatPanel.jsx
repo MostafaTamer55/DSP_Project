@@ -158,6 +158,7 @@ const AIChatPanel = ({ onClose }) => {
   const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError] = useState(null);
   const [isSearching, setIsSearching] = useState(false);
+  const [statusMsg, setStatusMsg] = useState('');
   const [viewer, setViewer] = useState(null);
   const viewerRef = useRef(null);
   const navigate = useNavigate();
@@ -213,6 +214,7 @@ const AIChatPanel = ({ onClose }) => {
       setMessages((prev) => prev.map((m) => (m.id === replyId ? { ...m, text: replyText } : m)));
 
     try {
+      setStatusMsg('');
       setIsSearching(true);
       const question = history[history.length - 1].text;
       const sources = await findRelevantPages(question, { signal: controller.signal });
@@ -220,6 +222,8 @@ const AIChatPanel = ({ onClose }) => {
       setMessages((prev) => prev.map((m) => (m.id === replyId ? { ...m, sources } : m)));
       await streamGeminiReply(history, {
         onChunk: updateReply,
+        onStatus: (kind) =>
+          setStatusMsg(kind === 'busy' ? 'الموديل مشغول، بجرّب موديل تاني...' : 'بعيد المحاولة...'),
         signal: controller.signal,
         sources,
         loadImage: pageImageAsBase64,
@@ -232,6 +236,7 @@ const AIChatPanel = ({ onClose }) => {
       // Drop the reply bubble if nothing arrived (error or immediate stop).
       setMessages((prev) => prev.filter((m) => m.id !== replyId || m.text));
       setIsSearching(false);
+      setStatusMsg('');
       setIsStreaming(false);
       abortRef.current = null;
     }
@@ -370,7 +375,7 @@ const AIChatPanel = ({ onClose }) => {
         {lastIsEmptyReply && (
           <div className="flex items-center gap-2 text-xs text-[#6B8089] px-1" dir="rtl">
             <Loader2 className="w-4 h-4 animate-spin" />
-            <span>{isSearching ? 'بدوّر في المحاضرات والسكاشن...' : 'جارٍ التفكير...'}</span>
+            <span>{isSearching ? 'بدوّر في المحاضرات والسكاشن...' : statusMsg || 'جارٍ التفكير...'}</span>
           </div>
         )}
 

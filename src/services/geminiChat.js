@@ -10,16 +10,40 @@ import { GEMINI_API_BASE, geminiHeaders, isGeminiConfigured } from './geminiConf
 
 export { isGeminiConfigured };
 
-// Primary model first, then fallbacks used when a model is overloaded or unavailable.
+// Primary model first, then fallbacks. Fast "lite" models come first: on this account the
+// gemini-2.5 models return 404, and the bigger flash models think for a long time before the first
+// token (gemini-3.8-flash can exceed the server's 60 s proxy timeout).
 const MODELS = [
   ...new Set(
-    [import.meta.env.VITE_GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest']
+    [
+      import.meta.env.VITE_GEMINI_MODEL,
+      'gemini-3.5-flash-lite',
+      'gemini-flash-lite-latest',
+      'gemini-flash-latest',
+      'gemini-3.8-flash',
+    ]
       .map((m) => (m || '').trim())
       .filter(Boolean),
   ),
 ];
-const ATTEMPTS_PER_MODEL = 2;
-const BASE_BACKOFF_MS = 1000;
+// Give up on a model if it hasn't started answering within this time, and try the next one.
+const FIRST_CHUNK_TIMEOUT_MS = 25000;
+const RETRY_DELAY_MS = 700;
+// A model that answered "high demand" or quota-exceeded is tried last for this long.
+const BUSY_COOLDOWN_MS = 60000;
+
+// Remembered for the browser session: models that don't exist for this key (404), and models
+// that were recently busy, so later questions don't waste time on them.
+const unavailableModels = new Set();
+const busyUntil = new Map();
+
+const modelOrder = () => {
+  const now = Date.now();
+  const usable = MODELS.filter((m) => !unavailableModels.has(m));
+  const ready = usable.filter((m) => (busyUntil.get(m) || 0) <= now);
+  const busy = usable.filter((m) => (busyUntil.get(m) || 0) > now);
+  return [...ready, ...busy];
+};
 
 const MATERIAL_BASE = `${import.meta.env.BASE_URL}gemini-material/`;
 const INSTRUCTIONS_FILE = 'GEMINI_GEM_SYSTEM_INSTRUCTIONS.md';
@@ -104,7 +128,7 @@ const readError = async (res) => {
   return new GeminiError(message, res.status);
 };
 
-const MAX_IMAGES = 3;
+const MAX_IMAGES = 2;
 
 // The retrieved pages are attached to the newest user message only, so history stays small.
 const buildPagesContext = (sources) =>
@@ -143,16 +167,42 @@ const sleep = (ms, signal) =>
 async function streamOnce(model, body, { onChunk, signal }) {
   const headers = geminiHeaders();
 
-  let res;
-  try {
-    res = await fetch(
-      `${GEMINI_API_BASE}/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
-      { method: 'POST', headers, signal, body },
-    );
-  } catch (err) {
-    if (err.name === 'AbortError') throw err;
+  // Own controller so a model that is slow to start can be abandoned without stopping the chat.
+  const controller = new AbortController();
+  const onUserAbort = () => controller.abort();
+  if (signal?.aborted) controller.abort();
+  signal?.addEventListener('abort', onUserAbort, { once: true });
+  let timedOut = false;
+  let timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, FIRST_CHUNK_TIMEOUT_MS);
+  const clearTimer = () => {
+    clearTimeout(timer);
+    timer = null;
+  };
+  const rethrow = (err) => {
+    if (err.name === 'AbortError' && timedOut && !signal?.aborted) {
+      throw new GeminiError(`${model} took too long to respond`, 504);
+    }
+    if (err.name === 'AbortError' || err instanceof GeminiError) throw err;
     throw new GeminiError(err.message || 'Network error', 0);
+  };
+
+  try {
+    return await readStream();
+  } catch (err) {
+    return rethrow(err);
+  } finally {
+    clearTimer();
+    signal?.removeEventListener('abort', onUserAbort);
   }
+
+  async function readStream() {
+  const res = await fetch(
+    `${GEMINI_API_BASE}/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
+    { method: 'POST', headers, signal: controller.signal, body },
+  );
 
   if (!res.ok || !res.body) throw await readError(res);
 
@@ -177,6 +227,7 @@ async function streamOnce(model, body, { onChunk, signal }) {
     }
     const text = chunkText(payload);
     if (text) {
+      if (timer) clearTimer(); // answering: no time limit for the rest of the stream
       full += text;
       onChunk(full);
     }
@@ -194,17 +245,19 @@ async function streamOnce(model, body, { onChunk, signal }) {
   if (buffer) handleLine(buffer);
 
   return full;
+  }
 }
 
 /**
- * Streams a reply from Gemini, retrying transient errors (429/5xx) with exponential
- * backoff and falling back to the next model in MODELS when one stays unavailable.
+ * Streams a reply from Gemini. A model that is busy (429/503), missing (404) or slow to start
+ * (no text within FIRST_CHUNK_TIMEOUT_MS) is skipped in favour of the next one in MODELS.
+ * `onStatus('busy' | 'retry')` reports when the chat is switching models or retrying.
  * @param {{role: 'user'|'model', text: string}[]} messages full conversation, last item is the new user message
  * @param {{onChunk: (text: string) => void, signal?: AbortSignal, sources?: object[], loadImage?: (id: string, signal?: AbortSignal) => Promise<string>}} options
  *   `sources` are retrieved slide pages to ground the answer; `loadImage` returns a page image as base64.
  * @returns {Promise<string>} the full reply text
  */
-export async function streamGeminiReply(messages, { onChunk, signal, sources = [], loadImage }) {
+export async function streamGeminiReply(messages, { onChunk, onStatus, signal, sources = [], loadImage }) {
   if (!isGeminiConfigured()) {
     throw new GeminiError('Gemini is not configured (set VITE_GEMINI_API_KEY or VITE_GEMINI_PROXY_URL).', 401);
   }
@@ -235,10 +288,14 @@ export async function streamGeminiReply(messages, { onChunk, signal, sources = [
   });
 
   let lastError = null;
-  let delay = BASE_BACKOFF_MS;
+  const models = modelOrder();
+  if (!models.length) models.push(...MODELS); // everything 404'd earlier: try again
 
-  for (const model of MODELS) {
-    for (let attempt = 1; attempt <= ATTEMPTS_PER_MODEL; attempt += 1) {
+  for (let mi = 0; mi < models.length; mi += 1) {
+    const model = models[mi];
+    const hasNext = mi < models.length - 1;
+    // One quick retry for network errors / gateway timeouts; busy or missing models move on at once.
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
       let received = false;
       try {
         return await streamOnce(model, body, {
@@ -253,12 +310,19 @@ export async function streamGeminiReply(messages, { onChunk, signal, sources = [
         // A failure after text arrived can't be retried without duplicating the reply.
         if (received) throw err;
         lastError = err;
-        if (err.isModelUnavailable) break; // next model
-        if (!err.isTransient) throw err; // bad key, bad request, etc.
-        if (attempt < ATTEMPTS_PER_MODEL) {
-          await sleep(delay, signal);
-          delay *= 2;
+        if (err.isModelUnavailable) {
+          unavailableModels.add(model);
+          break;
         }
+        if (!err.isTransient) throw err; // bad key, bad request, etc.
+        const busy = err.status === 429 || err.status === 503 || err.status === 504;
+        if (busy) busyUntil.set(model, Date.now() + BUSY_COOLDOWN_MS);
+        if (busy || attempt === 2) {
+          if (hasNext) onStatus?.('busy');
+          break;
+        }
+        onStatus?.('retry');
+        await sleep(RETRY_DELAY_MS, signal);
       }
     }
   }

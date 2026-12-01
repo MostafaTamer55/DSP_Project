@@ -4,8 +4,10 @@
 # GEMINI_API_KEY (single key).
 #
 # Each key gets an internal nginx server on 127.0.0.1 that adds that key and forwards to Google.
-# An upstream group round-robins across them; when a key answers 429 (quota) or 5xx (overloaded)
-# nginx retries the same request with the next key and pauses the failing key for 30 seconds.
+# An upstream group round-robins across them; when a key answers 429 (quota exceeded for that
+# project) nginx retries the same request with the next key. 503 "high demand" is a per-model
+# condition that another key can't fix, so it goes straight back to the browser, which then tries
+# the next model. Keys are never marked unavailable: a busy model must not block other models.
 # Keys only ever exist inside the container; they are never sent to the browser.
 set -eu
 
@@ -43,7 +45,7 @@ fi
     i=0
     for key in $valid; do
         i=$((i + 1))
-        echo "    server 127.0.0.1:$((9100 + i)) max_fails=1 fail_timeout=30s;"
+        echo "    server 127.0.0.1:$((9100 + i)) max_fails=0;"
     done
     echo "}"
     i=0
@@ -77,9 +79,11 @@ proxy_set_header Cookie "";
 proxy_set_header Authorization "";
 proxy_set_header X-Forwarded-For "";
 proxy_set_header X-Real-IP "";
-# Try the next key when one is rate limited or failing (only before any response is streamed).
-proxy_next_upstream error timeout http_429 http_500 http_502 http_503 http_504 non_idempotent;
+# Try the next key when one is over quota (only before any response is streamed).
+proxy_next_upstream error http_429 non_idempotent;
 proxy_next_upstream_tries $count;
+proxy_next_upstream_timeout 20s;
+add_header X-Accel-Buffering no always;
 # Stream Server-Sent Events straight through to the browser.
 proxy_buffering off;
 proxy_cache off;
