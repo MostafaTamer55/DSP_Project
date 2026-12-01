@@ -1,50 +1,62 @@
-import React, { useState, useEffect } from 'react';
-import { Sparkles, ExternalLink, Bot } from 'lucide-react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import { Sparkles, Bot, Loader2, X } from 'lucide-react';
 import aiAgentPng from '../../assets/ai-agent.png';
 
-// Default fallback link to the user's custom DSP & Signals Gemini Gem
-export const DEFAULT_GEMINI_GEM_URL =
-  import.meta.env.VITE_GEMINI_GEM_URL ||
-  'https://gemini.google.com/gem/1kkxqyHvyP2Wc515PsxIUKoHxcoXFK_Ne?usp=sharing';
+// The chat panel (Markdown + KaTeX) is loaded on first open to keep the main bundle small.
+const AIChatPanel = lazy(() => import('./AIChatPanel'));
 
 export const AIAgentWidget = () => {
   const [showTooltip, setShowTooltip] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const [imgSrc, setImgSrc] = useState(aiAgentPng || '/ai-agent.png');
   const [imgError, setImgError] = useState(false);
-  const gemUrl =
-    (typeof window !== 'undefined' && localStorage.getItem('dsp_gemini_gem_url')) ||
-    DEFAULT_GEMINI_GEM_URL;
 
-  // Auto-hide tooltip after 6 seconds on initial load
+  const openChat = useCallback(() => {
+    setShowTooltip(false);
+    setIsOpen(true);
+  }, []);
+  const closeChat = useCallback(() => setIsOpen(false), []);
+  const toggleChat = () => {
+    setShowTooltip(false);
+    setIsOpen((v) => !v);
+  };
+
+  // Auto-hide tooltip after 6 seconds; other pages can open the chat via a window event.
   useEffect(() => {
     const timer = setTimeout(() => setShowTooltip(false), 6000);
-    const handleOpen = () => handleOpenGemini();
-    window.addEventListener('dsp_open_ai_agent', handleOpen);
+    window.addEventListener('dsp_open_ai_agent', openChat);
 
     return () => {
       clearTimeout(timer);
-      window.removeEventListener('dsp_open_ai_agent', handleOpen);
+      window.removeEventListener('dsp_open_ai_agent', openChat);
     };
-  }, []);
-
-  const handleOpenGemini = () => {
-    window.open(gemUrl, '_blank', 'noopener,noreferrer');
-  };
+  }, [openChat]);
 
   return (
+    <>
+    {isOpen && (
+      <Suspense
+        fallback={
+          <div className="fixed z-50 bottom-28 right-6 p-3 rounded-xl bg-white shadow-lg">
+            <Loader2 className="w-5 h-5 animate-spin text-[#15313C]" />
+          </div>
+        }
+      >
+        <AIChatPanel onClose={closeChat} />
+      </Suspense>
+    )}
     <aside
       aria-label="AI Study Assistant"
       className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex items-center select-none"
     >
       {/* Animated Tooltip Bubble on Hover / Initial View */}
-      {showTooltip && (
+      {showTooltip && !isOpen && (
         <div
-          onClick={handleOpenGemini}
+          onClick={openChat}
           className="hidden sm:flex items-center gap-2 bg-[#15313C] text-white px-3.5 py-1.5 rounded-full shadow-lg border border-[#CCEB74]/30 text-xs font-semibold mr-3 animate-fade-in cursor-pointer hover:bg-[#1b3d4a] transition-all"
         >
           <Sparkles className="w-3.5 h-3.5 text-[#CCEB74] shrink-0 animate-pulse" />
-          <span>تحدث مع المساعد الذكي (Gemini Gem)</span>
-          <ExternalLink className="w-3 h-3 text-[#CCEB74]/80 ml-0.5" />
+          <span>تحدث مع المساعد الذكي</span>
           <button
             type="button"
             onClick={(e) => {
@@ -59,16 +71,21 @@ export const AIAgentWidget = () => {
         </div>
       )}
 
-      {/* Floating Action Button with Robot Avatar - Directly opens Gemini Gem on click */}
+      {/* Floating Action Button with Robot Avatar - toggles the chat panel */}
       <button
         type="button"
-        onClick={handleOpenGemini}
+        onClick={toggleChat}
+        aria-expanded={isOpen}
         className="relative group p-1 bg-gradient-to-tr from-[#15313C] to-[#204958] rounded-2xl sm:rounded-3xl shadow-[0_10px_30px_rgba(21,49,60,0.3)] border-2 border-[#CCEB74] hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer"
-        title="فتح محادثة المساعد الذكي (Gemini Gem)"
+        title={isOpen ? 'إغلاق المحادثة' : 'فتح محادثة المساعد الذكي'}
       >
         {/* Avatar Image with Resilient Fallback */}
         <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl overflow-hidden bg-[#15313C] flex items-center justify-center">
-          {!imgError ? (
+          {isOpen ? (
+            <div className="w-full h-full flex items-center justify-center text-[#CCEB74]">
+              <X className="w-7 h-7" />
+            </div>
+          ) : !imgError ? (
             <img
               src={imgSrc}
               alt="AI Assistant"
@@ -95,6 +112,7 @@ export const AIAgentWidget = () => {
         </span>
       </button>
     </aside>
+    </>
   );
 };
 

@@ -1,0 +1,44 @@
+/* Minimal Markdown styles for AI tutor replies (no typography plugin in this project). */
+.ai-chat-md > :first-child { margin-top: 0; }
+.ai-chat-md > :last-child { margin-bottom: 0; }
+.ai-chat-md p,
+.ai-chat-md ul,
+.ai-chat-md ol,
+.ai-chat-md pre,
+.ai-chat-md table,
+.ai-chat-md blockquote { margin: 0.5rem 0; line-height: 1.65; }
+.ai-chat-md h1,
+.ai-chat-md h2,
+.ai-chat-md h3,
+.ai-chat-md h4 { font-weight: 700; margin: 0.75rem 0 0.35rem; line-height: 1.35; }
+.ai-chat-md h1 { font-size: 1.05rem; }
+.ai-chat-md h2 { font-size: 1rem; }
+.ai-chat-md h3,
+.ai-chat-md h4 { font-size: 0.95rem; }
+.ai-chat-md ul { list-style: disc; padding-inline-start: 1.25rem; }
+.ai-chat-md ol { list-style: decimal; padding-inline-start: 1.25rem; }
+.ai-chat-md li { margin: 0.15rem 0; }
+.ai-chat-md strong { font-weight: 700; }
+.ai-chat-md a { color: #2F7F9A; text-decoration: underline; }
+.ai-chat-md hr { margin: 0.75rem 0; border-color: #D7E0E3; }
+.ai-chat-md blockquote { border-inline-start: 3px solid #CCEB74; padding-inline-start: 0.75rem; color: #3A5560; }
+.dark .ai-chat-md blockquote { color: #B5C2C7; }
+
+/* Code and math always read left-to-right, even inside Arabic paragraphs. */
+.ai-chat-md code,
+.ai-chat-md pre,
+.ai-chat-md .katex { direction: ltr; unicode-bidi: isolate; }
+.ai-chat-md code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.8em; background: #EAF0F2; padding: 0.1rem 0.3rem; border-radius: 0.3rem; }
+.ai-chat-md pre { background: #15313C; color: #EAF0F2; padding: 0.6rem 0.75rem; border-radius: 0.6rem; overflow-x: auto; text-align: left; }
+.ai-chat-md pre code { background: transparent; padding: 0; color: inherit; }
+.dark .ai-chat-md code { background: #204958; }
+.dark .ai-chat-md pre { background: #0b1c22; }
+.ai-chat-md .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; margin: 0.5rem 0; }
+
+.ai-chat-md table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.85em; }
+.ai-chat-md th,
+.ai-chat-md td { border: 1px solid #D7E0E3; padding: 0.3rem 0.5rem; }
+.ai-chat-md th { background: #F5F8F9; font-weight: 600; }
+.dark .ai-chat-md th,
+.dark .ai-chat-md td { border-color: #3A5560; }
+.dark .ai-chat-md th { background: #204958; }
