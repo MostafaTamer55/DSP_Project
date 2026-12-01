@@ -7,12 +7,11 @@
 //   * cosine similarity against the query's Gemini embedding, when the index has embeddings.
 // If the embedding call fails, keyword search alone is used.
 
+import { GEMINI_API_BASE, geminiHeaders, isGeminiConfigured } from './geminiConfig';
+
 const INDEX_URL = `${import.meta.env.BASE_URL}course-index/index.json`;
 const PAGE_IMAGE_BASE = `${import.meta.env.BASE_URL}course-index/pages/`;
 
-const API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
-const PROXY_URL = (import.meta.env.VITE_GEMINI_PROXY_URL || '').replace(/\/+$/, '');
-const API_BASE = PROXY_URL || 'https://generativelanguage.googleapis.com';
 
 // Arabic course terms -> English words that appear on the slides.
 const GLOSSARY = [
@@ -143,9 +142,8 @@ const bm25 = (index, queryTokens) => {
 };
 
 const embedQuery = async (text, { model, dims }, signal) => {
-  const headers = { 'Content-Type': 'application/json' };
-  if (API_KEY && !PROXY_URL) headers['x-goog-api-key'] = API_KEY;
-  const res = await fetch(`${API_BASE}/v1beta/models/${model}:embedContent`, {
+  const headers = geminiHeaders();
+  const res = await fetch(`${GEMINI_API_BASE}/v1beta/models/${model}:embedContent`, {
     method: 'POST',
     headers,
     signal,
@@ -177,7 +175,7 @@ export async function findRelevantPages(query, { limit = 6, signal } = {}) {
     const keyword = bm25(index, tokenize(expandQuery(query)));
 
     let semantic = null;
-    if (index.embedding && (API_KEY || PROXY_URL)) {
+    if (index.embedding && isGeminiConfigured()) {
       try {
         const q = await embedQuery(query, index.embedding, signal);
         semantic = index.pages.map((p) => {

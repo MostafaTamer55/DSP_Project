@@ -148,3 +148,4 @@
 # Frontend Web Assets - store directly as git blobs without LFS
 public/** -filter -diff -merge
 src/assets/** -filter -diff -merge
+*.sh text eol=lf

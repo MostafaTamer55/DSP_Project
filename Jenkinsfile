@@ -86,6 +86,12 @@ pipeline {
 
         stage('Deploy') {
             steps {
+                // Gemini API keys (Secret text, one or more comma-separated keys) are passed to the container
+                // at run time, never baked into the image; nginx rotates between them in the /api/gemini/ proxy.
+                withCredentials([
+                    string(credentialsId: 'gemini-api-keys',
+                           variable: 'GEMINI_API_KEYS')
+                ]) {
                 sh '''
                     set -e
 
@@ -108,6 +114,7 @@ pipeline {
                         --name "$NEW_CONTAINER" \
                         -p 5174:80 \
                         --restart unless-stopped \
+                        -e GEMINI_API_KEYS \
                         "$IMAGE_NAME:$BUILD_NUMBER"
 
                     # Health Check
@@ -136,6 +143,7 @@ pipeline {
                         --name "$CONTAINER_NAME" \
                         -p 5173:80 \
                         --restart unless-stopped \
+                        -e GEMINI_API_KEYS \
                         "$IMAGE_NAME:$BUILD_NUMBER"; then
 
                         echo "Deployment failed. Rolling back..."
@@ -146,6 +154,7 @@ pipeline {
                             --name "$CONTAINER_NAME" \
                             -p 5173:80 \
                             --restart unless-stopped \
+                        -e GEMINI_API_KEYS \
                             "$BACKUP_IMAGE"
 
                         docker rm -f "$NEW_CONTAINER"
@@ -164,6 +173,7 @@ pipeline {
                             --name "$CONTAINER_NAME" \
                             -p 5173:80 \
                             --restart unless-stopped \
+                        -e GEMINI_API_KEYS \
                             "$BACKUP_IMAGE"
 
                         docker rm -f "$NEW_CONTAINER"
@@ -175,6 +185,7 @@ pipeline {
 
                     echo "Deployment completed successfully!"
                 '''
+                }
             }
         }
     }

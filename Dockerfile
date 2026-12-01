@@ -19,14 +19,12 @@ COPY . .
 ARG VITE_SUPABASE_URL=""
 ARG VITE_SUPABASE_ANON_KEY=""
 ARG VITE_API_BASE_URL=""
-ARG VITE_GEMINI_API_KEY=""
 ARG VITE_GEMINI_PROXY_URL=""
 ARG VITE_GEMINI_MODEL=""
 
 ENV VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
 ENV VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
-ENV VITE_GEMINI_API_KEY=${VITE_GEMINI_API_KEY}
 ENV VITE_GEMINI_PROXY_URL=${VITE_GEMINI_PROXY_URL}
 ENV VITE_GEMINI_MODEL=${VITE_GEMINI_MODEL}
 
@@ -36,6 +34,14 @@ RUN npm run build
 FROM nginx:1.27-alpine AS production
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# AI tutor Gemini proxy: API keys are NOT baked into the JavaScript bundle or the image. At start-up
+# 40-gemini-proxy.sh reads GEMINI_API_KEYS (comma-separated, passed with `docker run -e`) and
+# generates the nginx proxy config that rotates between the keys.
+COPY docker/40-gemini-proxy.sh /docker-entrypoint.d/40-gemini-proxy.sh
+COPY docker/gemini-proxy-disabled.conf /etc/nginx/snippets/gemini-proxy.conf
+RUN sed -i 's/\r$//' /docker-entrypoint.d/40-gemini-proxy.sh \
+ && chmod +x /docker-entrypoint.d/40-gemini-proxy.sh
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 EXPOSE 80
