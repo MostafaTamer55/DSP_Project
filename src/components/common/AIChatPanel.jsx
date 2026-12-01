@@ -217,7 +217,11 @@ const AIChatPanel = ({ onClose }) => {
       setStatusMsg('');
       setIsSearching(true);
       const question = history[history.length - 1].text;
-      const sources = await findRelevantPages(question, { signal: controller.signal });
+      const previousQuestion = [...history.slice(0, -1)].reverse().find((m) => m.role === 'user')?.text || '';
+      const sources = await findRelevantPages(question, {
+        signal: controller.signal,
+        context: previousQuestion,
+      });
       setIsSearching(false);
       setMessages((prev) => prev.map((m) => (m.id === replyId ? { ...m, sources } : m)));
       await streamGeminiReply(history, {

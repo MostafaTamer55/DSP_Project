@@ -82,6 +82,7 @@ const loadSystemPrompt = () => {
           '## Course Slide Pages & Citations',
           [
             'Each student message may include <course_pages> with pages retrieved from the official lecture and section PDFs, each tagged with an id such as [lec03-p12] (lecture 3, page 12) or [sec05-p04] (section 5, page 4). Images of the top pages may also be attached in the same order; read them, especially handwritten section pages.',
+            'Ids starting with "sec" are sections (سكشن) and ids starting with "lec" are lectures (محاضرة). When the student asks for sections, cite only sec pages; when they ask for lectures, cite only lec pages; if no page of that kind was provided, say so plainly instead of citing the other kind.',
             'Prefer these pages over general knowledge when they are relevant. Whenever you use a page, cite it inline by writing its id in double square brackets, exactly like [[lec03-p12]]. Only cite ids that were provided. Never invent page numbers.',
             'In the mandatory source section at the end, list the cited pages with the same [[id]] format next to the lecture/section name and page number. If no provided page is relevant, say the information is not on the provided slides and cite the knowledge base or the textbook instead.',
           ].join(' '),

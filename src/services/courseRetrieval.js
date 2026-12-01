@@ -42,14 +42,21 @@ const GLOSSARY = [
   [['هياكل', 'الهياكل', 'تركيب'], 'structure direct form cascade parallel'],
   [['الفراشة', 'فراشة'], 'butterfly'],
   [['الإزاحة', 'ازاحة', 'إزاحة'], 'shift shifting'],
+  [['لابلاس'], 'laplace'],
+  [['نايكويست', 'نيكويست'], 'nyquist sampling'],
   [['الدائري', 'دائري', 'دائرية'], 'circular'],
   [['خطوة', 'الدرجة', 'استجابة الخطوة'], 'step response u[n]'],
 ];
 
 const STOPWORDS = new Set(
-  'the a an of and or to in is are for on with by be as at it this that what how why which from ' +
-    'ما هو هي في من على عن الى إلى و او أو هل ازاي إزاي ليه ايه إيه اشرح شرح عايز عاوز يعني مع ده دي'
-      .split(' '),
+  [
+    'the a an of and or to in is are for on with by be as at it this that what how why which from',
+    'show me give images image pictures page pages',
+    'ما هو هي في من على عن الي و او هل ازاي ليه ايه اشرح شرح عايز عاوز يعني مع ده دي طب',
+    'هات هاتلي صور صوره الصور الصوره ممكن ابعت ابعتلي وريني اعرض اديني منين فين اذاكر',
+  ]
+    .join(' ')
+    .split(' '), // already in normalizeArabic form (ا for أ/إ, ي for ى, ه for ة)
 );
 
 const normalizeArabic = (s) =>
@@ -69,6 +76,26 @@ const expandQuery = (query) => {
   const extra = GLOSSARY.filter(([ar]) => ar.some((w) => norm.includes(normalizeArabic(w)))).map(([, en]) => en);
   return [query, ...extra].join(' ');
 };
+
+// Words that say which kind of file the student wants (already passed through normalizeArabic).
+const SECTION_WORDS = new Set(
+  'سكشن سكاشن السكشن السكاشن سيكشن سيكشنات السيكشن سكشنات section sections sec recitation recitations تمارين التمارين مسائل المسائل الشيت شيت'.split(' '),
+);
+const LECTURE_WORDS = new Set(
+  'محاضره محاضرات المحاضره المحاضرات lecture lectures lec slides سلايدز السلايدز'.split(' '),
+);
+
+/** 'section' | 'lecture' | null: which kind of file the question asks for. */
+export const requestedKind = (query) => {
+  const words = normalizeArabic(query.toLowerCase()).split(/[^\p{L}\p{N}]+/u);
+  const sec = words.some((w) => SECTION_WORDS.has(w) || /^(ال)?سكا?شن/.test(w));
+  const lec = words.some((w) => LECTURE_WORDS.has(w) || /^(ال)?محاضر/.test(w));
+  if (sec && !lec) return 'section';
+  if (lec && !sec) return 'lecture';
+  return null;
+};
+
+const isIntentWord = (t) => SECTION_WORDS.has(t) || LECTURE_WORDS.has(t) || /^(ال)?(سكا?شن|محاضر)/.test(t);
 
 // Reads "lecture 3", "lec 3", "محاضرة 3", "سكشن 5" so explicit references boost that file.
 const explicitRefs = (query) => {
@@ -169,15 +196,23 @@ const scaleToUnit = (arr) => {
  * Returns up to `limit` relevant pages for the question (most relevant first).
  * Never throws: on any failure it returns [] so the chat still works without sources.
  */
-export async function findRelevantPages(query, { limit = 6, signal } = {}) {
+export async function findRelevantPages(query, { limit = 6, signal, context = '' } = {}) {
   try {
     const index = await loadCourseIndex();
-    const keyword = bm25(index, tokenize(expandQuery(query)));
+    const kind = requestedKind(query);
+    // A follow-up like "هات صور من السكاشن" has no topic of its own: borrow the previous question's.
+    let topicTokens = tokenize(expandQuery(query)).filter((t) => !isIntentWord(t));
+    let searchText = query;
+    if (topicTokens.length < 2 && context) {
+      searchText = `${context}\n${query}`;
+      topicTokens = tokenize(expandQuery(searchText)).filter((t) => !isIntentWord(t));
+    }
+    const keyword = bm25(index, topicTokens);
 
     let semantic = null;
     if (index.embedding && isGeminiConfigured()) {
       try {
-        const q = await embedQuery(query, index.embedding, signal);
+        const q = await embedQuery(searchText, index.embedding, signal);
         semantic = index.pages.map((p) => {
           if (!p.vec) return 0;
           let dot = 0;
@@ -198,15 +233,30 @@ export async function findRelevantPages(query, { limit = 6, signal } = {}) {
       return { page: p, score, keyword: keyword[i], semantic: semantic ? semantic[i] : null };
     });
 
-    const relevant = scored.filter((s) =>
+    // When the student asks for sections (or lectures), search only that kind of file.
+    const ofKind = kind ? scored.filter((s) => s.page.kind === kind) : scored;
+    const relevant = ofKind.filter((s) =>
       semantic ? s.semantic > 0.45 || s.keyword > 0 : s.keyword > 0,
     );
     relevant.sort((a, b) => b.score - a.score);
 
+    // Without a requested kind, make sure section pages aren't crowded out by lecture slides
+    // (most section pages are handwritten scans with little text, so they score lower).
+    if (!kind) {
+      const topSections = relevant.filter((s) => s.page.kind === 'section').slice(0, 2);
+      const head = relevant.slice(0, limit);
+      topSections.forEach((s) => {
+        if (!head.includes(s)) relevant.splice(Math.max(limit - 2, 0), 0, s);
+      });
+    }
+
     // Prefer variety: at most 3 pages from the same file.
     const perFile = new Map();
     const picked = [];
+    const seen = new Set();
     for (const s of relevant) {
+      if (seen.has(s.page.id)) continue;
+      seen.add(s.page.id);
       const fileKey = `${s.page.kind}${s.page.num}`;
       const count = perFile.get(fileKey) || 0;
       if (count >= 3) continue;
