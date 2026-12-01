@@ -7,6 +7,12 @@ pipeline {
         disableConcurrentBuilds()
     }
 
+    // Build on every GitHub push. Needs the GitHub plugin and a webhook to
+    // https://dsp-ece-platform.duckdns.org/github-webhook/
+    triggers {
+        githubPush()
+    }
+
     environment {
         IMAGE_NAME = 'moatazdiaaata/dsp-frontend'
         CONTAINER_NAME = 'dsp-frontend'
