@@ -10,7 +10,16 @@
 
 const API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
 const PROXY_URL = (import.meta.env.VITE_GEMINI_PROXY_URL || '').replace(/\/+$/, '');
-const MODEL = import.meta.env.VITE_GEMINI_MODEL || 'gemini-flash-latest';
+// Primary model first, then fallbacks used when a model is overloaded or unavailable.
+const MODELS = [
+  ...new Set(
+    [import.meta.env.VITE_GEMINI_MODEL, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest']
+      .map((m) => (m || '').trim())
+      .filter(Boolean),
+  ),
+];
+const ATTEMPTS_PER_MODEL = 2;
+const BASE_BACKOFF_MS = 1000;
 const API_BASE = PROXY_URL || 'https://generativelanguage.googleapis.com';
 
 const MATERIAL_BASE = `${import.meta.env.BASE_URL}gemini-material/`;
@@ -60,13 +69,34 @@ const loadSystemPrompt = () => {
   return systemPromptPromise;
 };
 
-const readErrorMessage = async (res) => {
+/** Error carrying the HTTP status so callers can decide whether to retry. */
+export class GeminiError extends Error {
+  constructor(message, status = 0) {
+    super(message);
+    this.name = 'GeminiError';
+    this.status = status;
+  }
+
+  /** Overloaded / rate limited / transient server errors: worth retrying or switching model. */
+  get isTransient() {
+    return this.status === 429 || this.status >= 500 || this.status === 0;
+  }
+
+  /** The model id is wrong or not available for this key: try the next model. */
+  get isModelUnavailable() {
+    return this.status === 404;
+  }
+}
+
+const readError = async (res) => {
+  let message = `HTTP ${res.status}`;
   try {
     const data = await res.json();
-    return data?.error?.message || `HTTP ${res.status}`;
+    message = data?.error?.message || message;
   } catch {
-    return `HTTP ${res.status}`;
+    // keep the HTTP status message
   }
+  return new GeminiError(message, res.status);
 };
 
 const chunkText = (payload) => {
@@ -77,43 +107,37 @@ const chunkText = (payload) => {
     .join('');
 };
 
-/**
- * Streams a reply from Gemini.
- * @param {{role: 'user'|'model', text: string}[]} messages full conversation, last item is the new user message
- * @param {{onChunk: (text: string) => void, signal?: AbortSignal}} options
- * @returns {Promise<string>} the full reply text
- */
-export async function streamGeminiReply(messages, { onChunk, signal }) {
-  if (!isGeminiConfigured()) {
-    throw new Error('Gemini is not configured (set VITE_GEMINI_API_KEY or VITE_GEMINI_PROXY_URL).');
-  }
+const sleep = (ms, signal) =>
+  new Promise((resolve, reject) => {
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DOMException('Aborted', 'AbortError'));
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    if (signal?.aborted) onAbort();
+    else signal?.addEventListener('abort', onAbort, { once: true });
+  });
 
-  const systemPrompt = await loadSystemPrompt();
-  const contents = messages
-    .filter((m) => m.text)
-    .slice(-MAX_HISTORY_MESSAGES)
-    .map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
-
+// One streaming request to one model. Throws GeminiError on failure.
+async function streamOnce(model, body, { onChunk, signal }) {
   const headers = { 'Content-Type': 'application/json' };
   if (API_KEY && !PROXY_URL) headers['x-goog-api-key'] = API_KEY;
 
-  const res = await fetch(
-    `${API_BASE}/v1beta/models/${encodeURIComponent(MODEL)}:streamGenerateContent?alt=sse`,
-    {
-      method: 'POST',
-      headers,
-      signal,
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        contents,
-        generationConfig: { temperature: 0.4 },
-      }),
-    },
-  );
-
-  if (!res.ok || !res.body) {
-    throw new Error(await readErrorMessage(res));
+  let res;
+  try {
+    res = await fetch(
+      `${API_BASE}/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
+      { method: 'POST', headers, signal, body },
+    );
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
+    throw new GeminiError(err.message || 'Network error', 0);
   }
+
+  if (!res.ok || !res.body) throw await readError(res);
 
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
@@ -131,7 +155,9 @@ export async function streamGeminiReply(messages, { onChunk, signal }) {
     } catch {
       return;
     }
-    if (payload.error) throw new Error(payload.error.message || 'Gemini error');
+    if (payload.error) {
+      throw new GeminiError(payload.error.message || 'Gemini error', payload.error.code || 500);
+    }
     const text = chunkText(payload);
     if (text) {
       full += text;
@@ -151,4 +177,59 @@ export async function streamGeminiReply(messages, { onChunk, signal }) {
   if (buffer) handleLine(buffer);
 
   return full;
+}
+
+/**
+ * Streams a reply from Gemini, retrying transient errors (429/5xx) with exponential
+ * backoff and falling back to the next model in MODELS when one stays unavailable.
+ * @param {{role: 'user'|'model', text: string}[]} messages full conversation, last item is the new user message
+ * @param {{onChunk: (text: string) => void, signal?: AbortSignal}} options
+ * @returns {Promise<string>} the full reply text
+ */
+export async function streamGeminiReply(messages, { onChunk, signal }) {
+  if (!isGeminiConfigured()) {
+    throw new GeminiError('Gemini is not configured (set VITE_GEMINI_API_KEY or VITE_GEMINI_PROXY_URL).', 401);
+  }
+
+  const systemPrompt = await loadSystemPrompt();
+  const contents = messages
+    .filter((m) => m.text)
+    .slice(-MAX_HISTORY_MESSAGES)
+    .map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: systemPrompt }] },
+    contents,
+    generationConfig: { temperature: 0.4 },
+  });
+
+  let lastError = null;
+  let delay = BASE_BACKOFF_MS;
+
+  for (const model of MODELS) {
+    for (let attempt = 1; attempt <= ATTEMPTS_PER_MODEL; attempt += 1) {
+      let received = false;
+      try {
+        return await streamOnce(model, body, {
+          signal,
+          onChunk: (text) => {
+            received = true;
+            onChunk(text);
+          },
+        });
+      } catch (err) {
+        if (err.name === 'AbortError' || !(err instanceof GeminiError)) throw err;
+        // A failure after text arrived can't be retried without duplicating the reply.
+        if (received) throw err;
+        lastError = err;
+        if (err.isModelUnavailable) break; // next model
+        if (!err.isTransient) throw err; // bad key, bad request, etc.
+        if (attempt < ATTEMPTS_PER_MODEL) {
+          await sleep(delay, signal);
+          delay *= 2;
+        }
+      }
+    }
+  }
+
+  throw lastError || new GeminiError('Gemini is unavailable', 503);
 }

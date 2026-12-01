@@ -25,6 +25,28 @@ const loadHistory = () => {
   }
 };
 
+// Turns a Gemini/network error into a short Arabic message for students.
+const friendlyError = (err) => {
+  const status = err?.status ?? 0;
+  const detail = err?.message || '';
+  if (status === 429) {
+    return { title: 'تم تجاوز عدد الطلبات المسموح به حالياً. استنى دقيقة وجرّب تاني.', detail, canRetry: true };
+  }
+  if (status >= 500 || /high demand|overloaded|unavailable/i.test(detail)) {
+    return { title: 'المساعد عليه ضغط كبير دلوقتي. جرّب تاني بعد لحظات.', detail, canRetry: true };
+  }
+  if (status === 400 && /api key/i.test(detail)) {
+    return { title: 'مفتاح Gemini غير صالح. راجع VITE_GEMINI_API_KEY.', detail, canRetry: false };
+  }
+  if (status === 401 || status === 403) {
+    return { title: 'المفتاح مش مسموح له يستخدم Gemini API. راجع إعدادات المفتاح.', detail, canRetry: false };
+  }
+  if (status === 0) {
+    return { title: 'تعذّر الاتصال بالمساعد. اتأكد من الإنترنت وجرّب تاني.', detail, canRetry: true };
+  }
+  return { title: 'حصلت مشكلة أثناء الرد. جرّب تاني.', detail, canRetry: true };
+};
+
 let nextId = Date.now();
 const newId = () => String(nextId++);
 
@@ -38,7 +60,7 @@ const AIChatPanel = ({ onClose }) => {
   const [messages, setMessages] = useState(loadHistory);
   const [input, setInput] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(null);
   const abortRef = useRef(null);
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
@@ -67,16 +89,11 @@ const AIChatPanel = ({ onClose }) => {
     };
   }, [onClose]);
 
-  const send = async (raw) => {
-    const text = raw.trim();
-    if (!text || isStreaming || !configured) return;
-
-    const userMsg = { id: newId(), role: 'user', text };
+  // Streams a reply for `history` (whose last item is the user's question).
+  const runReply = async (history) => {
     const replyId = newId();
-    const history = [...messages, userMsg];
     setMessages([...history, { id: replyId, role: 'model', text: '' }]);
-    setInput('');
-    setError('');
+    setError(null);
     setIsStreaming(true);
 
     const controller = new AbortController();
@@ -88,7 +105,7 @@ const AIChatPanel = ({ onClose }) => {
       await streamGeminiReply(history, { onChunk: updateReply, signal: controller.signal });
     } catch (err) {
       if (err.name !== 'AbortError') {
-        setError(err.message || 'Something went wrong');
+        setError(friendlyError(err));
       }
     } finally {
       // Drop the reply bubble if nothing arrived (error or immediate stop).
@@ -96,6 +113,20 @@ const AIChatPanel = ({ onClose }) => {
       setIsStreaming(false);
       abortRef.current = null;
     }
+  };
+
+  const send = (raw) => {
+    const text = raw.trim();
+    if (!text || isStreaming || !configured) return;
+    setInput('');
+    runReply([...messages, { id: newId(), role: 'user', text }]);
+  };
+
+  // Re-ask the last unanswered question without adding it to the chat again.
+  const retry = () => {
+    if (isStreaming) return;
+    const last = messages[messages.length - 1];
+    if (last?.role === 'user') runReply(messages);
   };
 
   const handleKeyDown = (e) => {
@@ -108,7 +139,7 @@ const AIChatPanel = ({ onClose }) => {
   const clearChat = () => {
     abortRef.current?.abort();
     setMessages([]);
-    setError('');
+    setError(null);
     sessionStorage.removeItem(STORAGE_KEY);
   };
 
@@ -215,8 +246,23 @@ const AIChatPanel = ({ onClose }) => {
         )}
 
         {error && (
-          <div dir="auto" className="rounded-xl border border-[#E5484D]/30 bg-[#FCEDED] p-3 text-xs text-[#B4282D]">
-            {error}
+          <div dir="rtl" className="rounded-xl border border-[#E5484D]/30 bg-[#FCEDED] p-3 text-xs text-[#B4282D] space-y-2">
+            <p className="font-semibold leading-relaxed">{error.title}</p>
+            {error.detail && (
+              <p dir="auto" className="text-[11px] text-[#B4282D]/75 break-words">
+                {error.detail}
+              </p>
+            )}
+            {error.canRetry && messages[messages.length - 1]?.role === 'user' && (
+              <button
+                type="button"
+                onClick={retry}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#15313C] text-white text-xs font-semibold hover:bg-[#204958] cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                إعادة المحاولة
+              </button>
+            )}
           </div>
         )}
       </div>
