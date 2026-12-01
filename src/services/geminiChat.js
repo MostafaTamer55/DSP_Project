@@ -57,6 +57,12 @@ const loadSystemPrompt = () => {
           '<knowledge_base>',
           knowledge.trim(),
           '</knowledge_base>',
+          '## Course Slide Pages & Citations',
+          [
+            'Each student message may include <course_pages> with pages retrieved from the official lecture and section PDFs, each tagged with an id such as [lec03-p12] (lecture 3, page 12) or [sec05-p04] (section 5, page 4). Images of the top pages may also be attached in the same order; read them, especially handwritten section pages.',
+            'Prefer these pages over general knowledge when they are relevant. Whenever you use a page, cite it inline by writing its id in double square brackets, exactly like [[lec03-p12]]. Only cite ids that were provided. Never invent page numbers.',
+            'In the mandatory source section at the end, list the cited pages with the same [[id]] format next to the lecture/section name and page number. If no provided page is relevant, say the information is not on the provided slides and cite the knowledge base or the textbook instead.',
+          ].join(' '),
           '## Formatting',
           'Reply in Markdown. Write math with LaTeX: $...$ inline and $$...$$ for display equations. Reply in the language the student writes in (Arabic or English).',
         ].join('\n\n'),
@@ -98,6 +104,19 @@ const readError = async (res) => {
   }
   return new GeminiError(message, res.status);
 };
+
+const MAX_IMAGES = 3;
+
+// The retrieved pages are attached to the newest user message only, so history stays small.
+const buildPagesContext = (sources) =>
+  [
+    '<course_pages>',
+    ...sources.map(
+      (src) =>
+        `[${src.id}] ${src.kind === 'lecture' ? 'Lecture' : 'Section'} ${String(src.num).padStart(2, '0')} - ${src.title} - page ${src.page}\n${src.text || '(image-only page, see attached image)'}`,
+    ),
+    '</course_pages>',
+  ].join('\n\n');
 
 const chunkText = (payload) => {
   const parts = payload?.candidates?.[0]?.content?.parts || [];
@@ -183,10 +202,11 @@ async function streamOnce(model, body, { onChunk, signal }) {
  * Streams a reply from Gemini, retrying transient errors (429/5xx) with exponential
  * backoff and falling back to the next model in MODELS when one stays unavailable.
  * @param {{role: 'user'|'model', text: string}[]} messages full conversation, last item is the new user message
- * @param {{onChunk: (text: string) => void, signal?: AbortSignal}} options
+ * @param {{onChunk: (text: string) => void, signal?: AbortSignal, sources?: object[], loadImage?: (id: string, signal?: AbortSignal) => Promise<string>}} options
+ *   `sources` are retrieved slide pages to ground the answer; `loadImage` returns a page image as base64.
  * @returns {Promise<string>} the full reply text
  */
-export async function streamGeminiReply(messages, { onChunk, signal }) {
+export async function streamGeminiReply(messages, { onChunk, signal, sources = [], loadImage }) {
   if (!isGeminiConfigured()) {
     throw new GeminiError('Gemini is not configured (set VITE_GEMINI_API_KEY or VITE_GEMINI_PROXY_URL).', 401);
   }
@@ -196,6 +216,20 @@ export async function streamGeminiReply(messages, { onChunk, signal }) {
     .filter((m) => m.text)
     .slice(-MAX_HISTORY_MESSAGES)
     .map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
+
+  const last = contents[contents.length - 1];
+  if (sources.length && last?.role === 'user') {
+    last.parts = [{ text: `${last.parts[0].text}\n\n${buildPagesContext(sources)}` }];
+    if (loadImage) {
+      const images = await Promise.all(
+        sources.slice(0, MAX_IMAGES).map((src) => loadImage(src.id, signal).catch(() => null)),
+      );
+      images.forEach((data) => {
+        if (data) last.parts.push({ inline_data: { mime_type: 'image/webp', data } });
+      });
+    }
+  }
+
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: systemPrompt }] },
     contents,

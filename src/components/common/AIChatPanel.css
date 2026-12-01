@@ -42,3 +42,24 @@
 .dark .ai-chat-md th,
 .dark .ai-chat-md td { border-color: #3A5560; }
 .dark .ai-chat-md th { background: #204958; }
+
+/* Inline page citation chip, e.g. "محاضرة 03 · صفحة 12". */
+.ai-chat-md .ai-chat-cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0 0.1rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: baseline;
+  color: #15313C;
+  background: #F1FBD2;
+  border: 1px solid #CCEB74;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ai-chat-md .ai-chat-cite:hover { background: #E3F5A8; }
+.dark .ai-chat-md .ai-chat-cite { color: #F1FBD2; background: #204958; border-color: #3A5560; }
