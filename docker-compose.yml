@@ -10,10 +10,13 @@ services:
         VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
         VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:-}
         VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
-        VITE_GEMINI_API_KEY: ${VITE_GEMINI_API_KEY:-}
         VITE_GEMINI_PROXY_URL: ${VITE_GEMINI_PROXY_URL:-}
         VITE_GEMINI_MODEL: ${VITE_GEMINI_MODEL:-}
     container_name: dsp-frontend
+    environment:
+      # Used server-side by the nginx /api/gemini/ proxy; never bundled into the frontend.
+      # One or more keys, comma-separated (e.g. from several Google Cloud projects).
+      GEMINI_API_KEYS: ${GEMINI_API_KEYS:-}
     ports:
       - "${FRONTEND_PORT:-5173}:80"
     restart: unless-stopped

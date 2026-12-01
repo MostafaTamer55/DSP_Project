@@ -3,13 +3,13 @@
 // The tutor's system prompt and course knowledge base live in
 // public/gemini-material/ so the content team can edit them without touching code.
 //
-// SECURITY NOTE: any VITE_* variable is embedded in the client bundle, so a key set in
-// VITE_GEMINI_API_KEY is visible to anyone who opens the site. For production, set
-// VITE_GEMINI_PROXY_URL to a small server-side proxy that adds the key itself, and leave
-// VITE_GEMINI_API_KEY empty.
+// Where requests go (direct with a dev key, or through the production proxy) is decided in
+// geminiConfig.js.
 
-const API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
-const PROXY_URL = (import.meta.env.VITE_GEMINI_PROXY_URL || '').replace(/\/+$/, '');
+import { GEMINI_API_BASE, geminiHeaders, isGeminiConfigured } from './geminiConfig';
+
+export { isGeminiConfigured };
+
 // Primary model first, then fallbacks used when a model is overloaded or unavailable.
 const MODELS = [
   ...new Set(
@@ -20,7 +20,6 @@ const MODELS = [
 ];
 const ATTEMPTS_PER_MODEL = 2;
 const BASE_BACKOFF_MS = 1000;
-const API_BASE = PROXY_URL || 'https://generativelanguage.googleapis.com';
 
 const MATERIAL_BASE = `${import.meta.env.BASE_URL}gemini-material/`;
 const INSTRUCTIONS_FILE = 'GEMINI_GEM_SYSTEM_INSTRUCTIONS.md';
@@ -29,7 +28,6 @@ const KNOWLEDGE_FILE = 'DSP_Course_Gemini_Knowledge_Base.md';
 // Only the most recent turns are sent, to keep requests small.
 const MAX_HISTORY_MESSAGES = 20;
 
-export const isGeminiConfigured = () => Boolean(API_KEY || PROXY_URL);
 
 let systemPromptPromise = null;
 
@@ -85,6 +83,7 @@ export class GeminiError extends Error {
 
   /** Overloaded / rate limited / transient server errors: worth retrying or switching model. */
   get isTransient() {
+    if (/not configured/i.test(this.message)) return false;
     return this.status === 429 || this.status >= 500 || this.status === 0;
   }
 
@@ -142,13 +141,12 @@ const sleep = (ms, signal) =>
 
 // One streaming request to one model. Throws GeminiError on failure.
 async function streamOnce(model, body, { onChunk, signal }) {
-  const headers = { 'Content-Type': 'application/json' };
-  if (API_KEY && !PROXY_URL) headers['x-goog-api-key'] = API_KEY;
+  const headers = geminiHeaders();
 
   let res;
   try {
     res = await fetch(
-      `${API_BASE}/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
+      `${GEMINI_API_BASE}/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
       { method: 'POST', headers, signal, body },
     );
   } catch (err) {

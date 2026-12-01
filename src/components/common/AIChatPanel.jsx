@@ -38,6 +38,9 @@ const loadHistory = () => {
 const friendlyError = (err) => {
   const status = err?.status ?? 0;
   const detail = err?.message || '';
+  if (/not configured/i.test(detail)) {
+    return { title: 'المساعد لسه مش متفعّل على السيرفر. محتاج إضافة مفتاح Gemini (GEMINI_API_KEYS) في إعدادات النشر.', detail: '', canRetry: false };
+  }
   if (status === 429) {
     return { title: 'تم تجاوز عدد الطلبات المسموح به حالياً. استنى دقيقة وجرّب تاني.', detail, canRetry: true };
   }

@@ -86,8 +86,33 @@ pipeline {
 
         stage('Deploy') {
             steps {
+                script {
+                    // Gemini API keys: one Jenkins "Secret text" credential per key (KEY1..KEY5).
+                    // Missing IDs are skipped, so keys can be added or removed without editing this file.
+                    // The keys are joined into GEMINI_API_KEYS and passed to the container at run time
+                    // (never baked into the image); nginx rotates between them in the /api/gemini/ proxy.
+                    // withCredentials masks every key in the build log.
+                    def geminiKeyIds = ['KEY1', 'KEY2', 'KEY3', 'KEY4', 'KEY5']
+                    def geminiBindings = []
+                    for (int i = 0; i < geminiKeyIds.size(); i++) {
+                        def credId = geminiKeyIds[i]
+                        try {
+                            withCredentials([string(credentialsId: credId, variable: 'GEMINI_KEY_PROBE')]) {
+                                // only checks that the credential exists
+                            }
+                            geminiBindings << string(credentialsId: credId, variable: "GEMINI_KEY_${i + 1}")
+                        } catch (err) {
+                            echo "Gemini credential '${credId}' not found, skipping it."
+                        }
+                    }
+                    echo "Gemini proxy: ${geminiBindings.size()} key credential(s) found."
+
+                withCredentials(geminiBindings) {
                 sh '''
                     set -e
+
+                    # Join the available keys (empty entries are ignored by 40-gemini-proxy.sh).
+                    export GEMINI_API_KEYS="${GEMINI_KEY_1:-},${GEMINI_KEY_2:-},${GEMINI_KEY_3:-},${GEMINI_KEY_4:-},${GEMINI_KEY_5:-}"
 
                     NEW_CONTAINER="dsp-frontend-new"
                     BACKUP_IMAGE="dsp-frontend-backup:latest"
@@ -108,6 +133,7 @@ pipeline {
                         --name "$NEW_CONTAINER" \
                         -p 5174:80 \
                         --restart unless-stopped \
+                        -e GEMINI_API_KEYS \
                         "$IMAGE_NAME:$BUILD_NUMBER"
 
                     # Health Check
@@ -136,6 +162,7 @@ pipeline {
                         --name "$CONTAINER_NAME" \
                         -p 5173:80 \
                         --restart unless-stopped \
+                        -e GEMINI_API_KEYS \
                         "$IMAGE_NAME:$BUILD_NUMBER"; then
 
                         echo "Deployment failed. Rolling back..."
@@ -146,6 +173,7 @@ pipeline {
                             --name "$CONTAINER_NAME" \
                             -p 5173:80 \
                             --restart unless-stopped \
+                        -e GEMINI_API_KEYS \
                             "$BACKUP_IMAGE"
 
                         docker rm -f "$NEW_CONTAINER"
@@ -164,6 +192,7 @@ pipeline {
                             --name "$CONTAINER_NAME" \
                             -p 5173:80 \
                             --restart unless-stopped \
+                        -e GEMINI_API_KEYS \
                             "$BACKUP_IMAGE"
 
                         docker rm -f "$NEW_CONTAINER"
@@ -175,6 +204,8 @@ pipeline {
 
                     echo "Deployment completed successfully!"
                 '''
+                }
+                }
             }
         }
     }
