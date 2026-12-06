@@ -1,0 +1,7 @@
+// Public surface of the assessment feature. Other features import ONLY from here.
+export * from './types';
+export { assessmentService } from './assessmentService';
+export type { AssessmentService } from './assessmentService';
+export { gradeQuestion } from './grading';
+export { default as AssessmentPlaceholderPage } from './pages/AssessmentPlaceholderPage';
+export const ASSESSMENT_ENGINE_ENABLED = import.meta.env.VITE_ENABLE_ASSESSMENT_ENGINE === 'true';
