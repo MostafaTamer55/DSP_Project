@@ -15,6 +15,7 @@ import {
   LogOut,
   Sliders,
   PieChart,
+  ClipboardCheck,
 } from 'lucide-react';
 
 export const AppLayout = () => {
@@ -56,6 +57,7 @@ export const AppLayout = () => {
     { name: 'Lectures', path: '/lectures', icon: BookOpen },
     { name: 'Sections', path: '/sections', icon: Layers },
     { name: 'Exam Bank', path: '/exam-bank', icon: FolderArchive },
+    { name: 'Assessment', path: '/assessment', icon: ClipboardCheck },
     { name: 'Progress', path: '/progress', icon: TrendingUp },
   ];
 
