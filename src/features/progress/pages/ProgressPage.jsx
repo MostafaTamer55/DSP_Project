@@ -63,7 +63,7 @@ export const ProgressPage = () => {
   };
 
   const handleSelectExams = (exam) => {
-    if (exam && (exam.status === 'needs_retake' || exam.id === 'q3')) {
+    if (exam && (exam.status === 'needs_retake')) {
       setSelectedQuiz(exam);
       setCurrentView('quiz_retake_prep');
       setSearchParams({ view: 'quiz-retake' });

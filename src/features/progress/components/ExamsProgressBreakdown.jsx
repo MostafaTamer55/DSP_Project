@@ -20,53 +20,12 @@ import { useProgress } from '../services/progressService';
 export const ExamsProgressBreakdown = ({ onBack, onSelectQuiz }) => {
   const { progressData } = useProgress();
 
-  const exams = progressData.exams || [
-    {
-      id: 'q1',
-      name: 'Quiz 1: Sampling Theorem & Aliasing',
-      category: 'Quiz',
-      highestScore: '85%',
-      attemptsText: '1 Attempt',
-      status: 'passed',
-      statusText: 'Passed',
-      actionText: 'View Answers',
-    },
-    {
-      id: 'q2',
-      name: 'Quiz 2: Quantization Noise & ADC',
-      category: 'Quiz',
-      highestScore: '92%',
-      attemptsText: '3 Attempts',
-      status: 'passed',
-      statusText: 'Passed',
-      actionText: 'View Answers',
-    },
-    {
-      id: 'm1',
-      name: 'Midterm Practice Assessment',
-      category: 'Major Exam',
-      highestScore: '92%',
-      attemptsText: '1 Attempt',
-      status: 'passed',
-      statusText: 'Passed',
-      actionText: 'View Answers',
-    },
-    {
-      id: 'q3',
-      name: 'Quiz 3: Z-Transform & ROC',
-      category: 'Quiz',
-      highestScore: '63%',
-      attemptsText: '2 Attempts',
-      status: 'needs_retake',
-      statusText: 'Needs Retake',
-      actionText: 'Retake Quiz',
-    },
-  ];
+  const exams = progressData.exams || [];
 
-  const overallScore = progressData.stats?.overallScore || '88%';
+  const overallScore = progressData.stats?.overallScore || '—';
 
   const handleActionClick = (exam) => {
-    if (exam.status === 'needs_retake' || exam.id === 'q3') {
+    if (exam.status === 'needs_retake') {
       onSelectQuiz(exam);
     } else {
       // For passed exams, also open or show review
@@ -152,7 +111,7 @@ export const ExamsProgressBreakdown = ({ onBack, onSelectQuiz }) => {
                     <td className="py-4 px-6 font-bold">
                       <span
                         className={
-                          isPassed ? 'text-[#15803D]' : 'text-[#D97706]'
+                          isPassed ? 'text-[#15803D]' : exam.status === 'not_started' ? 'text-[#6B8089]' : 'text-[#D97706]'
                         }
                       >
                         {exam.highestScore}
@@ -161,7 +120,7 @@ export const ExamsProgressBreakdown = ({ onBack, onSelectQuiz }) => {
 
                     {/* Attempts */}
                     <td className="py-4 px-6 text-[#6B8089]">
-                      {exam.attemptsText || `${exam.attempts || 1} Attempt`}
+                      {exam.attemptsText || `${exam.attempts || 0} Attempt`}
                     </td>
 
                     {/* Status Pill Badge */}
@@ -169,6 +128,10 @@ export const ExamsProgressBreakdown = ({ onBack, onSelectQuiz }) => {
                       {isPassed ? (
                         <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#EAF5F0] text-[#15803D]">
                           Passed
+                        </span>
+                      ) : exam.status === 'not_started' ? (
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#EEF3F5] text-[#6B8089]">
+                          Not Started
                         </span>
                       ) : (
                         <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#FEF6EB] text-[#B45309]">
