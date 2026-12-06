@@ -1,9 +1,47 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getLecturesByCourse } from '../../lectures/data/mockLectures';
 import { getSectionsByCourse } from '../../sections/data/mockSections';
+import { loadUserData, saveUserData } from '../../../lib/userData';
+import { isSupabaseConfigured } from '../../../lib/supabase';
 
-const STORAGE_PREFIX = 'dsp_progress_data_v2_';
+// v3: progress is stored per signed-in user (key includes the user id) and a
+// brand-new user starts at 0%. Older v2 keys held shared demo data and are ignored.
+const STORAGE_PREFIX = 'dsp_progress_data_v3_';
 const EVENT_NAME = 'dsp_progress_updated';
+const remoteKey = (courseId) => `progress_${courseId}`;
+
+let currentUserId = null;
+
+const storageKeyFor = (courseId) => `${STORAGE_PREFIX}${currentUserId}_${courseId}`;
+
+/**
+ * Tell the progress service which user is signed in. Called by AuthProvider.
+ * Progress is only persisted while a user is set.
+ */
+export const setProgressUserId = (userId) => {
+  currentUserId = userId || null;
+};
+
+/**
+ * Pull the signed-in user's saved progress from Supabase into the local cache
+ * and notify listeners. No-op when Supabase is not configured or on failure.
+ */
+export const syncProgressFromRemote = async () => {
+  if (!currentUserId || !isSupabaseConfigured || typeof window === 'undefined') return;
+  const userId = currentUserId;
+  for (const courseId of ['dsp', 'signals']) {
+    try {
+      const remote = await loadUserData(remoteKey(courseId));
+      if (userId !== currentUserId) return; // user changed meanwhile
+      if (remote) {
+        localStorage.setItem(`${STORAGE_PREFIX}${userId}_${courseId}`, JSON.stringify(remote));
+      }
+    } catch (err) {
+      console.warn('Could not load progress from Supabase:', err);
+    }
+  }
+  window.dispatchEvent(new CustomEvent(EVENT_NAME));
+};
 
 /**
  * Helper to get currently active course id
@@ -17,6 +55,27 @@ export const getActiveCourseId = () => {
     return 'dsp';
   }
 };
+
+const emptyExam = (id, name, category) => ({
+  id,
+  name,
+  title: name,
+  category,
+  highestScore: '—',
+  scoreVal: 0,
+  attempts: 0,
+  attemptsText: 'No attempts',
+  status: 'not_started',
+  statusText: 'Not Started',
+  actionText: 'Start',
+});
+
+const defaultExams = (isDsp) => [
+  emptyExam('q1', isDsp ? 'Quiz 1: Discrete Signals & Classification' : 'Quiz 1: Continuous Signals & Classification', 'Quiz'),
+  emptyExam('q2', isDsp ? 'Quiz 2: LTI Systems & Difference Equations' : 'Quiz 2: LTI Systems & Convolution', 'Quiz'),
+  emptyExam('m1', 'Midterm Practice Assessment', 'Major Exam'),
+  emptyExam('q3', isDsp ? 'Quiz 3: Z-Transform & ROC' : 'Quiz 3: Fourier & Laplace Transforms', 'Quiz'),
+];
 
 /**
  * Generate complete progress structure for all 8 lectures and 8 sections of a course
@@ -32,15 +91,13 @@ export const generateCourseProgressData = (courseId = 'dsp', existingData = null
     : 'Signals and Systems - Progress Summary';
 
   // 1. Build all 8 lectures
-  const fullLectures = lectures.map((lec, idx) => {
+  const fullLectures = lectures.map((lec) => {
     const existing = existingData?.lectures?.find(
       (l) => l.id === String(lec.id) || l.number?.endsWith(String(lec.id))
     );
 
-    // Initial demo state if fresh:
-    // Lectures 1 & 2 watched, Lecture 3 in_progress, Lectures 4-8 not_started
-    const defaultStatus = idx < 2 ? 'watched' : (idx === 2 ? 'in_progress' : 'not_started');
-    const status = existing ? existing.status : defaultStatus;
+    // A new user has not started any lecture.
+    const status = existing ? existing.status : 'not_started';
 
     const isWatched = status === 'watched';
     const isInProgress = status === 'in_progress';
@@ -63,7 +120,7 @@ export const generateCourseProgressData = (courseId = 'dsp', existingData = null
   });
 
   // 2. Build all 8 sections
-  const fullSections = sections.map((sec, idx) => {
+  const fullSections = sections.map((sec) => {
     const existing = existingData?.sections?.find(
       (s) => s.id === String(sec.id) || s.number === sec.number
     );
@@ -72,12 +129,12 @@ export const generateCourseProgressData = (courseId = 'dsp', existingData = null
       {
         id: `t${sec.id}_1`,
         title: `Topic ${sec.num || sec.id}.1: Handout & Theoretical Problems`,
-        status: idx < 3 ? 'completed' : 'pending',
+        status: 'pending',
       },
       {
         id: `t${sec.id}_2`,
         title: `Topic ${sec.num || sec.id}.2: Practical Video Demonstration`,
-        status: idx < 2 ? 'completed' : 'pending',
+        status: 'pending',
       },
     ];
 
@@ -103,62 +160,7 @@ export const generateCourseProgressData = (courseId = 'dsp', existingData = null
 
   // 3. Exams & Quizzes
   const existingExams = existingData?.exams;
-  const exams = existingExams && existingExams.length > 0 ? existingExams : [
-    {
-      id: 'q1',
-      name: isDsp ? 'Quiz 1: Discrete Signals & Classification' : 'Quiz 1: Continuous Signals & Classification',
-      title: isDsp ? 'Quiz 1: Discrete Signals & Classification' : 'Quiz 1: Continuous Signals & Classification',
-      category: 'Quiz',
-      highestScore: '85%',
-      scoreVal: 85,
-      attempts: 1,
-      attemptsText: '1 Attempt',
-      status: 'passed',
-      statusText: 'Passed',
-      actionText: 'View Answers',
-    },
-    {
-      id: 'q2',
-      name: isDsp ? 'Quiz 2: LTI Systems & Difference Equations' : 'Quiz 2: LTI Systems & Convolution',
-      title: isDsp ? 'Quiz 2: LTI Systems & Difference Equations' : 'Quiz 2: LTI Systems & Convolution',
-      category: 'Quiz',
-      highestScore: '92%',
-      scoreVal: 92,
-      attempts: 3,
-      attemptsText: '3 Attempts',
-      status: 'passed',
-      statusText: 'Passed',
-      actionText: 'View Answers',
-    },
-    {
-      id: 'm1',
-      name: 'Midterm Practice Assessment',
-      title: 'Midterm Practice Assessment',
-      category: 'Major Exam',
-      highestScore: '92%',
-      scoreVal: 92,
-      attempts: 1,
-      attemptsText: '1 Attempt',
-      status: 'passed',
-      statusText: 'Passed',
-      actionText: 'View Answers',
-    },
-    {
-      id: 'q3',
-      name: isDsp ? 'Quiz 3: Z-Transform & ROC' : 'Quiz 3: Fourier & Laplace Transforms',
-      title: isDsp ? 'Quiz 3: Z-Transform & ROC' : 'Quiz 3: Fourier & Laplace Transforms',
-      category: 'Quiz',
-      highestScore: '63%',
-      scoreVal: 63,
-      attempts: 2,
-      attemptsText: '2 Attempts',
-      status: 'needs_retake',
-      statusText: 'Needs Retake',
-      actionText: 'Retake Quiz',
-      relatedSectionId: '2',
-      relatedSectionTitle: 'Section 02',
-    },
-  ];
+  const exams = existingExams && existingExams.length > 0 ? existingExams : defaultExams(isDsp);
 
   // 4. Calculate accurate completion percentages across ALL 8 lectures and 8 sections
   const totalLecturesCount = fullLectures.length; // exactly 8
@@ -179,13 +181,19 @@ export const generateCourseProgressData = (courseId = 'dsp', existingData = null
     ? Math.round((completedTopicsCount / totalTopicsCount) * 100)
     : 0;
 
-  const examsAvg = exams.length > 0
-    ? Math.round(exams.reduce((acc, ex) => acc + (ex.scoreVal || 80), 0) / exams.length)
-    : 85;
+  // Unattempted assessments count as 0 toward the overall weighting; the
+  // displayed average only covers assessments the user actually attempted.
+  const attemptedExams = exams.filter((ex) => (ex.attempts || 0) > 0);
+  const examsAvg = attemptedExams.length > 0
+    ? Math.round(attemptedExams.reduce((acc, ex) => acc + (ex.scoreVal || 0), 0) / attemptedExams.length)
+    : 0;
+  const examsWeighted = exams.length > 0
+    ? exams.reduce((acc, ex) => acc + ((ex.attempts || 0) > 0 ? ex.scoreVal || 0 : 0), 0) / exams.length
+    : 0;
 
   // Weighted overall: 45% Lectures + 45% Sections + 10% Exams
   const overallCompletion = Math.round(
-    (lecturesPercent * 0.45) + (sectionsPercent * 0.45) + (examsAvg * 0.10)
+    (lecturesPercent * 0.45) + (sectionsPercent * 0.45) + (examsWeighted * 0.10)
   );
 
   return {
@@ -201,8 +209,8 @@ export const generateCourseProgressData = (courseId = 'dsp', existingData = null
     stats: {
       lecturesCompletionBadge: `${lecturesPercent}% Completed`,
       sectionsCompletionBadge: `${sectionsPercent}% Completed`,
-      examsAvgBadge: `Avg: ${examsAvg}%`,
-      overallScore: `${examsAvg}%`,
+      examsAvgBadge: attemptedExams.length > 0 ? `Avg: ${examsAvg}%` : 'No attempts yet',
+      overallScore: attemptedExams.length > 0 ? `${examsAvg}%` : '—',
     },
   };
 };
@@ -214,42 +222,40 @@ export const INITIAL_PROGRESS_DATA = generateCourseProgressData('dsp');
  */
 export const getProgressData = (courseId = null) => {
   const activeCourse = courseId || getActiveCourseId();
-  const storageKey = `${STORAGE_PREFIX}${activeCourse}`;
 
-  if (typeof window === 'undefined') {
+  if (typeof window === 'undefined' || !currentUserId) {
     return generateCourseProgressData(activeCourse);
   }
 
   try {
-    const raw = localStorage.getItem(storageKey);
-    if (!raw) {
-      const initial = generateCourseProgressData(activeCourse);
-      localStorage.setItem(storageKey, JSON.stringify(initial));
-      return initial;
-    }
-
-    const parsed = JSON.parse(raw);
+    const raw = localStorage.getItem(storageKeyFor(activeCourse));
+    if (!raw) return generateCourseProgressData(activeCourse);
     // Merge with curriculum to ensure all 8 lectures and 8 sections are always tracked
-    const synced = generateCourseProgressData(activeCourse, parsed);
-    return synced;
+    return generateCourseProgressData(activeCourse, JSON.parse(raw));
   } catch {
     return generateCourseProgressData(activeCourse);
   }
 };
 
 /**
- * Save progress data to localStorage and emit event
+ * Save progress for the signed-in user (local cache + Supabase) and emit event
  */
 export const saveProgressData = (newData, courseId = null) => {
   if (typeof window === 'undefined') return;
   const activeCourse = courseId || newData?.courseId || getActiveCourseId();
-  const storageKey = `${STORAGE_PREFIX}${activeCourse}`;
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(newData));
-    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: newData }));
-  } catch (err) {
-    console.error('Error saving progress data:', err);
+  if (currentUserId) {
+    try {
+      localStorage.setItem(storageKeyFor(activeCourse), JSON.stringify(newData));
+    } catch (err) {
+      console.error('Error saving progress data:', err);
+    }
+    if (isSupabaseConfigured) {
+      saveUserData(remoteKey(activeCourse), newData).catch((err) =>
+        console.warn('Could not save progress to Supabase:', err)
+      );
+    }
   }
+  window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: newData }));
 };
 
 /**
@@ -418,12 +424,13 @@ export const submitQuizRetake = (quizId = 'q3', score = 94, courseId = null) => 
 
   const updatedExams = (current.exams || []).map((exam) => {
     if (exam.id === idStr || exam.name?.includes(idStr)) {
-      const nextAttempts = (exam.attempts || 1) + 1;
-      const isPassed = score >= 70;
+      const nextAttempts = (exam.attempts || 0) + 1;
+      const best = Math.max(score, exam.scoreVal || 0);
+      const isPassed = best >= 70;
       return {
         ...exam,
-        highestScore: `${score}%`,
-        scoreVal: score,
+        highestScore: `${best}%`,
+        scoreVal: best,
         attempts: nextAttempts,
         attemptsText: `${nextAttempts} Attempts`,
         status: isPassed ? 'passed' : 'needs_retake',
@@ -444,7 +451,7 @@ export const submitQuizRetake = (quizId = 'q3', score = 94, courseId = null) => 
 };
 
 /**
- * Reset quiz retake for demo testing
+ * Reset a quiz back to unattempted
  */
 export const resetQuizRetake = (quizId = 'q3', courseId = null) => {
   const activeCourse = courseId || getActiveCourseId();
@@ -453,16 +460,7 @@ export const resetQuizRetake = (quizId = 'q3', courseId = null) => {
 
   const updatedExams = (current.exams || []).map((exam) => {
     if (exam.id === idStr || exam.name?.includes(idStr)) {
-      return {
-        ...exam,
-        highestScore: '63%',
-        scoreVal: 63,
-        attempts: 2,
-        attemptsText: '2 Attempts',
-        status: 'needs_retake',
-        statusText: 'Needs Retake',
-        actionText: 'Retake Quiz',
-      };
+      return emptyExam(exam.id, exam.name || exam.title, exam.category);
     }
     return exam;
   });
