@@ -1,0 +1,421 @@
+[
+  {
+    "id": "dsp-l04-001",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "lti",
+      "definitions"
+    ],
+    "prompt": "A discrete-time system that satisfies both linearity and ________ is called a linear time-invariant (LTI) system.",
+    "options": [
+      "Causality",
+      "Shift invariance",
+      "Stability",
+      "Memorylessness"
+    ],
+    "correctIndex": 1,
+    "explanation": "LTI means linear and time-invariant (shift-invariant).",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-002",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse-response",
+      "definitions"
+    ],
+    "prompt": "The impulse response $h[n]$ of an LTI system is defined as the output when the input is:",
+    "options": [
+      "Unit step $u[n]$",
+      "Constant 1",
+      "Unit impulse $\\delta[n]$",
+      "Complex exponential $z^n$"
+    ],
+    "correctIndex": 2,
+    "explanation": "By definition, $h[n]=T\\{\\delta[n]\\}$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-003",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "definitions"
+    ],
+    "prompt": "The output of an LTI system with input $x[n]$ and impulse response $h[n]$ is $y[n]=x[n]*h[n]$, which equals (sum over all $k$):",
+    "options": [
+      "$x[n]\\,h[n]$",
+      "$\\sum x[k]\\,h[n+k]$",
+      "$\\sum x[n-k]\\,h[n-k]$",
+      "$\\sum x[k]\\,h[n-k]$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The convolution sum is $y[n]=\\sum_k x[k]\\,h[n-k]$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-004",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse-sequence",
+      "figure"
+    ],
+    "prompt": "Figure: a stem plot of $x[n]$ with $x[1]=2$, $x[3]=1$, and zero at every other $n$. Which expression represents the sequence $x[n]$?",
+    "options": [
+      "$\\delta[n-1]+2\\delta[n-3]$",
+      "$2\\delta[n-1]+\\delta[n-3]$",
+      "$2\\delta[n+1]+\\delta[n+3]$",
+      "$2u[n-1]+u[n-3]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "A sample of height 2 at $n=1$ is $2\\delta[n-1]$, and a sample of height 1 at $n=3$ is $\\delta[n-3]$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-005",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "shifting-property"
+    ],
+    "prompt": "Using the shifting property, $x[n]*\\delta[n-3]$ equals:",
+    "options": [
+      "$x[n+3]$",
+      "$3x[n]$",
+      "$x[n-3]$",
+      "$x[3]\\,\\delta[n]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Convolving with $\\delta[n-n_0]$ delays the signal by $n_0$, giving $x[n-3]$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-006",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "properties"
+    ],
+    "prompt": "The relation $x[n]*(h_1[n]+h_2[n])=x[n]*h_1[n]+x[n]*h_2[n]$ is known as which property of convolution?",
+    "options": [
+      "Distributive",
+      "Commutative",
+      "Associative",
+      "Identity"
+    ],
+    "correctIndex": 0,
+    "explanation": "Convolution distributes over addition.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-007",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "cascade",
+      "impulse-response"
+    ],
+    "prompt": "Two LTI systems with $h_1[n]=\\delta[n-1]$ and $h_2[n]=\\delta[n-2]$ are connected in cascade. The overall impulse response is:",
+    "options": [
+      "$\\delta[n-1]+\\delta[n-2]$",
+      "$\\delta[n-3]$",
+      "$\\delta[n-2]$",
+      "$\\delta[n-1]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "A cascade gives $h=h_1*h_2=\\delta[n-1]*\\delta[n-2]=\\delta[n-3]$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-008",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "parallel",
+      "impulse-response",
+      "figure"
+    ],
+    "prompt": "Figure: two LTI systems connected in parallel. The input $x[n]$ goes to both branches, with $h_1[n]=\\delta[n]$ in the upper branch and $h_2[n]=3\\delta[n-2]$ in the lower branch, and their outputs are added to give $y[n]$. The equivalent impulse response $h[n]$ is:",
+    "options": [
+      "$3\\delta[n-2]$",
+      "$3\\delta[n-3]$",
+      "$\\delta[n]+3\\delta[n-2]$",
+      "$3\\delta[n]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "A parallel connection adds the impulse responses: $h=h_1+h_2=\\delta[n]+3\\delta[n-2]$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-009",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "figure"
+    ],
+    "prompt": "Figure: two stem plots. $x[n]$ has $x[0]=1$, $x[1]=2$ and is zero elsewhere. $h[n]$ has $h[0]=h[1]=h[2]=1$ and is zero elsewhere. For $y[n]=x[n]*h[n]$, the value of $y[1]$ is:",
+    "options": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "correctIndex": 0,
+    "explanation": "$y[1]=x[0]h[1]+x[1]h[0]=1\\cdot1+2\\cdot1=3$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-010",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "output-length"
+    ],
+    "prompt": "If $x[n]$ is nonzero only for $0\\le n\\le 3$ and $h[n]$ is nonzero only for $0\\le n\\le 2$, then $y[n]=x[n]*h[n]$ is nonzero only for:",
+    "options": [
+      "$0\\le n\\le 2$",
+      "$0\\le n\\le 3$",
+      "$0\\le n\\le 6$",
+      "$0\\le n\\le 5$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The output length is $4+3-1=6$ samples, so $n$ runs from $0$ to $5$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-011",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "graphical-method"
+    ],
+    "prompt": "In the graphical method of convolution, the correct order of steps is:",
+    "options": [
+      "Flip, shift, multiply, sum",
+      "Shift, sum, flip, multiply",
+      "Multiply, flip, sum, shift",
+      "Sum, shift, flip, multiply"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flip $h[k]$ to get $h[-k]$, shift it by $n$, multiply with $x[k]$, then sum.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-012",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "convolution",
+      "analytical-method"
+    ],
+    "prompt": "Let $x[n]=u[n]$ and $h[n]=(0.5)^n u[n]$. The output value $y[3]$ is:",
+    "options": [
+      "1.75",
+      "1.5",
+      "1.875",
+      "2"
+    ],
+    "correctIndex": 2,
+    "explanation": "$y[3]=\\sum_{k=0}^{3}(0.5)^k=1+0.5+0.25+0.125=1.875$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-013",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "step-response",
+      "definitions"
+    ],
+    "prompt": "The impulse response $h[n]$ and the step response $s[n]$ of a discrete LTI system are related by:",
+    "options": [
+      "$h[n]=s[n]+s[n-1]$",
+      "$h[n]=s[n]*s[n]$",
+      "$h[n]=s[n+1]-s[n]$",
+      "$h[n]=s[n]-s[n-1]$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Since $\\delta[n]=u[n]-u[n-1]$, the same relation holds for the responses: $h[n]=s[n]-s[n-1]$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-014",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "step-response"
+    ],
+    "prompt": "A discrete LTI system has the step response $s[n]=(0.5)^n u[n]$. The value of $h[2]$ is:",
+    "options": [
+      "-0.25",
+      "0.25",
+      "0.5",
+      "-0.5"
+    ],
+    "correctIndex": 0,
+    "explanation": "$h[2]=s[2]-s[1]=0.25-0.5=-0.25$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-015",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "memoryless",
+      "definitions"
+    ],
+    "prompt": "Which impulse response corresponds to a memoryless system?",
+    "options": [
+      "$\\delta[n]+2\\delta[n-1]$",
+      "$2\\delta[n]$",
+      "$u[n]$",
+      "$\\delta[n-1]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "A memoryless LTI system has $h[n]=k\\,\\delta[n]$, so $y[n]=k\\,x[n]$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-016",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "figure"
+    ],
+    "prompt": "Figure: the impulse response $h[n]$ of a discrete LTI system, with $h[-1]=h[0]=h[1]=1$ and zero elsewhere. The system is:",
+    "options": [
+      "Causal",
+      "Anti-causal",
+      "Non-causal",
+      "Memoryless"
+    ],
+    "correctIndex": 2,
+    "explanation": "$h[-1]\\neq 0$ means the output depends on future input, so the system is non-causal. It is not anti-causal because $h[1]\\neq 0$ too.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-017",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "eigenfunctions",
+      "transfer-function"
+    ],
+    "prompt": "The input $x[n]=z^n$ is applied to an LTI system with impulse response $h[n]$. The output is $y[n]=$ ____, where $H(z)=\\sum h[k]\\,z^{-k}$:",
+    "options": [
+      "$h[n]\\,z^n$",
+      "$z^n/H(z)$",
+      "$H(z)\\,z^{-n}$",
+      "$H(z)\\,z^n$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$y[n]=\\sum_k h[k]z^{n-k}=z^n\\sum_k h[k]z^{-k}=H(z)z^n$.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-018",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "bibo",
+      "stability"
+    ],
+    "prompt": "For $h[n]=(0.8)^n u[n]$, the sum $\\sum|h[k]|$ equals and the system is:",
+    "options": [
+      "0.2, unstable",
+      "5, stable",
+      "$\\infty$, unstable",
+      "5, unstable"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\sum_{k=0}^{\\infty}0.8^k=\\frac{1}{1-0.8}=5<\\infty$, so the system is BIBO stable.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-019",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fir-iir"
+    ],
+    "prompt": "Which of the following is an IIR (infinite impulse response) system?",
+    "options": [
+      "$h[n]=(0.9)^n u[n]$",
+      "$h[n]=\\delta[n]-2\\delta[n-2]+\\delta[n-3]$",
+      "$h[n]=3\\delta[n]$",
+      "$h[n]=\\delta[n]+\\delta[n-1]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$(0.9)^n u[n]$ never becomes exactly zero for $n\\ge 0$, so it has infinite length. The others have a finite number of nonzero samples.",
+    "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-020",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "difference-equation",
+      "impulse-response"
+    ],
+    "prompt": "A causal LTI system is described by $y[n]+2y[n-1]=x[n]+x[n-1]$. The impulse response value $h[3]$ is:",
+    "options": [
+      "4",
+      "2",
+      "-2",
+      "-4"
+    ],
+    "correctIndex": 3,
+    "explanation": "$h[n]=-2h[n-1]+\\delta[n]+\\delta[n-1]$. So $h[0]=1$, $h[1]=-2+1=-1$, $h[2]=2$, $h[3]=-4$.",
+    "sourceFileId": "q-dsp-4a"
+  }
+]
