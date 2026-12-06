@@ -33,11 +33,11 @@ export const PdfViewerPage = () => {
           <p className="text-[11px] text-slate-500">PDF{file.parent ? ` · ${file.parent}` : ''}</p>
         </div>
         <div className="flex items-center gap-3 text-xs text-slate-600">
-          <div className="flex items-center gap-1">
+          {file.pages ? (<div className="flex items-center gap-1">
             <button aria-label="Previous page" disabled={page === 1} onClick={() => setPage((p) => p - 1)} className="rounded p-1 hover:bg-slate-100 disabled:opacity-30"><ChevronLeft size={14} /></button>
             <span>{page} / {file.pages}</span>
             <button aria-label="Next page" disabled={page === file.pages} onClick={() => setPage((p) => p + 1)} className="rounded p-1 hover:bg-slate-100 disabled:opacity-30"><ChevronRight size={14} /></button>
-          </div>
+          </div>) : null}
           <div className="flex items-center gap-1">
             <button aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(50, z - 10))} className="rounded p-1 hover:bg-slate-100"><Minus size={14} /></button>
             <span className="w-9 text-center">{zoom}%</span>
