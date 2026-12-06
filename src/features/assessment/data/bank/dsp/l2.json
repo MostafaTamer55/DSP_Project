@@ -1,0 +1,430 @@
+[
+  {
+    "id": "dsp-l02-001",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-step",
+      "definitions"
+    ],
+    "prompt": "According to the lecture, the unit step function $u(t)$ at $t = 0$ is:",
+    "options": [
+      "Equal to 1",
+      "Equal to 0",
+      "Equal to 0.5",
+      "Undefined (discontinuous at $t = 0$)"
+    ],
+    "correctIndex": 3,
+    "explanation": "$u(t)$ jumps from 0 to 1 at $t=0$, so it is discontinuous there and its value at $t=0$ is left undefined.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-002",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-step",
+      "time-shift",
+      "figure"
+    ],
+    "prompt": "Figure: a unit step that is 0 for $t < 2$ and equals 1 for $t > 2$ (the jump is at $t = 2$). Which expression represents it?",
+    "options": [
+      "$u(t+2)$",
+      "$u(t-2)$",
+      "$u(2-t)$",
+      "$2u(t)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "A step that starts at $t=2$ is $u(t-2)$: it is 0 for $t<2$ and 1 for $t>2$.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-003",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-step",
+      "time-shift"
+    ],
+    "prompt": "For the shifted unit step $u(t-3)$, the values at $t = 2$ and $t = 4$ are, respectively:",
+    "options": [
+      "0 and 1",
+      "1 and 0",
+      "1 and 1",
+      "0 and 0"
+    ],
+    "correctIndex": 0,
+    "explanation": "$u(t-3)=0$ for $t<3$ and $1$ for $t>3$, so $u(2-3)=u(-1)=0$ and $u(4-3)=u(1)=1$.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-004",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-step",
+      "time-shift",
+      "figure"
+    ],
+    "prompt": "Figure: a unit step that is 0 for $t < -1$ and equals 1 for $t > -1$ (the jump is at $t = -1$). Which expression represents the signal?",
+    "options": [
+      "$u(t-1)$",
+      "$u(1-t)$",
+      "$u(t+1)$",
+      "$-u(t+1)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "A step that starts at $t=-1$ is $u(t+1)$, since $u(t+1)=1$ when $t+1>0$, i.e. $t>-1$.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-005",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse",
+      "definitions"
+    ],
+    "prompt": "The unit impulse function $\\delta(t)$ is also known as the:",
+    "options": [
+      "Heaviside function",
+      "Dirac function",
+      "Euler function",
+      "Sinusoidal function"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\delta(t)$ is the Dirac delta (Dirac function). The Heaviside function is the unit step.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-006",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse",
+      "time-shift",
+      "figure"
+    ],
+    "prompt": "Figure: a single unit impulse (arrow of height 1) located at $t = 3$. Which expression represents it?",
+    "options": [
+      "$\\delta(t-3)$",
+      "$\\delta(t+3)$",
+      "$3\\delta(t)$",
+      "$u(t-3)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "An impulse located at $t=3$ is $\\delta(t-3)$. $3\\delta(t)$ is at the origin with weight 3, and $u(t-3)$ is a step.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-007",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "impulse",
+      "time-shift"
+    ],
+    "prompt": "Using the lecture's definition, the values of $\\delta(t-2)$ at $t = 0$, $t = 2$ and $t = 5$ are, respectively:",
+    "options": [
+      "1, 0, 0",
+      "0, 0, 1",
+      "0, 1, 0",
+      "1, 1, 1"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\delta(t-2)$ is nonzero only at $t=2$, so it is 0 at $t=0$, 1 at $t=2$, and 0 at $t=5$.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-008",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-step",
+      "impulse",
+      "concept"
+    ],
+    "prompt": "Which statement correctly compares $u(t-t_0)$ and $\\delta(t-t_0)$?",
+    "options": [
+      "Both are nonzero only at $t = t_0$",
+      "Both equal 1 for all $t > t_0$",
+      "$u$ equals 1 only at $t = t_0$; $\\delta$ equals 1 for all $t > t_0$",
+      "$u$ equals 1 for all $t > t_0$; $\\delta$ equals 1 only at $t = t_0$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The step stays at 1 for all $t>t_0$, while the impulse exists only at $t=t_0$.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-009",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "complex-exponential",
+      "euler"
+    ],
+    "prompt": "Using Euler's formula, the complex exponential $x(t) = e^{j\\omega_0 t}$ equals:",
+    "options": [
+      "$\\cos\\omega_0 t - j\\sin\\omega_0 t$",
+      "$\\sin\\omega_0 t + j\\cos\\omega_0 t$",
+      "$\\cos\\omega_0 t + j\\sin\\omega_0 t$",
+      "$\\cos\\omega_0 t \\cdot \\sin\\omega_0 t$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Euler's formula: $e^{j\\theta}=\\cos\\theta+j\\sin\\theta$.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-010",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "complex-exponential",
+      "sinusoid"
+    ],
+    "prompt": "$A\\sin(\\omega_0 t+\\theta)$ can be expressed using a complex exponential as:",
+    "options": [
+      "$A\\,\\mathrm{Re}\\{e^{j(\\omega_0 t+\\theta)}\\}$",
+      "$A\\,\\mathrm{Im}\\{e^{j(\\omega_0 t+\\theta)}\\}$",
+      "$A\\,e^{j(\\omega_0 t+\\theta)}$",
+      "$A\\,\\mathrm{Im}\\{e^{j\\omega_0 t}\\}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$e^{j(\\omega_0 t+\\theta)}=\\cos(\\omega_0 t+\\theta)+j\\sin(\\omega_0 t+\\theta)$, so the sine is the imaginary part.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-011",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "complex-exponential",
+      "period"
+    ],
+    "prompt": "The fundamental period of $x(t) = e^{j5\\pi t}$ is:",
+    "options": [
+      "0.4 s",
+      "2.5 s",
+      "$5\\pi$ s",
+      "$10\\pi$ s"
+    ],
+    "correctIndex": 0,
+    "explanation": "$\\omega_0=5\\pi$, so $T_0=2\\pi/\\omega_0=2\\pi/5\\pi=0.4$ s.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-012",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "complex-exponential",
+      "general-exponential",
+      "figure"
+    ],
+    "prompt": "Figure: the real part of $x(t)=e^{st}$, $s=\\sigma+j\\omega$. The signal oscillates and its amplitude envelope grows exponentially with time. Which statement is true?",
+    "options": [
+      "$\\sigma<0$ and $\\omega=0$",
+      "$\\sigma=0$ and $\\omega\\neq 0$",
+      "$\\sigma<0$ and $\\omega\\neq 0$",
+      "$\\sigma>0$ and $\\omega\\neq 0$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Oscillation means $\\omega\\neq0$. A growing envelope $e^{\\sigma t}$ means $\\sigma>0$.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-013",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "complex-exponential",
+      "general-exponential",
+      "figure"
+    ],
+    "prompt": "Figure: a sinusoid whose amplitude envelope decays exponentially with time. Which choice of $s=\\sigma+j\\omega$ produces it?",
+    "options": [
+      "$\\sigma>0,\\ \\omega\\neq 0$",
+      "$\\sigma<0,\\ \\omega\\neq 0$",
+      "$\\sigma=0,\\ \\omega\\neq 0$",
+      "$\\sigma<0,\\ \\omega=0$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Oscillation needs $\\omega\\neq0$, and a decaying envelope $e^{\\sigma t}$ needs $\\sigma<0$.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-014",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "complex-exponential",
+      "general-exponential"
+    ],
+    "prompt": "For $s=\\sigma+j\\omega$, the real part of $x(t)=e^{st}$ is:",
+    "options": [
+      "$e^{\\sigma t}\\sin\\omega t$",
+      "$e^{\\omega t}\\cos\\sigma t$",
+      "$e^{\\sigma t}\\cos\\omega t$",
+      "$\\cos\\omega t + j\\sin\\omega t$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$e^{st}=e^{\\sigma t}e^{j\\omega t}=e^{\\sigma t}(\\cos\\omega t+j\\sin\\omega t)$, so the real part is $e^{\\sigma t}\\cos\\omega t$.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-015",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "real-exponential",
+      "figure"
+    ],
+    "prompt": "Figure: the real exponential $x(t)=e^{\\alpha t}$, a smooth curve that passes through 1 at $t=0$ and increases as $t$ increases. Which statement is correct?",
+    "options": [
+      "$\\alpha$ is a positive real number",
+      "$\\alpha$ is a negative real number",
+      "$\\alpha=0$",
+      "$\\alpha$ is purely imaginary"
+    ],
+    "correctIndex": 0,
+    "explanation": "An increasing real exponential has $\\alpha>0$.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-016",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "real-exponential",
+      "figure"
+    ],
+    "prompt": "Figure: $x(t)=e^{\\alpha t}$, a smooth curve that passes through 1 at $t=0$ and decreases as $t$ increases. Which value of $\\alpha$ is consistent with it?",
+    "options": [
+      "$\\alpha=2$",
+      "$\\alpha=-2$",
+      "$\\alpha=0$",
+      "$\\alpha=j2$"
+    ],
+    "correctIndex": 1,
+    "explanation": "A decaying real exponential needs $\\alpha<0$; the only negative option is $\\alpha=-2$.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-017",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "sinusoid",
+      "definitions"
+    ],
+    "prompt": "In $x(t)=A\\cos(\\omega_0 t+\\theta)$, the parameter $\\theta$ represents the:",
+    "options": [
+      "Amplitude",
+      "Radian frequency in rad/s",
+      "Fundamental period",
+      "Phase angle in radians"
+    ],
+    "correctIndex": 3,
+    "explanation": "$A$ is the amplitude, $\\omega_0$ the radian frequency, and $\\theta$ the phase angle in radians.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-018",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sinusoid",
+      "frequency"
+    ],
+    "prompt": "The signal $x(t)=3\\cos(10\\pi t+\\pi/4)$ has a fundamental frequency $f_0$ equal to:",
+    "options": [
+      "10 Hz",
+      "0.2 Hz",
+      "5 Hz",
+      "$10\\pi$ Hz"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\omega_0=10\\pi$ rad/s, so $f_0=\\omega_0/2\\pi=5$ Hz.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-019",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sinusoid",
+      "frequency",
+      "figure"
+    ],
+    "prompt": "Figure: the sinusoid $x(t)=A\\cos(\\omega_0 t+\\theta)$ with amplitude 2. It has a peak at $t=0$ and further peaks at $t=0.5$ s and $t=1.0$ s. Its radian frequency $\\omega_0$ is:",
+    "options": [
+      "$4\\pi$ rad/s",
+      "2 rad/s",
+      "0.5 rad/s",
+      "$2\\pi$ rad/s"
+    ],
+    "correctIndex": 0,
+    "explanation": "Peaks are 0.5 s apart, so $T_0=0.5$ s and $\\omega_0=2\\pi/T_0=4\\pi$ rad/s.",
+    "sourceFileId": "q-dsp-2a"
+  },
+  {
+    "id": "dsp-l02-020",
+    "subject": "DSP",
+    "lectureId": "l2",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "sinusoid",
+      "phase-angle",
+      "figure"
+    ],
+    "prompt": "Figure: $x(t)=A\\cos(\\omega_0 t+\\theta)$ with $A=2$ and $\\omega_0=2\\pi$ rad/s. The signal has $x(0)=1$ and is rising at $t=0$ (its first peak is slightly after $t=0$). The phase angle $\\theta$ is:",
+    "options": [
+      "$+\\pi/3$",
+      "$+\\pi/6$",
+      "$-\\pi/6$",
+      "$-\\pi/3$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$x(0)=2\\cos\\theta=1\\Rightarrow\\cos\\theta=1/2\\Rightarrow\\theta=\\pm\\pi/3$. The slope at 0 is $-A\\omega_0\\sin\\theta$, and it is positive only if $\\sin\\theta<0$, so $\\theta=-\\pi/3$.",
+    "sourceFileId": "q-dsp-2a"
+  }
+]
