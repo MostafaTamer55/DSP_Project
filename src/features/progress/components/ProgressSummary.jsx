@@ -20,7 +20,7 @@ export const ProgressSummary = ({
   const { progressData: hookData, toggleLectureWatched } = useProgress(propData);
   const data = propData || hookData;
 
-  const overall = data?.overallCompletion ?? 78;
+  const overall = data?.overallCompletion ?? 0;
   const lectures = data?.lectures || [];
   const sections = data?.sections || [];
   const exams = data?.exams || [];
@@ -207,7 +207,7 @@ export const ProgressSummary = ({
                 Exams & Quizzes
               </h3>
               <span className="px-3 sm:px-3.5 py-1 rounded-full text-xs font-semibold bg-[#15313C] text-white shadow-xs group-hover:bg-[#1c3e4c] transition-colors">
-                {stats.examsAvgBadge || 'Avg: 88%'}
+                {stats.examsAvgBadge || 'No attempts yet'}
               </span>
             </div>
 
@@ -235,6 +235,8 @@ export const ProgressSummary = ({
                       className={`text-xs sm:text-sm font-bold ${
                         exam.status === 'needs_retake'
                           ? 'text-[#D97706]'
+                          : exam.status === 'not_started'
+                          ? 'text-[#6B8089]'
                           : 'text-[#15313C]'
                       }`}
                     >

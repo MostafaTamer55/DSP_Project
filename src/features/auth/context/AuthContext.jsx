@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { isSupabaseConfigured, supabase } from '../../../lib/supabase';
+import { setProgressUserId, syncProgressFromRemote } from '../../progress/services/progressService';
 
 const AuthContext = createContext(null);
 
@@ -32,6 +33,13 @@ const configurationError = 'Connect this app to Supabase before using accounts.'
 export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(null);
   const [isLoading, setIsLoading] = useState(isSupabaseConfigured);
+
+  // Scope progress to the signed-in user (set during render so children read the
+  // right user's data on first paint), then pull their saved progress from Supabase.
+  setProgressUserId(currentUser?.id);
+  useEffect(() => {
+    if (currentUser?.id) syncProgressFromRemote();
+  }, [currentUser?.id]);
 
   useEffect(() => {
     try {
