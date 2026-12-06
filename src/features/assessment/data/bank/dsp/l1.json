@@ -1,0 +1,1056 @@
+[
+  {
+    "id": "dsp-l01-001",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "signal-operations",
+      "scaling"
+    ],
+    "prompt": "For the discrete time signal $x(n) = \\{2, \\mathbf{4}, 6\\}$ (bold = origin, $n = 0$), the sequence $-2x(n)$ is:",
+    "options": [
+      "$\\{4, \\mathbf{8}, 12\\}$",
+      "$\\{-4, \\mathbf{-8}, -12\\}$",
+      "$\\{12, \\mathbf{8}, 4\\}$",
+      "$\\{-12, \\mathbf{-8}, -4\\}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Scaling by $-2$ multiplies every sample, so $\\{2,4,6\\}$ becomes $\\{-4,-8,-12\\}$ and the origin stays on the middle sample.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-002",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "signal-operations",
+      "time-shift"
+    ],
+    "prompt": "For the discrete time signal $x(n) = \\{2, \\mathbf{4}, 6\\}$ (bold = origin, $n = 0$), the sequence $-2x(n-2)$ is:",
+    "options": [
+      "$\\{4, \\mathbf{8}, 12\\}$",
+      "$\\{-4, -8, -12\\}$",
+      "$\\{4, \\mathbf{8}, 16\\}$",
+      "$\\{\\mathbf{0}, -4, -8, -12\\}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Delaying by 2 moves the samples to $n=1,2,3$, so $n=0$ holds 0. Multiplying by $-2$ gives $\\{\\mathbf{0},-4,-8,-12\\}$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-003",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "signal-operations",
+      "folding",
+      "time-shift"
+    ],
+    "prompt": "For the discrete time signal $x(n) = \\{2, \\mathbf{4}, 6\\}$ (bold = origin, $n = 0$), the sequence $-2x(-n+2)$ is:",
+    "options": [
+      "$\\{4, \\mathbf{8}, 12\\}$",
+      "$\\{-4, \\mathbf{-8}, -12\\}$",
+      "$\\{\\mathbf{0}, -12, -8, -4\\}$",
+      "$\\{4, \\mathbf{8}, -12\\}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$x(-n+2)$ is the folded signal shifted to $n=1,2,3$ with values $6,4,2$. Multiplying by $-2$ gives $\\{\\mathbf{0},-12,-8,-4\\}$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-004",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "signal-operations",
+      "downsampling"
+    ],
+    "prompt": "For the discrete time signal $x(n) = \\{2, \\mathbf{4}, 6, 2\\}$ (bold = origin, $n = 0$), the sequence $x(2n)$ is:",
+    "options": [
+      "$\\{4, \\mathbf{8}, 12, 4\\}$",
+      "$\\{-4, \\mathbf{-8}, -12, -4\\}$",
+      "$\\{1, \\mathbf{2}, 3, 1\\}$",
+      "$\\{\\mathbf{4}, 2\\}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Time compression keeps $x(0)=4$ and $x(2)=2$ (and $x(-2)=0$), giving $\\{\\mathbf{4}, 2\\}$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-005",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "signal-operations",
+      "upsampling"
+    ],
+    "prompt": "For the discrete time signal $x(n) = \\{2, \\mathbf{4}, 6\\}$ (bold = origin, $n = 0$), the sequence $-2x(n/2)$ is:",
+    "options": [
+      "$\\{-4, 0, \\mathbf{-8}, 0, -12\\}$",
+      "$\\{-4, \\mathbf{-8}, -12\\}$",
+      "$\\{2, \\mathbf{4}, 6\\}$",
+      "$\\{-2, \\mathbf{-4}, -6\\}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$x(n/2)$ inserts a zero between samples, then scaling by $-2$ gives $\\{-4,0,\\mathbf{-8},0,-12\\}$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-006",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "signal-operations",
+      "multiplication"
+    ],
+    "prompt": "For the discrete time signals $x_1(n) = \\{1, 2, 3, \\mathbf{4}\\}$ and $x_2(n) = \\{\\mathbf{5}, 6\\}$ (bold = origin, $n = 0$), the sequence $y(n) = x_1(n)\\cdot x_2(n)$ is:",
+    "options": [
+      "$\\{0, 0, \\mathbf{15}, 24\\}$",
+      "$\\{0, 0, 0, \\mathbf{20}, 0\\}$",
+      "$\\{1, 2, 3, \\mathbf{20}, 6\\}$",
+      "$\\{1, 2, 3, \\mathbf{4}, 5, 6\\}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Only $n=0$ overlaps: $x_1(0)\\,x_2(0)=4\\cdot5=20$. Every other sample is 0.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-007",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "signal-operations",
+      "addition"
+    ],
+    "prompt": "For the discrete time signals $x_1(n) = \\{1, 2, 3, \\mathbf{4}\\}$ and $x_2(n) = \\{\\mathbf{5}, 6\\}$ (bold = origin, $n = 0$), the sequence $y(n) = 2(x_1(n) + x_2(n))$ is:",
+    "options": [
+      "$\\{0, 0, \\mathbf{15}, 24\\}$",
+      "$\\{0, 0, \\mathbf{15}, 24, 2\\}$",
+      "$\\{1, 2, \\mathbf{3}, 9, 6\\}$",
+      "$\\{2, 4, 6, \\mathbf{18}, 12\\}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Adding sample by sample from $n=-3$ to $1$ gives $\\{1,2,3,9,6\\}$. Doubling gives $\\{2,4,6,\\mathbf{18},12\\}$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-008",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "signal-operations",
+      "subtraction"
+    ],
+    "prompt": "For the discrete time signals $x_1(n) = \\{1, 2, 3, \\mathbf{4}\\}$ and $x_2(n) = \\{\\mathbf{5}, 6\\}$ (bold = origin, $n = 0$), the sequence $y(n) = 2(x_1(n) - x_2(n))$ is:",
+    "options": [
+      "$\\{2, 4, 6, \\mathbf{-2}, -12\\}$",
+      "$\\{0, 0, \\mathbf{15}, 24, 2\\}$",
+      "$\\{1, 2, \\mathbf{3}, 9, 6\\}$",
+      "$\\{2, 4, 6, \\mathbf{18}, 12\\}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Subtracting sample by sample gives $\\{1,2,3,-1,-6\\}$. Doubling gives $\\{2,4,6,\\mathbf{-2},-12\\}$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-009",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "periodicity",
+      "sinusoid"
+    ],
+    "prompt": "The fundamental period of the sinusoidal sequence $x(n) = 5\\sin(0.05\\pi n)$ is:",
+    "options": [
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\omega_0 = 0.05\\pi = 2\\pi k/N$ gives $k/N = 1/40$, so $N = 40$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-010",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "periodicity",
+      "sinusoid"
+    ],
+    "prompt": "The fundamental period of the sinusoidal sequence $x(n) = -2\\sin(0.055\\pi n)$ is:",
+    "options": [
+      "100",
+      "200",
+      "350",
+      "400"
+    ],
+    "correctIndex": 3,
+    "explanation": "$k/N = 0.055/2 = 11/400$ in lowest terms, so $N = 400$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-011",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "periodicity",
+      "sinusoid",
+      "lcm"
+    ],
+    "prompt": "The fundamental period of the sinusoidal sequence $x(n) = 5\\sin(0.05\\pi n) + 3\\sin(0.12\\pi n)$ is:",
+    "options": [
+      "100",
+      "200",
+      "350",
+      "400"
+    ],
+    "correctIndex": 1,
+    "explanation": "The first term has period 40 and the second has $k/N = 0.06 = 3/50$, so period 50. $\\text{lcm}(40,50)=200$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-012",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-step",
+      "unit-impulse"
+    ],
+    "prompt": "$u(n) - u(n-4)$ is equal to:",
+    "options": [
+      "$\\delta(n) + \\delta(n-4)$",
+      "$\\delta(n) + \\delta(n-3)$",
+      "$\\delta(n) + \\delta(n-2)$",
+      "$\\delta(n) + \\delta(n-1) + \\delta(n-2) + \\delta(n-3)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The difference equals 1 for $n=0,1,2,3$ and 0 elsewhere.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-013",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-impulse"
+    ],
+    "prompt": "$\\delta(n-2)$ is equal to one at:",
+    "options": [
+      "$n = 0$",
+      "$n = 1$",
+      "$n = -1$",
+      "$n = 2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\delta(n-2)=1$ only when $n-2=0$, i.e. $n=2$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-014",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy"
+    ],
+    "prompt": "The energy of the following sequence $x_1(n) = \\{1, 0, -2, -3\\}$ (bold = origin, $n = 0$) is:",
+    "options": [
+      "14 Joule",
+      "15 Joule",
+      "16 Joule",
+      "17 Joule"
+    ],
+    "correctIndex": 0,
+    "explanation": "$E=\\sum |x(n)|^2 = 1+0+4+9 = 14$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-015",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy"
+    ],
+    "prompt": "The energy of $x(n)$ in the shown graph is:\n\nFigure: $x(-2)=2,\\ x(-1)=1,\\ x(0)=0,\\ x(1)=0,\\ x(2)=1,\\ x(3)=2$, and $x(n)=0$ elsewhere.",
+    "options": [
+      "10 Joule",
+      "3 Joule",
+      "12 Joule",
+      "6 Joule"
+    ],
+    "correctIndex": 0,
+    "explanation": "The samples are 2, 1, 1, 2, so $E = 4+1+1+4 = 10$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-016",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "complex-exponential"
+    ],
+    "prompt": "The energy of $x(n) = 2e^{j3n}$ is:",
+    "options": [
+      "4",
+      "8",
+      "$\\infty$",
+      "2"
+    ],
+    "correctIndex": 2,
+    "explanation": "$|x(n)|=2$ for every $n$, so the sum of $|x(n)|^2$ diverges. The energy is infinite.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-017",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "periodicity",
+      "complex-exponential"
+    ],
+    "prompt": "The fundamental period of $x(n) = e^{j(\\pi/4)n}$ is:",
+    "options": [
+      "4",
+      "2",
+      "8",
+      "16"
+    ],
+    "correctIndex": 2,
+    "explanation": "$N = 2\\pi / (\\pi/4) = 8$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-018",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "periodicity",
+      "sinusoid"
+    ],
+    "prompt": "The fundamental period of $\\cos^2(\\pi n/8)$ is:",
+    "options": [
+      "2",
+      "4",
+      "16",
+      "8"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\cos^2(\\pi n/8) = \\tfrac12\\left(1+\\cos(\\pi n/4)\\right)$, and $\\cos(\\pi n/4)$ has period 8.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-019",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-step"
+    ],
+    "prompt": "The signal shown below can be expressed in terms of unit step function as:\n\nFigure: $x(n)=1$ for $-2\\le n\\le 3$ and $x(n)=0$ otherwise.",
+    "options": [
+      "$x(n) = u(n+2) + u(n-3)$",
+      "$x(n) = u(n-2) + u(n+3)$",
+      "$x(n) = u(n+2) + u(n+3)$",
+      "$x(n) = u(n+2) - u(n-4)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The signal equals 1 for $n=-2,\\dots,3$. $u(n+2)$ starts it at $-2$ and subtracting $u(n-4)$ ends it after $n=3$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-020",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "periodicity",
+      "sinusoid",
+      "lcm"
+    ],
+    "prompt": "The fundamental period of the sinusoidal sequence $x(n) = 5\\sin(0.05\\pi n) + 3\\sin(\\pi n/3)$ is:",
+    "options": [
+      "40",
+      "6",
+      "120",
+      "240"
+    ],
+    "correctIndex": 2,
+    "explanation": "The periods are 40 and 6, and $\\text{lcm}(40,6)=120$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-021",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "system-classification"
+    ],
+    "prompt": "The type of systems which are characterized by input and the output quantized at certain levels are called as:",
+    "options": [
+      "analog",
+      "discrete",
+      "continuous",
+      "digital"
+    ],
+    "correctIndex": 1,
+    "explanation": "Answer taken from the bank's answer key.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-022",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy",
+      "power",
+      "signal-classification"
+    ],
+    "prompt": "For an energy signal:",
+    "options": [
+      "$E = 0$",
+      "$P = \\infty$",
+      "$E = \\infty$",
+      "$P = 0$"
+    ],
+    "correctIndex": 3,
+    "explanation": "An energy signal has finite energy, so its average power is $P = 0$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-023",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "periodicity",
+      "fundamental-frequency"
+    ],
+    "prompt": "What is the fundamental frequency of the discrete-time wave shown in fig a?\n\nFig a (periodic, drawn for $-6\\le n\\le 8$): $x(n)=1$ for $n=-6,-5,-4$; $-1$ for $n=-3,-2,-1$; $1$ for $n=0,1,2$; $-1$ for $n=3,4,5$; $1$ for $n=6,7,8$. The pattern continues in both directions.",
+    "options": [
+      "$\\pi/6$",
+      "$\\pi/3$",
+      "$2\\pi/8$",
+      "$\\pi$"
+    ],
+    "correctIndex": 1,
+    "explanation": "The wave repeats every $N=6$ samples, so $\\omega_0 = 2\\pi/6 = \\pi/3$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-024",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "power"
+    ],
+    "prompt": "Calculate the average power of the discrete-time wave shown in fig a?\n\nFig a (periodic, drawn for $-6\\le n\\le 8$): $x(n)=1$ for $n=-6,-5,-4$; $-1$ for $n=-3,-2,-1$; $1$ for $n=0,1,2$; $-1$ for $n=3,4,5$; $1$ for $n=6,7,8$. The pattern continues in both directions.",
+    "options": [
+      "1",
+      "6",
+      "0",
+      "-1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Every sample is $\\pm1$, so $P = \\frac1N\\sum |x(n)|^2 = 1$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-025",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy"
+    ],
+    "prompt": "What is the total energy of the signal shown in fig c?\n\nFig c: $x(n)=1$ for $n=-3,-2,-1$; $x(n)=-1$ for $n=0,1,2$; and $x(n)=0$ elsewhere.",
+    "options": [
+      "6",
+      "0",
+      "3",
+      "1"
+    ],
+    "correctIndex": 0,
+    "explanation": "The signal has six samples of magnitude 1, so $E = 6$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-026",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "signal-operations",
+      "scaling"
+    ],
+    "prompt": "In the following diagram, x[n] and y[n] are related by:\n\nFigure: $x[n]$ has samples of amplitude 2 at $n=-1,0,1$, and $y[n]$ has samples of amplitude 4 at $n=-1,0,1$.",
+    "options": [
+      "$y[n] = 2\\,x[n]$",
+      "$y[n] = -2\\,x[n]$",
+      "$y[n] = x[2n]$",
+      "$y[n] = x[-2n]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "The sample positions are unchanged and the heights go from 2 to 4, so $y[n]=2x[n]$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-027",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "signal-operations",
+      "scaling"
+    ],
+    "prompt": "x[n] and y[n] are as shown below. The relationship between x[n] and y[n] is given by:\n\nFigure: $x[n]=1$ at $n=-1,0,1$, and $y[n]=1/3$ at $n=-1,0,1$.",
+    "options": [
+      "$x[n] = y[n]/3$",
+      "$x[n] = 3\\,y[n]$",
+      "$y[n] = x[n]/3$",
+      "$y[n] = 3\\,x[n]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "The heights go from 1 to $1/3$ at the same positions, so $y[n]=x[n]/3$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-028",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "signal-operations",
+      "downsampling"
+    ],
+    "prompt": "Considering figure 3 ($x[n]$), the following figure represents $y(n) =$\n\nFigure 3: $x[n]=1$ for $-5\\le n\\le 5$ and 0 elsewhere. The second figure shows $y(n)=1$ for $-2\\le n\\le 2$ and 0 elsewhere.",
+    "options": [
+      "$y(n) = x(n/2)$",
+      "$y(n) = 3x(n)$",
+      "$y(n) = x(2n)$",
+      "$y(n) = x(3n)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$y(n)$ keeps every second sample of $x(n)$, which is time compression: $y(n)=x(2n)$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-029",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "periodicity",
+      "non-periodic"
+    ],
+    "prompt": "A discrete time signal is given by $x(n) = \\cos(n/8)\\cdot\\cos(\\pi n/8)$. The period of the signal $x[n]$ is:",
+    "options": [
+      "$16\\pi$",
+      "$16(\\pi+1)$",
+      "8",
+      "Non-periodic"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\cos(n/8)$ has $\\omega=1/8$, and $2\\pi/\\omega = 16\\pi$ is not an integer, so it is non-periodic. The product is therefore non-periodic.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-030",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dsp-processors"
+    ],
+    "prompt": "Which of the following is/are features of the digital signal processor?",
+    "options": [
+      "It can handle real-time processing.",
+      "It performs fast processing of arrays.",
+      "On-chip registers of the processor cannot store intermediate results.",
+      "Both (a) and (b)."
+    ],
+    "correctIndex": 3,
+    "explanation": "DSP processors support real-time processing and fast array processing. Their on-chip registers can store intermediate results, so (c) is false.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-031",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "even-odd",
+      "complex-exponential"
+    ],
+    "prompt": "The even part of $x(t) = e^{j2t}$ is:",
+    "options": [
+      "$\\sin(t)$",
+      "$\\sin(2t)$",
+      "$\\cos(t)$",
+      "$\\cos(2t)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$x_e(t) = \\tfrac12\\left[x(t)+x(-t)\\right] = \\tfrac12\\left(e^{j2t}+e^{-j2t}\\right) = \\cos(2t)$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-032",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "periodicity"
+    ],
+    "prompt": "The period of the signal $x(t) = (\\sin t)^2$ equals:",
+    "options": [
+      "$\\pi/2$",
+      "$\\pi/4$",
+      "$\\pi$",
+      "$2\\pi$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\sin^2 t = \\tfrac12(1-\\cos 2t)$, and $\\cos 2t$ has period $\\pi$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-033",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "periodicity",
+      "complex-exponential"
+    ],
+    "prompt": "The period of the signal $x(n) = e^{j(\\pi/2)n}$ equals:",
+    "options": [
+      "8",
+      "4",
+      "2",
+      "1"
+    ],
+    "correctIndex": 1,
+    "explanation": "$N = 2\\pi/(\\pi/2) = 4$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-034",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy"
+    ],
+    "prompt": "The energy of the signal $x(t) = e^{-3t}u(t)$ equals:",
+    "options": [
+      "1/2",
+      "1/3",
+      "1/5",
+      "1/6"
+    ],
+    "correctIndex": 3,
+    "explanation": "$E=\\int_0^\\infty e^{-6t}\\,dt = 1/6$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-035",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "power"
+    ],
+    "prompt": "The power of the signal $x(t) = 2\\sin(2t)$ equals:",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctIndex": 1,
+    "explanation": "For $A\\sin(\\omega t)$ the power is $A^2/2 = 4/2 = 2$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-036",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-step",
+      "unit-impulse"
+    ],
+    "prompt": "The output of the following difference $x(n) = 2u(n) - u(n-1)$ equals:",
+    "options": [
+      "$\\delta(n) + u(n-1)$",
+      "$2\\delta(n) + u(n-1)$",
+      "$\\delta(n) + u(n-2)$",
+      "$2\\delta(n) + u(n-2)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "At $n=0$ the value is 2 and for $n\\ge1$ it is $2-1=1$, which is $2\\delta(n)+u(n-1)$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-037",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-impulse",
+      "sampling-property"
+    ],
+    "prompt": "For the signal $x(n) = \\{\\mathbf{1}, 2, 3, -1\\}$ (bold = origin, $n = 0$), what is the output of $x(n)\\cdot\\delta(n-2)$?",
+    "options": [
+      "$\\delta(n)$",
+      "$2\\delta(n-1)$",
+      "$3\\delta(n-2)$",
+      "$-\\delta(n-3)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multiplying by $\\delta(n-2)$ picks $x(2)=3$, giving $3\\delta(n-2)$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-038",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-impulse",
+      "sampling-property"
+    ],
+    "prompt": "The multiplication of the signal $t\\cdot\\delta(t)$ equals:",
+    "options": [
+      "$\\delta(t)$",
+      "$t$",
+      "1",
+      "0"
+    ],
+    "correctIndex": 3,
+    "explanation": "$t\\,\\delta(t) = 0\\cdot\\delta(t) = 0$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-039",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-impulse",
+      "sifting"
+    ],
+    "prompt": "The output of $\\int (3t^2+1)\\,\\delta(t)\\,dt$ over the interval $[-1, 1]$ is:",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "correctIndex": 0,
+    "explanation": "The impulse at $t=0$ lies inside the interval, so the result is $3(0)^2+1 = 1$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-040",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-impulse",
+      "sifting"
+    ],
+    "prompt": "The output of $\\int (3t^2+1)\\,\\delta(t)\\,dt$ over the interval $[1, 2]$ is:",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "correctIndex": 3,
+    "explanation": "The impulse at $t=0$ lies outside $[1,2]$, so the integral is 0.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-041",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "unit-impulse",
+      "sifting"
+    ],
+    "prompt": "The output of $\\int e^{-2t}\\,\\delta(2t)\\,dt$ over the interval $[1, 2]$ is:",
+    "options": [
+      "0.5",
+      "1",
+      "2",
+      "None of the above"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\delta(2t)=\\tfrac12\\delta(t)$ sits at $t=0$, outside $[1,2]$, so the integral is 0, which is none of the options.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-042",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-step",
+      "unit-impulse"
+    ],
+    "prompt": "The derivative of the signal $2u(t-2)$ equals:",
+    "options": [
+      "$\\delta(t)$",
+      "$2\\delta(t)$",
+      "$4\\delta(t)$",
+      "$2\\delta(t-2)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\frac{d}{dt}u(t-2)=\\delta(t-2)$, so the derivative is $2\\delta(t-2)$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-043",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-impulse",
+      "signum"
+    ],
+    "prompt": "The derivative of the signal $x(t) = \\text{sgn}(t)$ equals:",
+    "options": [
+      "$\\delta(t)$",
+      "$2\\delta(t)$",
+      "$4\\delta(t)$",
+      "$2\\delta(t-2)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\text{sgn}(t)$ jumps from $-1$ to $1$ at $t=0$, a jump of 2, so its derivative is $2\\delta(t)$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-044",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-step"
+    ],
+    "prompt": "The following figure can be represented by:\n\nFigure: $x(n)=0$ for $n<k$ and $x(n)=1$ for $n\\ge k$.",
+    "options": [
+      "$u(n)$",
+      "$u(n-k)$",
+      "$\\delta(n)$",
+      "$\\delta(n-k)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "The signal is 0 before $n=k$ and 1 from $n=k$ onward, which is $u(n-k)$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-045",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "true_false",
+    "difficulty": 2,
+    "tags": [
+      "unit-impulse",
+      "scaling-property"
+    ],
+    "prompt": "$\\delta(at) = a\\cdot\\delta(t)$",
+    "correct": false,
+    "explanation": "The scaling property is $\\delta(at)=\\frac{1}{|a|}\\delta(t)$, not $a\\,\\delta(t)$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-046",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "power",
+      "signal-classification"
+    ],
+    "prompt": "If $x(t) = e^{-at}u(t)$, then $x(t)$ is:",
+    "options": [
+      "Power signal",
+      "Energy signal",
+      "Neither power nor energy signal"
+    ],
+    "correctIndex": 1,
+    "explanation": "For $a>0$, $E=\\int_0^\\infty e^{-2at}dt = \\frac{1}{2a}$ is finite, so it is an energy signal.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-047",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "power",
+      "signal-classification"
+    ],
+    "prompt": "If $x[n] = (-0.5)^n u[n]$, then $x(n)$ is:",
+    "options": [
+      "Power signal",
+      "Energy signal",
+      "Neither power nor energy signal"
+    ],
+    "correctIndex": 1,
+    "explanation": "$E=\\sum_{n=0}^\\infty (0.25)^n = 4/3$ is finite, so it is an energy signal.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-048",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "power",
+      "signal-classification"
+    ],
+    "prompt": "If $x(t) = t\\cdot u(t)$, then $x(t)$ is:",
+    "options": [
+      "Power signal",
+      "Energy signal",
+      "Neither power nor energy signal"
+    ],
+    "correctIndex": 2,
+    "explanation": "The ramp grows without bound, so both its energy and its average power are infinite.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-049",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-ramp"
+    ],
+    "prompt": "The discrete time function defined as $x(n) = n$ for $n \\ge 0$; $x(n) = 0$ for $n < 0$ is a:",
+    "options": [
+      "Unit sample signal",
+      "Unit step signal",
+      "Unit ramp signal",
+      "None of the mentioned"
+    ],
+    "correctIndex": 2,
+    "explanation": "A signal that grows linearly with $n$ for $n\\ge0$ is the unit ramp.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-050",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-impulse"
+    ],
+    "prompt": "The function given by $x(n) = 1$ for $n = 0$; $x(n) = 0$ for $n \\neq 0$ is a:",
+    "options": [
+      "Step function",
+      "Ramp function",
+      "Triangular function",
+      "Impulse function"
+    ],
+    "correctIndex": 3,
+    "explanation": "A single unit sample at $n=0$ is the unit impulse $\\delta(n)$.",
+    "sourceFileId": "q-dsp-1a"
+  },
+  {
+    "id": "dsp-l01-051",
+    "subject": "DSP",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "impulse-decomposition"
+    ],
+    "prompt": "Resolve the sequence $x(n) = \\{2, \\mathbf{4}, 0, 3\\}$ (bold = origin, $n = 0$) into a sum of weighted impulse sequences:",
+    "options": [
+      "$2\\delta(n) + 4\\delta(n-1) + 3\\delta(n-3)$",
+      "$2\\delta(n+1) + 4\\delta(n) + 3\\delta(n-2)$",
+      "$2\\delta(n) + 4\\delta(n-1) + 3\\delta(n-2)$",
+      "None of the mentioned"
+    ],
+    "correctIndex": 1,
+    "explanation": "With the origin on 4, the samples are at $n=-1,0,2$ with values 2, 4, 3, giving $2\\delta(n+1)+4\\delta(n)+3\\delta(n-2)$.",
+    "sourceFileId": "q-dsp-1a"
+  }
+]
