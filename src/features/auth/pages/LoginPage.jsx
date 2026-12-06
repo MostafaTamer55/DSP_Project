@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -8,7 +8,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const LoginPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { login } = useAuth();
+  const { login, getLoginLockStatus } = useAuth();
 
   const [email, setEmail] = useState(location.state?.email || '');
   const [password, setPassword] = useState('');
@@ -17,6 +17,46 @@ export const LoginPage = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
+  // Lockout: { permanent, until (ms timestamp) } or null
+  const [lock, setLock] = useState(null);
+  const [now, setNow] = useState(Date.now());
+
+  const applyLock = (status) => {
+    if (status?.locked) {
+      setLock({ permanent: status.permanent, until: Date.now() + status.secondsRemaining * 1000 });
+      setNow(Date.now());
+    } else {
+      setLock(null);
+    }
+  };
+
+  const secondsLeft = lock && !lock.permanent ? Math.max(0, Math.ceil((lock.until - now) / 1000)) : 0;
+  const isLocked = Boolean(lock && (lock.permanent || secondsLeft > 0));
+
+  useEffect(() => {
+    if (!lock || lock.permanent) return undefined;
+    const id = setInterval(() => {
+      const t = Date.now();
+      setNow(t);
+      if (t >= lock.until) setLock(null);
+    }, 1000);
+    return () => clearInterval(id);
+  }, [lock]);
+
+  // Re-check the server when the user changes/enters an email (blur), so the
+  // countdown shows even before they submit.
+  const checkLockForEmail = async () => {
+    const clean = email.trim();
+    if (!EMAIL_REGEX.test(clean)) return;
+    applyLock(await getLoginLockStatus(clean));
+  };
+
+  const formatCountdown = (total) => {
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  };
+
   const registrationSuccess = Boolean(location.state?.registered);
   const redirectTo = location.state?.from?.pathname || '/dashboard';
 
@@ -24,6 +64,7 @@ export const LoginPage = () => {
     e.preventDefault();
 
     setErrorMessage('');
+    if (isLocked) return;
 
     const errors = {};
     const cleanEmail = email.trim();
@@ -55,6 +96,12 @@ export const LoginPage = () => {
       navigate(redirectTo, { replace: true });
       return;
     }
+
+    if (result.reason === 'LOCKED') {
+      applyLock(result.lock);
+      return;
+    }
+    if (result.lock) applyLock(result.lock);
 
     if (result.reason === 'ACCOUNT_NOT_FOUND') {
       setErrorMessage('No account was found with this email. Please create an account first.');
@@ -101,8 +148,38 @@ export const LoginPage = () => {
         </div>
       )}
 
+      {/* Lockout banner */}
+      {isLocked && (
+        <div className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-[#FCEDED] border border-[#FACBCD] flex items-center gap-3.5" role="alert">
+          <AlertCircle className="w-5 h-5 text-[#E5484D] shrink-0" />
+          <div className="text-left">
+            {lock.permanent ? (
+              <>
+                <p className="text-xs sm:text-[13px] font-semibold text-[#15313C] leading-tight">
+                  This account is locked after too many failed attempts.
+                </p>
+                <p className="text-[11px] sm:text-xs text-[#6B8089] mt-0.5 leading-tight">
+                  تم قفل الحساب. استخدم{' '}
+                  <Link to="/forgot-password" className="underline font-semibold">Forgot password</Link>{' '}
+                  لإعادة تعيين كلمة المرور وفتحه.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-xs sm:text-[13px] font-semibold text-[#15313C] leading-tight">
+                  Too many failed attempts. Try again in {formatCountdown(secondsLeft)}.
+                </p>
+                <p className="text-[11px] sm:text-xs text-[#6B8089] mt-0.5 leading-tight">
+                  محاولات كتير غلط. حاول تاني بعد {formatCountdown(secondsLeft)}.
+                </p>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Validation Error Banner (screen/auth/login/invalid-credentials) */}
-      {hasError && (
+      {hasError && !isLocked && (
         <div className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-[#FCEDED] border border-[#FACBCD] flex items-center gap-3.5 animate-in fade-in duration-200">
           <AlertCircle className="w-5 h-5 text-[#E5484D] shrink-0" />
           <div className="text-left">
@@ -143,6 +220,7 @@ export const LoginPage = () => {
                 setFieldErrors((prev) => ({ ...prev, email: undefined }));
                 if (hasError) setErrorMessage('');
               }}
+              onBlur={checkLockForEmail}
               placeholder="name@example.com"
               autoComplete="email"
               className={`w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-xl border text-sm text-[#15313C] placeholder:text-[#B5C2C7] outline-none transition-all ${
@@ -222,7 +300,7 @@ export const LoginPage = () => {
         <div className="pt-2">
           <button
             type="submit"
-            disabled={isLoading}
+            disabled={isLoading || isLocked}
             className="w-full bg-[#15313C] hover:bg-[#112730] active:scale-[0.99] text-[#CCEB74] py-3 sm:py-3.5 px-6 rounded-full font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-all duration-150 cursor-pointer disabled:opacity-75"
           >
             {isLoading ? (

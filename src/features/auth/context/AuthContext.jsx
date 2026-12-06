@@ -63,13 +63,47 @@ export const AuthProvider = ({ children }) => {
     };
   }, []);
 
+  const parseLockStatus = (data) => ({
+    locked: Boolean(data?.locked),
+    permanent: Boolean(data?.permanent),
+    secondsRemaining: Number(data?.seconds_remaining) || 0,
+    failedCount: Number(data?.failed_count) || 0,
+  });
+
+  // Server-side lockout state, keyed by email (shared across browsers/devices).
+  // If the RPCs are not installed yet (schema.sql not run) we fail open.
+  const getLoginLockStatus = async (email) => {
+    if (!supabase) return null;
+    const { data, error } = await supabase.rpc('login_lock_status', { p_email: email });
+    return error ? null : parseLockStatus(data);
+  };
+
   const login = async (email, password) => {
     if (!supabase) return { success: false, error: configurationError };
+    const cleanEmail = email.trim();
+
+    const before = await getLoginLockStatus(cleanEmail);
+    if (before?.locked) return { success: false, reason: 'LOCKED', lock: before };
+
     const { data, error } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
+      email: cleanEmail,
       password,
     });
-    if (error) return { success: false, reason: 'AUTH_FAILED', error: error.message };
+    if (error) {
+      const badCredentials =
+        error.code === 'invalid_credentials' || /invalid login credentials/i.test(error.message || '');
+      if (badCredentials) {
+        const { data: lockData, error: rpcError } = await supabase.rpc('record_login_failure', {
+          p_email: cleanEmail,
+        });
+        const lock = rpcError ? null : parseLockStatus(lockData);
+        if (lock?.locked) return { success: false, reason: 'LOCKED', lock };
+        return { success: false, reason: 'INCORRECT_PASSWORD', lock, error: error.message };
+      }
+      return { success: false, reason: 'AUTH_FAILED', error: error.message };
+    }
+    // Signed in: reset the failure counter (uses the new session's JWT).
+    await supabase.rpc('clear_login_attempts');
     const user = toCurrentUser(data.user);
     setCurrentUser(user);
     return { success: true, user };
@@ -94,6 +128,8 @@ export const AuthProvider = ({ children }) => {
     if (!supabase) throw new Error(configurationError);
     const { error } = await supabase.auth.updateUser({ password: newPassword });
     if (error) throw error;
+    // A completed password reset also lifts any login lockout.
+    await supabase.rpc('clear_login_attempts');
     return true;
   };
 
@@ -136,6 +172,7 @@ export const AuthProvider = ({ children }) => {
         isLoading,
         isSupabaseConfigured,
         login,
+        getLoginLockStatus,
         signup,
         updatePassword,
         updateCohort,
