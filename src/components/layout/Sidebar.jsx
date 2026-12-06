@@ -6,6 +6,7 @@ import {
   Video,
   Layers,
   FileQuestion,
+  ClipboardCheck,
   TrendingUp,
   Settings,
   Sparkles,
@@ -18,6 +19,7 @@ const navigationLinks = [
   { name: 'Lectures', path: '/lectures', icon: Video, badge: '12' },
   { name: 'Sections', path: '/sections', icon: Layers, badge: '6' },
   { name: 'Exam Bank', path: '/exam-bank', icon: FileQuestion },
+  { name: 'Assessment', path: '/assessment', icon: ClipboardCheck },
   { name: 'Progress', path: '/progress', icon: TrendingUp },
   { name: 'Settings', path: '/settings', icon: Settings },
 ];

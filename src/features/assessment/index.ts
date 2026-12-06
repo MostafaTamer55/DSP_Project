@@ -4,4 +4,5 @@ export { assessmentService } from './assessmentService';
 export type { AssessmentService } from './assessmentService';
 export { gradeQuestion } from './grading';
 export { default as AssessmentPlaceholderPage } from './pages/AssessmentPlaceholderPage';
+export { default as AssessmentPage } from './pages/AssessmentPage';
 export const ASSESSMENT_ENGINE_ENABLED = import.meta.env.VITE_ENABLE_ASSESSMENT_ENGINE === 'true';
