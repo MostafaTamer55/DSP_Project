@@ -1,0 +1,842 @@
+[
+  {
+    "id": "dsp-l03-001",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "memory",
+      "definitions"
+    ],
+    "prompt": "A continuous-time or discrete-time system is classified as memoryless (static) if its output at any instant $t_0$ (or $n_0$) depends only on:",
+    "options": [
+      "Past and present values of the input signal",
+      "The input value at that exact same instant $t_0$ (or $n_0$)",
+      "Future values of the input signal",
+      "Past values of the output signal"
+    ],
+    "correctIndex": 1,
+    "explanation": "A memoryless system's output at an instant depends only on the input at that same instant.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-002",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "memory",
+      "causality"
+    ],
+    "prompt": "Consider an ideal capacitor modeled by the input-output relation $y(t)=\\frac{1}{C}\\int_{-\\infty}^{t}x(\\tau)\\,d\\tau$. How is this continuous-time system classified with respect to memory and causality?",
+    "options": [
+      "Memoryless and Causal",
+      "With Memory and Non-causal",
+      "With Memory and Causal",
+      "Memoryless and Non-causal"
+    ],
+    "correctIndex": 2,
+    "explanation": "The integral accumulates all past input values (memory) and uses nothing after $t$ (causal).",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-003",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "discrete-time"
+    ],
+    "prompt": "Which of the following discrete-time systems is causal for all integer values of $n$?",
+    "options": [
+      "$y[n]=x[-n]$",
+      "$y[n]=x[3n]$",
+      "$y[n]=x[n^2-1]$",
+      "$y[n]=\\sum_{k=n-3}^{n} e^{x[k]}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The summation uses only $x[n-3],\\dots,x[n]$ (present and past), so it is causal. The other three need future samples for some $n$.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-004",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "time-scaling"
+    ],
+    "prompt": "For the continuous-time system $y(t)=x(t^2)$, evaluating the output at $t=-2$ requires the input at $t=4$. Therefore, this system is classified as:",
+    "options": [
+      "Causal and Memoryless",
+      "Non-causal and With Memory",
+      "Causal and With Memory",
+      "Non-causal and Memoryless"
+    ],
+    "correctIndex": 1,
+    "explanation": "$y(-2)$ depends on the future value $x(4)$ (non-causal), and the output at $t$ uses the input at a different instant $t^2$ (memory).",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-005",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "memory",
+      "causality"
+    ],
+    "prompt": "Which of the following statements regarding the relationship between memory and causality is always true?",
+    "options": [
+      "All causal systems are memoryless",
+      "All systems with memory are non-causal",
+      "All memoryless systems are causal",
+      "Non-causal systems can be memoryless"
+    ],
+    "correctIndex": 2,
+    "explanation": "A memoryless system uses only the present input, so it can never depend on the future, hence it is causal.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-006",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "linearity"
+    ],
+    "prompt": "An amplifier with an additive DC bias is described by $y(t)=a\\,x(t)+b$, where $a$ and $b$ are real constants. Under what condition is this system linear?",
+    "options": [
+      "$a=0$ and $b\\neq 0$",
+      "$b=0$ for any finite constant $a$",
+      "$a=1$ and $b=1$",
+      "Never linear for any values of $a$ and $b$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Linearity requires zero input to give zero output, so the bias must vanish: $b=0$ (any finite $a$).",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-007",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "linearity"
+    ],
+    "prompt": "Which of the following input-output relationships represents a linear continuous-time system?",
+    "options": [
+      "$y(t)=e^{x(t)}$",
+      "$y(t)=\\cos(x(t))$",
+      "$y(t)=\\dfrac{dx(t)}{dt}$",
+      "$y(t)=x^2(t)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Differentiation satisfies additivity and homogeneity. The exponential, cosine and squarer are non-linear.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-008",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "linearity",
+      "causality",
+      "memory"
+    ],
+    "prompt": "Consider the discrete-time system defined by $y[n]=a\\,x[n]+b\\,x^2[n-1]$, with $b\\neq 0$. Which set of properties accurately describes this system?",
+    "options": [
+      "Non-linear, Causal, With Memory",
+      "Linear, Causal, With Memory",
+      "Non-linear, Non-causal, Memoryless",
+      "Linear, Non-causal, Memoryless"
+    ],
+    "correctIndex": 0,
+    "explanation": "The $x^2[n-1]$ term makes it non-linear, it uses only present and past input (causal), and $x[n-1]$ means memory.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-009",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "time-invariance",
+      "linearity"
+    ],
+    "prompt": "A discrete-time system is given by $y[n]=n\\,x[n]$. Comparing the shifted output $y[n-n_0]$ with the response to a shifted input $T\\{x[n-n_0]\\}$ shows that the system is:",
+    "options": [
+      "Time-Invariant and Non-linear",
+      "Time-Varying and Linear",
+      "Time-Invariant and Linear",
+      "Time-Varying and Non-linear"
+    ],
+    "correctIndex": 1,
+    "explanation": "$y[n-n_0]=(n-n_0)x[n-n_0]$ but $T\\{x[n-n_0]\\}=n\\,x[n-n_0]$, so it is time-varying. It is linear because the gain $n$ does not depend on the input.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-010",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "bibo",
+      "definitions"
+    ],
+    "prompt": "A system is defined to be BIBO (Bounded-Input, Bounded-Output) Stable if:",
+    "options": [
+      "$|x(t)|\\le M$ implies $|y(t)|\\to\\infty$ as $t\\to\\infty$",
+      "Every bounded input $|x(t)|\\le M$ produces a bounded output $|y(t)|\\le K$",
+      "At least one bounded input produces a bounded output",
+      "The output depends only on past inputs"
+    ],
+    "correctIndex": 1,
+    "explanation": "BIBO stability means every bounded input gives a bounded output.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-011",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "linearity",
+      "time-invariance",
+      "causality"
+    ],
+    "prompt": "Consider the continuous-time moving-average system $y(t)=\\frac{1}{T}\\int_{t-T/2}^{t+T/2}x(\\tau)\\,d\\tau$, where $T>0$. Which combination of properties holds true?",
+    "options": [
+      "Linear, Time-Invariant, Non-causal",
+      "Linear, Time-Varying, Causal",
+      "Non-linear, Time-Invariant, Causal",
+      "Linear, Time-Invariant, Causal"
+    ],
+    "correctIndex": 0,
+    "explanation": "Integration is linear, shifting the input only shifts the output (time-invariant), and the upper limit $t+T/2>t$ uses future input (non-causal).",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-012",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "linearity",
+      "time-invariance",
+      "sampling"
+    ],
+    "prompt": "An ideal impulse sampler is modeled by $y(t)=\\sum_{k=-\\infty}^{\\infty}x(t)\\,\\delta(t-kT_s)$. How are its linearity and time-invariance classified?",
+    "options": [
+      "Linear and Time-Invariant",
+      "Non-linear and Time-Invariant",
+      "Non-linear and Time-Varying",
+      "Linear and Time-Varying"
+    ],
+    "correctIndex": 3,
+    "explanation": "It is linear in $x(t)$, but delaying the input does not delay the impulse train $\\delta(t-kT_s)$, so it is time-varying.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-013",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "modulation",
+      "properties"
+    ],
+    "prompt": "A sinusoidal amplitude modulator is described by $y(t)=x(t)\\cos(\\omega_c t)$. Which of the following statements is FALSE about this system?",
+    "options": [
+      "The system is Linear",
+      "The system is Time-Invariant",
+      "The system is Memoryless and Causal",
+      "The system is BIBO Stable"
+    ],
+    "correctIndex": 1,
+    "explanation": "The carrier $\\cos(\\omega_c t)$ depends on absolute time, so the system is time-varying; the claim of time-invariance is false.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-014",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "first-difference",
+      "bibo",
+      "properties"
+    ],
+    "prompt": "For the discrete-time first-difference system $y[n]=x[n]-x[n-1]$, if the input is the unit step $x[n]=u[n]$, the output $y[n]$ is bounded, proving that the system is:",
+    "options": [
+      "Linear, Time-Invariant, Causal, and BIBO Stable",
+      "Linear, Time-Varying, Causal, and BIBO Stable",
+      "Linear, Time-Invariant, Non-causal, and Unstable",
+      "Non-linear, Time-Invariant, Causal, and BIBO Stable"
+    ],
+    "correctIndex": 0,
+    "explanation": "The first difference is linear, time-invariant and causal. Since $|y[n]|\\le |x[n]|+|x[n-1]|\\le 2M$, it is BIBO stable.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-015",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "causality",
+      "integrator"
+    ],
+    "prompt": "Consider the continuous-time integrator $y(t)=\\int_{0}^{t+t_0}x(\\tau)\\,d\\tau$ where $t_0>0$ is a positive constant. This system is non-causal because:",
+    "options": [
+      "The lower limit of integration is fixed at zero",
+      "Integration is inherently a non-linear operation",
+      "The upper limit $t+t_0>t$ depends on future values of $x(\\tau)$",
+      "The system output is unbounded for a step input"
+    ],
+    "correctIndex": 2,
+    "explanation": "The output at time $t$ uses input up to $t+t_0$, which is in the future.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-016",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "system-architecture"
+    ],
+    "prompt": "A discrete-time system that accepts $m$ distinct input sequences $x_1[k],x_2[k],\\dots,x_m[k]$ and produces $n$ output sequences $y_1[k],y_2[k],\\dots,y_n[k]$ (where $m>1$, $n>1$) is designated as:",
+    "options": [
+      "SISO DT System",
+      "MIMO CT System",
+      "MIMO DT System",
+      "SIMO DT System"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multiple inputs and multiple outputs make it MIMO, and sequences indexed by $k$ make it discrete-time (DT).",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-017",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "memory"
+    ],
+    "prompt": "Which of the following input-output equations represents a memoryless system?",
+    "options": [
+      "$y(t)=x(t)+x(t+1)$",
+      "$y[n]=\\sum_{k=-\\infty}^{n}x[k]$",
+      "$y(t)=a\\,x(t)+b$",
+      "$y[n]=x[n-1]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Only $y(t)=a\\,x(t)+b$ depends on the input at the same instant alone.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-018",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "memory"
+    ],
+    "prompt": "How is the discrete-time non-linear system $y[n]=e^{-x[n]}$ classified in terms of causality and memory?",
+    "options": [
+      "Causal and With Memory",
+      "Non-causal and Memoryless",
+      "Causal and Memoryless",
+      "Non-causal and With Memory"
+    ],
+    "correctIndex": 2,
+    "explanation": "The output at $n$ depends only on $x[n]$, so it is memoryless, and therefore causal.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-019",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "time-reversal"
+    ],
+    "prompt": "For the time-reversal system $y[n]=x[-n]$, evaluating the output at $n=-3$ requires the input sample $x[3]$. Consequently, this system is:",
+    "options": [
+      "Causal because $-3<0$",
+      "Non-causal because $3>-3$ (depends on future input)",
+      "Memoryless for all $n$",
+      "Causal for negative $n$ only"
+    ],
+    "correctIndex": 1,
+    "explanation": "$y[-3]$ needs the future sample $x[3]$, so the system is non-causal.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-020",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "accumulator"
+    ],
+    "prompt": "Consider the discrete-time accumulator $y[n]=\\sum_{k=0}^{n+n_0}x[k]$ where $n_0$ is a positive integer ($n_0\\ge 1$). This system is:",
+    "options": [
+      "Causal and Memoryless",
+      "Causal and With Memory",
+      "Non-causal and With Memory",
+      "Non-causal and Memoryless"
+    ],
+    "correctIndex": 2,
+    "explanation": "The sum goes up to $x[n+n_0]$, a future sample (non-causal), and it adds many samples (memory).",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-021",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "linearity",
+      "superposition"
+    ],
+    "prompt": "For a transformation operator $T\\{\\cdot\\}$ to satisfy the superposition property (linearity) for arbitrary inputs $x_1(t)$, $x_2(t)$ and constants $a_1$, $a_2$, which condition must hold?",
+    "options": [
+      "$T\\{a_1x_1(t)+a_2x_2(t)\\}=a_1T\\{x_1(t)\\}+a_2T\\{x_2(t)\\}$",
+      "$T\\{x_1(t)\\cdot x_2(t)\\}=T\\{x_1(t)\\}\\cdot T\\{x_2(t)\\}$",
+      "$T\\{x(t-t_0)\\}=y(t-t_0)$",
+      "$T\\{a_1x_1(t)+a_2x_2(t)\\}=(a_1+a_2)\\,T\\{x_1(t)+x_2(t)\\}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Superposition combines additivity and homogeneity, which is exactly condition A. Option C is time-invariance.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-022",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "linearity",
+      "causality",
+      "memory"
+    ],
+    "prompt": "The squarer system $y(t)=[x(t)]^2$ is completely classified as:",
+    "options": [
+      "Linear, Causal, Memoryless",
+      "Non-linear, Non-causal, With Memory",
+      "Non-linear, Causal, Memoryless",
+      "Linear, Non-causal, Memoryless"
+    ],
+    "correctIndex": 2,
+    "explanation": "Squaring violates superposition (non-linear) and uses only the present input (memoryless, causal).",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-023",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "linearity",
+      "causality"
+    ],
+    "prompt": "Consider the phase/amplitude distortion system $y(t)=\\cos(x(t))$. Which of the following descriptions is accurate?",
+    "options": [
+      "Linear, Causal, Memoryless",
+      "Non-linear, Causal, Memoryless",
+      "Non-linear, Causal, With Memory",
+      "Linear, Non-causal, Memoryless"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zero input gives $\\cos(0)=1\\neq 0$, so it is non-linear, and it depends only on the present input.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-024",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "linearity",
+      "zero-input"
+    ],
+    "prompt": "A necessary condition for any system to be linear is that a zero input ($x(t)=0$) must yield a zero output ($y(t)=0$). Why does $y(t)=3x(t)+5$ violate linearity?",
+    "options": [
+      "Because $T\\{a_1x_1+a_2x_2\\}$ produces $+5$ instead of $+5(a_1+a_2)$",
+      "Because the gain factor 3 is greater than unity",
+      "Because the system is time-varying",
+      "Because the system is non-causal"
+    ],
+    "correctIndex": 0,
+    "explanation": "$T\\{a_1x_1+a_2x_2\\}=3(a_1x_1+a_2x_2)+5$, while $a_1T\\{x_1\\}+a_2T\\{x_2\\}$ gives $+5(a_1+a_2)$. Also, zero input gives output 5.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-025",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "time-invariance"
+    ],
+    "prompt": "When testing $y[n]=n\\,x[n]$ for time-invariance, what is the expression for the delayed output $y[n-n_0]$ versus the system response to the delayed input $T\\{x[n-n_0]\\}$?",
+    "options": [
+      "$y[n-n_0]=n\\,x[n-n_0]$ and $T\\{x[n-n_0]\\}=(n-n_0)\\,x[n-n_0]$",
+      "$y[n-n_0]=(n-n_0)\\,x[n-n_0]$ and $T\\{x[n-n_0]\\}=n\\,x[n-n_0]$",
+      "Both equal $(n-n_0)\\,x[n-n_0]$",
+      "Both equal $n\\,x[n-n_0]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Replacing $n$ by $n-n_0$ in $y[n]$ gives $(n-n_0)x[n-n_0]$; applying the system to the shifted input gives $n\\,x[n-n_0]$. They differ.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-026",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "time-invariance",
+      "sampling"
+    ],
+    "prompt": "Why is the ideal impulse train sampler $y(t)=\\sum_{k=-\\infty}^{\\infty}x(t)\\,\\delta(t-kT_s)$ classified as Time-Varying?",
+    "options": [
+      "Shifting the input $x(t-t_0)$ leaves the impulse train at $\\delta(t-kT_s)$ instead of $\\delta(t-t_0-kT_s)$",
+      "The Dirac delta function $\\delta(t)$ is non-linear",
+      "The summation limits extend from $-\\infty$ to $+\\infty$",
+      "The sampling period $T_s$ varies with input amplitude"
+    ],
+    "correctIndex": 0,
+    "explanation": "The sampling instants are fixed in time, so a shifted input is sampled at different points than a shifted output.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-027",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "time-invariance",
+      "modulation"
+    ],
+    "prompt": "In the amplitude modulator $y(t)=x(t)\\cos(\\omega_c t)$, delaying the input by $t_0$ produces $T\\{x(t-t_0)\\}=x(t-t_0)\\cos(\\omega_c t)$, whereas $y(t-t_0)$ equals:",
+    "options": [
+      "$x(t)\\cos(\\omega_c(t-t_0))$",
+      "$x(t-t_0)\\cos(\\omega_c t)$",
+      "$x(t-t_0)\\cos(\\omega_c(t-t_0))$",
+      "$x(t+t_0)\\cos(\\omega_c(t+t_0))$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Replace $t$ by $t-t_0$ everywhere in $y(t)$. It differs from $T\\{x(t-t_0)\\}$, so the system is time-varying.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-028",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "bibo",
+      "first-difference"
+    ],
+    "prompt": "If the input to the system $y[n]=a\\,(x[n]-x[n-1])$ is the unit step $x[n]=u[n]$, what is the resulting output sequence $y[n]$?",
+    "options": [
+      "$y[n]=a\\,u[n]$ (Bounded by $|a|$)",
+      "$y[n]=a\\,\\delta[n]$ (Bounded by $|a|$)",
+      "$y[n]=a\\,n\\,u[n]$ (Unbounded ramp)",
+      "$y[n]=0$ for all $n$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$u[n]-u[n-1]=\\delta[n]$, so $y[n]=a\\,\\delta[n]$, which is bounded by $|a|$.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-029",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "time-scaling"
+    ],
+    "prompt": "Consider the discrete-time time-compression system $y[n]=x[3n]$. Which statement correctly explains why this system is non-causal?",
+    "options": [
+      "For $n=0$, $y[0]=x[0]$",
+      "For $n=-1$, $y[-1]=x[-3]$",
+      "For $n=1$, $y[1]=x[3]$ which depends on a future sample",
+      "Because the factor 3 is an odd integer"
+    ],
+    "correctIndex": 2,
+    "explanation": "$y[1]$ needs $x[3]$, and $3>1$ is a future sample.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-030",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "memory"
+    ],
+    "prompt": "Examine the system $y[n]=x[n^2-1]$. Evaluating the output at $n=2$ gives $y[2]=x[3]$, whereas at $n=0$ it gives $y[0]=x[-1]$. How is this system classified?",
+    "options": [
+      "Causal and With Memory",
+      "Non-causal and With Memory",
+      "Non-causal and Memoryless",
+      "Causal and Memoryless"
+    ],
+    "correctIndex": 1,
+    "explanation": "$y[2]=x[3]$ uses a future sample (non-causal), and the output generally uses input at a different instant than $n$ (memory).",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-031",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "linearity",
+      "causality",
+      "memory"
+    ],
+    "prompt": "Consider the finite-window exponential accumulator $y[n]=\\sum_{k=n-3}^{n}e^{x[k]}$. Which of the following classifications is completely true?",
+    "options": [
+      "Linear, Causal, With Memory",
+      "Non-linear, Non-causal, With Memory",
+      "Non-linear, Causal, With Memory",
+      "Non-linear, Causal, Memoryless"
+    ],
+    "correctIndex": 2,
+    "explanation": "The $e^{x[k]}$ term is non-linear, the window covers $n-3,\\dots,n$ (causal), and past samples are used (memory).",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-032",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "time-invariance",
+      "moving-average"
+    ],
+    "prompt": "In proving time-invariance for $y(t)=\\frac{1}{T}\\int_{t-T/2}^{t+T/2}x(\\tau)\\,d\\tau$, substituting $m=\\tau-t_0$ in $T\\{x(t-t_0)\\}=\\frac{1}{T}\\int_{t-T/2}^{t+T/2}x(\\tau-t_0)\\,d\\tau$ transforms the integration limits to:",
+    "options": [
+      "Lower: $t+t_0-T/2$, Upper: $t+t_0+T/2$",
+      "Lower: $t-t_0-T/2$, Upper: $t-t_0+T/2$",
+      "Lower: $-T/2$, Upper: $+T/2$",
+      "Lower: $t-T/2$, Upper: $t+T/2$"
+    ],
+    "correctIndex": 1,
+    "explanation": "With $m=\\tau-t_0$, the limits $t\\mp T/2$ become $t-t_0\\mp T/2$, which gives $y(t-t_0)$.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-033",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "bibo",
+      "accumulator"
+    ],
+    "prompt": "Consider the continuous-time accumulator $y(t)=\\int_{-\\infty}^{t}x(\\tau)\\,d\\tau$. If a bounded step input $x(t)=u(t)$ ($|x(t)|\\le 1$) is applied, the output is $y(t)=t\\,u(t)$. Therefore, this system is:",
+    "options": [
+      "BIBO Stable because $u(t)$ is bounded",
+      "BIBO Unstable because $y(t)=t\\,u(t)\\to\\infty$ as $t\\to\\infty$",
+      "Memoryless and BIBO Stable",
+      "Non-causal and BIBO Stable"
+    ],
+    "correctIndex": 1,
+    "explanation": "A bounded input produced an unbounded output, so the integrator is not BIBO stable.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-034",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "delay",
+      "properties"
+    ],
+    "prompt": "An ideal continuous-time delay line $y(t)=3\\,x(t-1)$ is classified as:",
+    "options": [
+      "Memoryless, Causal, Linear, Time-Invariant",
+      "With Memory, Non-causal, Linear, Time-Invariant",
+      "With Memory, Causal, Linear, Time-Invariant",
+      "With Memory, Causal, Non-linear, Time-Varying"
+    ],
+    "correctIndex": 2,
+    "explanation": "It uses a past input (memory, causal), scales it by a constant (linear), and its rule does not change with time.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-035",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality",
+      "predictor"
+    ],
+    "prompt": "The discrete-time one-step predictor $y[n]=x[n+1]$ is classified as:",
+    "options": [
+      "Causal and Memoryless",
+      "Non-causal and With Memory",
+      "Causal and With Memory",
+      "Non-causal and Memoryless"
+    ],
+    "correctIndex": 1,
+    "explanation": "The output at $n$ needs the future sample $x[n+1]$ (non-causal) from a different instant (memory).",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-036",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "linearity",
+      "time-invariance"
+    ],
+    "prompt": "Which of the following systems is both Linear and Time-Varying?",
+    "options": [
+      "$y[n]=x[n]-x[n-1]$",
+      "$y(t)=x(t)\\cos(\\omega_c t)$",
+      "$y(t)=3x(t)+5$",
+      "$y[n]=x^2[n]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "The modulator is linear but its carrier depends on absolute time, so it is time-varying. The others are either non-linear or time-invariant.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-037",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "time-invariance",
+      "differentiator"
+    ],
+    "prompt": "An ideal continuous-time differentiator $y(t)=dx(t)/dt$ satisfies additivity and homogeneity because $\\frac{d}{dt}[a_1x_1(t)+a_2x_2(t)]=a_1\\frac{dx_1(t)}{dt}+a_2\\frac{dx_2(t)}{dt}$. Is it also Time-Invariant?",
+    "options": [
+      "Yes, because $\\frac{d}{dt}[x(t-t_0)]=y(t-t_0)$",
+      "No, because differentiation introduces a factor of $-t_0$",
+      "No, because it is non-causal",
+      "Yes, only when $t_0=0$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Differentiating the shifted input gives $\\dot{x}(t-t_0)=y(t-t_0)$, so the system is time-invariant.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-038",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "bibo",
+      "modulation"
+    ],
+    "prompt": "If the input to the amplitude modulator $y(t)=x(t)\\cos(\\omega_c t)$ is bounded such that $|x(t)|\\le M$ for all $t$, what is the tight upper bound $K$ on the output $|y(t)|$ proving BIBO stability?",
+    "options": [
+      "$K=M/2$",
+      "$K=M$ (since $|\\cos(\\omega_c t)|\\le 1$)",
+      "$K=\\omega_c M$",
+      "No finite bound $K$ exists"
+    ],
+    "correctIndex": 1,
+    "explanation": "$|y(t)|=|x(t)||\\cos(\\omega_c t)|\\le M\\cdot 1=M$.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-039",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "system-fundamentals"
+    ],
+    "prompt": "In the fundamental mathematical representation $y(t)=T\\{x(t)\\}$ of a continuous-time system, what does the operator $T$ physically and mathematically represent?",
+    "options": [
+      "The sampling period in seconds",
+      "The transformation rule mapping the input signal $x(t)$ to the output $y(t)$",
+      "The maximum amplitude bound of the input",
+      "The time-shift delay constant"
+    ],
+    "correctIndex": 1,
+    "explanation": "$T\\{\\cdot\\}$ is the rule (operator) that maps the input signal to the output signal.",
+    "sourceFileId": "q-dsp-3a"
+  },
+  {
+    "id": "dsp-l03-040",
+    "subject": "DSP",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "comprehensive",
+      "properties"
+    ],
+    "prompt": "Which of the following discrete-time systems is Non-linear, Time-Invariant, Causal, With Memory, and BIBO Stable?",
+    "options": [
+      "$y[n]=x[n]-x[n-1]$",
+      "$y[n]=n\\,x[n]$",
+      "$y[n]=a\\,x[n]+b\\,x^2[n-1]$ ($b\\neq 0$)",
+      "$y[n]=\\cos(x[n])$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Only C has a squared term (non-linear), a fixed rule (time-invariant), a past sample (memory, causal), and a bounded output for bounded input.",
+    "sourceFileId": "q-dsp-3a"
+  }
+]
