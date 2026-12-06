@@ -36,7 +36,7 @@ export const PdfRow = ({ name, meta, pages, to, first }) => (
       </div>
     </div>
     <div className="flex shrink-0 items-center gap-4">
-      <span className="hidden text-[11px] text-slate-500 sm:inline">{pages} pages</span>
+      {pages ? <span className="hidden text-[11px] text-slate-500 sm:inline">{pages} pages</span> : null}
       <Link to={to} className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50">Preview</Link>
     </div>
   </div>
