@@ -919,14 +919,14 @@
     "id": "dsp-l01-045",
     "subject": "DSP",
     "lectureId": "l1",
-    "type": "true_false",
+    "type": "mcq",
     "difficulty": 2,
     "tags": [
       "unit-impulse",
       "scaling-property"
     ],
     "prompt": "$\\delta(at) = a\\cdot\\delta(t)$",
-    "correct": false,
+    "options": ["True", "False"],"correctIndex": 1,
     "explanation": "The scaling property is $\\delta(at)=\\frac{1}{|a|}\\delta(t)$, not $a\\,\\delta(t)$.",
     "sourceFileId": "q-dsp-1a"
   },
