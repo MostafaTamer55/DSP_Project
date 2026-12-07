@@ -1,0 +1,949 @@
+[
+  {
+    "id": "dsp-l06-001",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "definitions"
+    ],
+    "prompt": "For a discrete-time signal $x(n)$, the bilateral Z-transform is defined as:",
+    "options": [
+      "$\\sum x(n)\\,z^{n}$",
+      "$\\sum \\dfrac{z^{n}}{x(n)}$",
+      "$\\int x(t)\\,e^{-st}\\,dt$",
+      "$\\sum x(n)\\,z^{-n}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The bilateral Z-transform is $X(z)=\\sum_{n=-\\infty}^{\\infty}x(n)z^{-n}$. Option C is the Laplace transform.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-002",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "domain"
+    ],
+    "prompt": "The Z-transform is associated with which domain in the lecture?",
+    "options": [
+      "s-domain",
+      "frequency-time domain",
+      "z-domain",
+      "Laplace domain"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Z-transform maps a sequence to the z-domain.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-003",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "impulse"
+    ],
+    "prompt": "If $x(n)=\\delta(n)$, its Z-transform $X(z)$ is:",
+    "options": [
+      "1",
+      "0",
+      "$z^{-1}$",
+      "$z$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$\\sum\\delta(n)z^{-n}=z^{0}=1$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-004",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "unit-step"
+    ],
+    "prompt": "For $x(n)=u(n)$, the Z-transform is:",
+    "options": [
+      "$\\dfrac{1}{z-1},\\ |z|<1$",
+      "$\\dfrac{z}{z-1},\\ |z|>1$",
+      "$\\dfrac{z}{z+1},\\ |z|>1$",
+      "1"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\sum_{n=0}^{\\infty}z^{-n}=\\frac{1}{1-z^{-1}}=\\frac{z}{z-1}$ for $|z|>1$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-005",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "roc"
+    ],
+    "prompt": "For the unit-step sequence $u(n)$, the region of convergence is:",
+    "options": [
+      "$|z|<1$",
+      "$|z|=1$",
+      "$|z|>1$",
+      "All $z$"
+    ],
+    "correctIndex": 2,
+    "explanation": "The geometric series converges only when $|z^{-1}|<1$, i.e. $|z|>1$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-006",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "ramp"
+    ],
+    "prompt": "For $x(n)=n\\,u(n)$, $X(z)$ equals:",
+    "options": [
+      "$\\dfrac{z}{z-1}$",
+      "$\\dfrac{z^{2}}{z-1}$",
+      "$\\dfrac{1}{(z-1)^{2}}$",
+      "$\\dfrac{z}{(z-1)^{2}}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$Z\\{n\\,u(n)\\}=-z\\frac{d}{dz}\\frac{z}{z-1}=\\frac{z}{(z-1)^2}$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-007",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "ramp"
+    ],
+    "prompt": "The ramp sequence used in the lecture is defined as:",
+    "options": [
+      "$x(n)=n$ for $n\\ge 0$ and $0$ for $n<0$",
+      "$x(n)=1$ for $n\\ge 0$",
+      "$x(n)=n^{2}$ for all $n$",
+      "$x(n)=0$ for $n\\ge 0$"
+    ],
+    "correctIndex": 0,
+    "explanation": "The ramp is $n\\,u(n)$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-008",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "exponential"
+    ],
+    "prompt": "For $x(n)=e^{-an}u(n)$, the Z-transform is:",
+    "options": [
+      "$\\dfrac{z}{z-e^{a}}$",
+      "$\\dfrac{z}{z-e^{-a}}$",
+      "$\\dfrac{1}{z-e^{-a}}$",
+      "$\\dfrac{z}{z+e^{-a}}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\sum_{n=0}^{\\infty}(e^{-a}z^{-1})^n=\\frac{1}{1-e^{-a}z^{-1}}=\\frac{z}{z-e^{-a}}$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-009",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "exponential",
+      "roc"
+    ],
+    "prompt": "For $x(n)=e^{-an}u(n)$, the ROC stated in the lecture is:",
+    "options": [
+      "$|z|<|e^{-a}|$",
+      "$|z|>1$ always",
+      "$|z|=1$",
+      "$|z|>|e^{-a}|$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The series converges when $|e^{-a}z^{-1}|<1$, i.e. $|z|>|e^{-a}|$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-010",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "z-transform",
+      "cosine"
+    ],
+    "prompt": "For $x(n)=\\cos(an)u(n)$, $X(z)$ is:",
+    "options": [
+      "$\\dfrac{z^{2}}{z^{2}+2z\\cos a+1}$",
+      "$\\dfrac{z}{z-\\cos a}$",
+      "$\\dfrac{z(z-\\cos a)}{z^{2}-2z\\cos a+1}$",
+      "$\\dfrac{1}{z^{2}-1}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Writing $\\cos(an)=\\frac{1}{2}(e^{jan}+e^{-jan})$ and using the exponential pair gives $\\frac{z(z-\\cos a)}{z^2-2z\\cos a+1}$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-011",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "euler"
+    ],
+    "prompt": "Using Euler's formula, $e^{jan}$ is equal to:",
+    "options": [
+      "$\\cos(an)+j\\sin(an)$",
+      "$\\sin(an)+j\\cos(an)$",
+      "$\\cos(an)-j\\sin(an)$",
+      "$\\cos(an)\\sin(an)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Euler's formula: $e^{j\\theta}=\\cos\\theta+j\\sin\\theta$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-012",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "linearity"
+    ],
+    "prompt": "If $x(n)=2e^{-n}u(n)+3\\delta(n)$, then $X(z)$ is:",
+    "options": [
+      "$\\dfrac{2}{z-e^{-1}}+3z$",
+      "$\\dfrac{2z}{z-e^{-1}}+\\dfrac{3z}{z-1}$",
+      "$\\dfrac{z}{z-e^{-1}}+3$",
+      "$\\dfrac{2z}{z-e^{-1}}+3$"
+    ],
+    "correctIndex": 3,
+    "explanation": "By linearity: $2\\frac{z}{z-e^{-1}}+3\\cdot 1$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-013",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "linearity"
+    ],
+    "prompt": "The linearity property states that $Z\\{a\\,x_1(n)+b\\,x_2(n)\\}$ equals:",
+    "options": [
+      "$aX_1(z)-bX_2(z)$",
+      "$aX_1(z)+bX_2(z)$",
+      "$X_1(z)X_2(z)$",
+      "$a+b+X_1(z)+X_2(z)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Z-transform of a linear combination is the same linear combination of the transforms.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-014",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "linearity"
+    ],
+    "prompt": "Given $Z\\{u(n)\\}=\\dfrac{z}{z-1}$, the transform of $3u(n)$ is:",
+    "options": [
+      "$\\dfrac{3z}{z-1}$",
+      "$\\dfrac{3}{z-1}$",
+      "$\\dfrac{z}{z-1}$",
+      "$\\dfrac{z}{z-3}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "A constant factor just multiplies the transform.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-015",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "derivative"
+    ],
+    "prompt": "If $X(z)=Z\\{x(n)\\}$, then $Z\\{n\\,x(n)\\}$ is:",
+    "options": [
+      "$z\\,\\dfrac{dX(z)}{dz}$",
+      "$\\dfrac{dX(z)}{dz}$",
+      "$-z\\,\\dfrac{dX(z)}{dz}$",
+      "$-\\dfrac{dX(z)}{dz}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Differentiating $X(z)=\\sum x(n)z^{-n}$ gives $-z\\,X'(z)=\\sum n\\,x(n)z^{-n}$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-016",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "z-transform",
+      "derivative"
+    ],
+    "prompt": "Using the derivative property and $Z\\{u(n)\\}=\\dfrac{z}{z-1}$, $Z\\{n\\,u(n)\\}$ is:",
+    "options": [
+      "$-\\dfrac{z}{(z-1)^{2}}$",
+      "$\\dfrac{1}{z-1}$",
+      "$\\dfrac{z^{2}}{(z-1)^{2}}$",
+      "$\\dfrac{z}{(z-1)^{2}}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\frac{d}{dz}\\frac{z}{z-1}=\\frac{-1}{(z-1)^2}$, so $-z\\cdot\\frac{-1}{(z-1)^2}=\\frac{z}{(z-1)^2}$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-017",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "shift"
+    ],
+    "prompt": "According to the lecture, $Z\\{x(n-1)\\}$ equals:",
+    "options": [
+      "$zX(z)$",
+      "$z^{-1}X(z)$",
+      "$X(z-1)$",
+      "$zX(z)-zx(0)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "A delay of one sample multiplies the transform by $z^{-1}$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-018",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "shift"
+    ],
+    "prompt": "If $Z\\{x(n)\\}=X(z)$, then $Z\\{x(n-2)\\}$ is:",
+    "options": [
+      "$z^{-2}X(z)$",
+      "$z^{-1}X(z)$",
+      "$z^{2}X(z)$",
+      "$X(z-2)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "A delay of two samples multiplies the transform by $z^{-2}$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-019",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "shift",
+      "ramp"
+    ],
+    "prompt": "Given $Z\\{n\\,u(n)\\}=\\dfrac{z}{(z-1)^{2}}$, the transform of $(n-1)u(n-1)$, using the second-shift property, is:",
+    "options": [
+      "$z^{-2}\\cdot\\dfrac{z}{(z-1)^{2}}$",
+      "$z\\cdot\\dfrac{z}{(z-1)^{2}}$",
+      "$z^{-1}\\cdot\\dfrac{z}{(z-1)^{2}}$",
+      "$\\dfrac{z}{z-1}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$(n-1)u(n-1)$ is $n\\,u(n)$ delayed by one sample, so multiply by $z^{-1}$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-020",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "shift"
+    ],
+    "prompt": "The first-shift property given in the lecture is:",
+    "options": [
+      "$Z\\{x(n+1)\\}=zX(z)+x(0)$",
+      "$Z\\{x(n+1)\\}=z^{-1}X(z)$",
+      "$Z\\{x(n+1)\\}=X(z)+x(0)$",
+      "$Z\\{x(n+1)\\}=zX(z)-zx(0)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Advancing by one sample: $Z\\{x(n+1)\\}=zX(z)-z\\,x(0)$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-021",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "z-transform",
+      "shift"
+    ],
+    "prompt": "If $x(0)=2$ and $Z\\{x(n)\\}=X(z)$, then $Z\\{x(n+1)\\}$ is:",
+    "options": [
+      "$zX(z)-2z$",
+      "$z^{-1}X(z)-2$",
+      "$zX(z)+2z$",
+      "$X(z)-2$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Substitute $x(0)=2$ into $zX(z)-z\\,x(0)$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-022",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "z-transform",
+      "delayed-sequence"
+    ],
+    "prompt": "A sequence is zero for $n=0,1,2,3$ and equals 1 for $n\\ge 4$. Its Z-transform is:",
+    "options": [
+      "$\\dfrac{1}{z^{4}(z-1)}$",
+      "$\\dfrac{1}{z^{3}(z-1)}$",
+      "$\\dfrac{z^{4}}{z-1}$",
+      "$\\dfrac{z}{z-1}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\sum_{n=4}^{\\infty}z^{-n}=\\frac{z^{-4}}{1-z^{-1}}=\\frac{1}{z^{3}(z-1)}$. Equivalently, $u(n-4)$ gives $z^{-4}\\frac{z}{z-1}$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-023",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "poles-zeros"
+    ],
+    "prompt": "According to the lecture, $X(z)$ can be represented as:",
+    "options": [
+      "$\\mathrm{Poles}(z)/\\mathrm{Zeros}(z)$",
+      "$\\mathrm{Zeros}(z)+\\mathrm{Poles}(z)$",
+      "$\\mathrm{Zeros}(z)/\\mathrm{Poles}(z)$",
+      "$\\mathrm{Zeros}(z)\\times\\mathrm{Poles}(z)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "A rational $X(z)$ is a ratio: the numerator gives the zeros and the denominator gives the poles.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-024",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "stability"
+    ],
+    "prompt": "According to the stability statement in the lecture, poles must lie:",
+    "options": [
+      "Outside the unit circle only",
+      "At the origin only",
+      "Only on the real axis",
+      "Inside or on the unit circle"
+    ],
+    "correctIndex": 3,
+    "explanation": "The lecture's stability statement places the poles inside or on the unit circle. (For strict BIBO stability, poles must be strictly inside.)",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-025",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "unit-circle"
+    ],
+    "prompt": "The unit circle in the $z$-plane is the circle with:",
+    "options": [
+      "Radius 0",
+      "Radius 1",
+      "Radius 2",
+      "Diameter 1"
+    ],
+    "correctIndex": 1,
+    "explanation": "The unit circle is $|z|=1$, so its radius is 1.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-026",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-step"
+    ],
+    "prompt": "For $u(n)$, what is the value at $n=3$?",
+    "options": [
+      "0",
+      "1",
+      "3",
+      "Undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "$u(n)=1$ for $n\\ge 0$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-027",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse"
+    ],
+    "prompt": "For $\\delta(n)$, which statement is correct?",
+    "options": [
+      "$\\delta(0)=1$ and $\\delta(n)=0$ for $n\\neq 0$",
+      "$\\delta(n)=1$ for all $n\\ge 0$",
+      "$\\delta(0)=0$",
+      "$\\delta(n)=n$"
+    ],
+    "correctIndex": 0,
+    "explanation": "The unit impulse equals 1 only at $n=0$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-028",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "exponential"
+    ],
+    "prompt": "For $a=0$, the sequence $e^{-an}u(n)$ becomes:",
+    "options": [
+      "$\\delta(n)$",
+      "$n\\,u(n)$",
+      "$u(n)$",
+      "$\\cos(n)u(n)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$e^{0}=1$, so the sequence is $u(n)$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-029",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "cosine"
+    ],
+    "prompt": "In the cosine Z-transform expression, the denominator is:",
+    "options": [
+      "$z^{2}+1$",
+      "$z^{2}+2z\\cos a-1$",
+      "$z^{2}-z\\cos a$",
+      "$z^{2}-2z\\cos a+1$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The poles are at $e^{\\pm ja}$, so the denominator is $z^2-2z\\cos a+1$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-030",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "unit-step"
+    ],
+    "prompt": "For $x(n)=u(n)$, evaluate $X(z)$ at $z=2$:",
+    "options": [
+      "$1/2$",
+      "1",
+      "2",
+      "$2/3$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\frac{z}{z-1}$ at $z=2$ is $\\frac{2}{1}=2$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-031",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "ramp"
+    ],
+    "prompt": "For $x(n)=n\\,u(n)$, evaluate $X(z)$ at $z=2$:",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "$1/2$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\frac{z}{(z-1)^2}$ at $z=2$ is $\\frac{2}{1}=2$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-032",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "shift"
+    ],
+    "prompt": "The sequence $x(n-2)$ represents $x(n)$ shifted:",
+    "options": [
+      "2 samples to the right",
+      "2 samples to the left",
+      "without a shift",
+      "by a change in amplitude"
+    ],
+    "correctIndex": 0,
+    "explanation": "$x(n-2)$ is a delay: the signal moves 2 samples to the right.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-033",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "transform-pair"
+    ],
+    "prompt": "Which sequence has the Z-transform $X(z)=1$?",
+    "options": [
+      "$u(n)$",
+      "$\\delta(n)$",
+      "$n\\,u(n)$",
+      "$e^{-n}u(n)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$Z\\{\\delta(n)\\}=1$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-034",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "linearity"
+    ],
+    "prompt": "If $X_1(z)=\\dfrac{z}{z-1}$ and $X_2(z)=1$, then the transform of $x_1(n)+2x_2(n)$ is:",
+    "options": [
+      "$\\dfrac{z}{z-1}+2$",
+      "$\\dfrac{2z}{z-1}+1$",
+      "$\\dfrac{z}{z-1}-2$",
+      "$\\dfrac{2}{z-1}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "By linearity: $X_1(z)+2X_2(z)=\\frac{z}{z-1}+2$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-035",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "derivative"
+    ],
+    "prompt": "Which Z-transform property is used to obtain $Z\\{n\\,x(n)\\}$ from $X(z)$?",
+    "options": [
+      "Linearity",
+      "Second shift",
+      "Derivative",
+      "First shift"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multiplying by $n$ in time corresponds to differentiating in the z-domain.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-036",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "inverse-z"
+    ],
+    "prompt": "According to the lecture, what is the first step in finding the Inverse Z-Transform?",
+    "options": [
+      "Apply the derivative property",
+      "Use Partial Fraction Expansion",
+      "Substitute z = 1",
+      "Integrate over the unit circle"
+    ],
+    "correctIndex": 1,
+    "explanation": "The lecture starts by splitting $X(z)$ with partial fractions so each term matches a table entry.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-037",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "inverse-z"
+    ],
+    "prompt": "Which of the following tools are used together to find the Inverse Z-Transform in the lecture?",
+    "options": [
+      "Partial Fraction Expansion, Z-Table, and linearity",
+      "Euler's formula and geometric series only",
+      "Integration and differentiation in the s-domain",
+      "First-shift property and stability criteria only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Expand with partial fractions, look up each term in the Z-table, then combine using linearity.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-038",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "inverse-z"
+    ],
+    "prompt": "Using the Z-Table of famous functions, the inverse Z-transform of $X(z)=\\dfrac{z}{z-1}$ ($|z|>1$) is:",
+    "options": [
+      "$\\delta(n)$",
+      "$n\\,u(n)$",
+      "$u(n)$",
+      "$e^{-n}u(n)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\frac{z}{z-1}$ is the table entry for $u(n)$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-039",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "inverse-z"
+    ],
+    "prompt": "Using the Z-Table of famous functions, if $X(z)=\\dfrac{z}{(z-1)^{2}}$ (for $|z|>1$), then $x(n)$ is:",
+    "options": [
+      "$u(n)$",
+      "$n\\,u(n)$",
+      "$\\delta(n)$",
+      "$\\cos(n)u(n)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\frac{z}{(z-1)^2}$ is the table entry for $n\\,u(n)$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-040",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "inverse-z"
+    ],
+    "prompt": "Using the Z-Table of famous functions, the inverse Z-transform of $X(z)=\\dfrac{z}{z-e^{-a}}$ is:",
+    "options": [
+      "$e^{an}u(n)$",
+      "$e^{-an}u(n)$",
+      "$\\cos(an)u(n)$",
+      "$n\\,e^{-an}u(n)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\frac{z}{z-e^{-a}}$ is the table entry for $e^{-an}u(n)$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-041",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "inverse-z",
+      "linearity"
+    ],
+    "prompt": "Using linearity and the Z-Table, what is the inverse Z-transform of $X(z)=\\dfrac{2z}{z-e^{-1}}+3$?",
+    "options": [
+      "$2e^{-n}u(n)+3u(n)$",
+      "$2e^{n}u(n)+3\\delta(n)$",
+      "$2e^{-n}u(n)+3\\delta(n)$",
+      "$2u(n)+3\\delta(n)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\frac{2z}{z-e^{-1}}\\to 2e^{-n}u(n)$ and the constant $3\\to 3\\delta(n)$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-042",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "inverse-z",
+      "linearity"
+    ],
+    "prompt": "Using linearity and the Z-Table, if $X(z)=\\dfrac{2z}{z-e^{-1}}+\\dfrac{3z}{z-1}$, then $x(n)$ is:",
+    "options": [
+      "$2e^{-n}u(n)+3u(n)$",
+      "$2e^{-n}u(n)+3n\\,u(n)$",
+      "$2u(n)+3e^{-n}u(n)$",
+      "$2e^{-n}u(n)+3\\delta(n)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$\\frac{z}{z-e^{-1}}\\to e^{-n}u(n)$ and $\\frac{z}{z-1}\\to u(n)$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-043",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "z-transform",
+      "inverse-z",
+      "partial-fractions"
+    ],
+    "prompt": "Using Partial Fraction Expansion and the Z-Table, find $x(n)$ for $X(z)=\\dfrac{z}{(z-1)(z-e^{-1})}$:",
+    "options": [
+      "$\\dfrac{1}{1-e^{-1}}\\left[u(n)-e^{-n}u(n)\\right]$",
+      "$\\dfrac{1}{1-e^{-1}}\\left[u(n)+e^{-n}u(n)\\right]$",
+      "$u(n)-e^{-n}u(n)$",
+      "$n\\,u(n)-e^{-n}u(n)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Expand $\\frac{X(z)}{z}=\\frac{1/(1-e^{-1})}{z-1}-\\frac{1/(1-e^{-1})}{z-e^{-1}}$, multiply by $z$, then invert each term.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-044",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "z-transform",
+      "inverse-z",
+      "cosine"
+    ],
+    "prompt": "If $X(z)=\\dfrac{z(z-\\cos a)}{z^{2}-2z\\cos a+1}$, using the Z-Table of famous functions, $x(n)$ is:",
+    "options": [
+      "$e^{-an}u(n)$",
+      "$\\sin(an)u(n)$",
+      "$\\cos(an)u(n)$",
+      "$n\\cos(an)u(n)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "This is the table entry for $\\cos(an)u(n)$.",
+    "sourceFileId": "q-dsp-6a"
+  },
+  {
+    "id": "dsp-l06-045",
+    "subject": "DSP",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "z-transform",
+      "inverse-z",
+      "shift"
+    ],
+    "prompt": "Using the second-shift property and the Z-Table, if $X(z)=z^{-1}\\dfrac{z}{(z-1)^{2}}$, then $x(n)$ is:",
+    "options": [
+      "$n\\,u(n)$",
+      "$(n-1)u(n-1)$",
+      "$(n-2)u(n-2)$",
+      "$u(n-1)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\frac{z}{(z-1)^2}\\to n\\,u(n)$, and the factor $z^{-1}$ delays it by one sample.",
+    "sourceFileId": "q-dsp-6a"
+  }
+]
