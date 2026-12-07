@@ -12,6 +12,7 @@ services:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
         VITE_GEMINI_PROXY_URL: ${VITE_GEMINI_PROXY_URL:-}
         VITE_GEMINI_MODEL: ${VITE_GEMINI_MODEL:-}
+        VITE_ENABLE_ASSESSMENT_ENGINE: ${VITE_ENABLE_ASSESSMENT_ENGINE:-true}
     container_name: dsp-frontend
     environment:
       # Used server-side by the nginx /api/gemini/ proxy; never bundled into the frontend.
