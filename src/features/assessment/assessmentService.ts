@@ -12,20 +12,64 @@ export interface AssessmentService {
   startAttempt(quizId: string, subject: Subject): Promise<Attempt>;
   saveResponse(attemptId: string, questionId: string, response: Response, flagged?: boolean): Promise<void>;
   submitAttempt(attemptId: string): Promise<AttemptResult>;
+  getAttempt(attemptId: string): Promise<Attempt | null>;
+  findQuiz(quizId: string): Promise<Quiz | null>;
   getResult(attemptId: string): Promise<AttemptResult | null>;
   listAttempts(quizId: string): Promise<AttemptResult[]>;
 }
 
-const attempts = new Map<string, Attempt>();
-const results = new Map<string, AttemptResult>();
+// Question bank: every JSON file under data/bank/<subject>/ is bundled at build time.
+// When a subject has no bank file yet, we fall back to the sample questions.
+const bankModules = import.meta.glob('./data/bank/**/*.json', { eager: true, import: 'default' }) as Record<string, Question[]>;
+const bankQuestions: Question[] = Object.values(bankModules).flat();
+const allQuestions: Question[] = bankQuestions.length > 0 ? bankQuestions : sampleQuestions;
+
+const SUBJECTS: Subject[] = ['DSP', 'Signals'];
+
+function buildQuizzes(subject: Subject): Quiz[] {
+  const byLecture = new Map<string, Question[]>();
+  for (const q of allQuestions) {
+    if (q.subject !== subject) continue;
+    byLecture.set(q.lectureId, [...(byLecture.get(q.lectureId) ?? []), q]);
+  }
+  return [...byLecture.entries()]
+    .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+    .map(([lectureId, qs]) => {
+      const n = lectureId.replace(/^l/, '');
+      return {
+        id: `${subject.toLowerCase()}-lecture-${n}-practice`,
+        subject,
+        title: `Lecture ${n} practice quiz`,
+        lectureId,
+        questionIds: qs.map((q) => q.id),
+      };
+    });
+}
+
+// Attempts and results survive a page refresh (localStorage), until the Supabase version replaces this stub.
+const STORAGE_KEY = 'assessment-stub-v1';
+function loadStore(): { attempts: [string, Attempt][]; results: [string, AttemptResult][] } {
+  try {
+    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEY) : null;
+    if (raw) return JSON.parse(raw);
+  } catch { /* ignore corrupted storage */ }
+  return { attempts: [], results: [] };
+}
+const stored = loadStore();
+const attempts = new Map<string, Attempt>(stored.attempts);
+const results = new Map<string, AttemptResult>(stored.results);
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ attempts: [...attempts], results: [...results] }));
+  } catch { /* storage full or unavailable */ }
+}
 
 export const assessmentService: AssessmentService = {
   async listQuizzes(subject) {
-    const qs = sampleQuestions.filter((q) => q.subject === subject);
-    return [{ id: `${subject.toLowerCase()}-sample`, subject, title: 'Sample quiz', questionIds: qs.map((q) => q.id) }];
+    return buildQuizzes(subject);
   },
   async getQuestions(ids) {
-    return ids.map((id) => sampleQuestions.find((q) => q.id === id)).filter((q): q is Question => !!q);
+    return ids.map((id) => allQuestions.find((q) => q.id === id)).filter((q): q is Question => !!q);
   },
   async startAttempt(quizId, subject) {
     const quiz = (await this.listQuizzes(subject)).find((q) => q.id === quizId);
@@ -35,6 +79,7 @@ export const assessmentService: AssessmentService = {
       responses: {}, flagged: [], startedAt: new Date().toISOString(), status: 'in_progress',
     };
     attempts.set(attempt.id, attempt);
+    persist();
     return attempt;
   },
   async saveResponse(attemptId, questionId, response, flagged) {
@@ -42,10 +87,13 @@ export const assessmentService: AssessmentService = {
     if (!a) throw new Error('Unknown attempt');
     a.responses[questionId] = response;
     if (flagged !== undefined) a.flagged = flagged ? [...new Set([...a.flagged, questionId])] : a.flagged.filter((id) => id !== questionId);
+    persist();
   },
   async submitAttempt(attemptId) {
     const a = attempts.get(attemptId);
     if (!a) throw new Error('Unknown attempt');
+    const done = results.get(attemptId);
+    if (done) return done;
     const questions = await this.getQuestions(a.questionIds);
     const byQuestion = questions.map((q) => gradeQuestion(q, a.responses[q.id]));
     const correctCount = byQuestion.filter((r) => r.correct).length;
@@ -64,9 +112,18 @@ export const assessmentService: AssessmentService = {
       byQuestion, byLecture,
     };
     results.set(attemptId, result);
+    persist();
     // TODO: report to progress: submitQuizRetake(result.quizId, Math.round(result.scorePercent), courseId)
     //       (src/features/progress/services/progressService.js). Call it from the page layer, see docs.
     return result;
+  },
+  async getAttempt(attemptId) { return attempts.get(attemptId) ?? null; },
+  async findQuiz(quizId) {
+    for (const subject of SUBJECTS) {
+      const quiz = buildQuizzes(subject).find((q) => q.id === quizId);
+      if (quiz) return quiz;
+    }
+    return null;
   },
   async getResult(attemptId) { return results.get(attemptId) ?? null; },
   async listAttempts(quizId) { return [...results.values()].filter((r) => r.quizId === quizId); },
