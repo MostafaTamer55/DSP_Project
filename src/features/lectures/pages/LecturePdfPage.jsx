@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useCourse } from '../../courses/context/CourseContext';
 import { getLectureById } from '../data/mockLectures';
+import { MarkDoneButton } from '../../progress/components/MarkDoneButton';
 import {
   ArrowLeft,
   Download,
@@ -78,6 +79,7 @@ export const LecturePdfPage = () => {
 
         {/* Right Controls: Download */}
         <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+          <MarkDoneButton kind="lecture" id={currentId} />
           {/* Download Button */}
           <button
             type="button"

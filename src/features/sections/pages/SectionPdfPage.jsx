@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getSectionById } from '../data/mockSections';
+import { MarkDoneButton } from '../../progress/components/MarkDoneButton';
 import { useCourse } from '../../courses/context/CourseContext';
 import {
   ArrowLeft,
@@ -81,6 +82,7 @@ export const SectionPdfPage = () => {
 
         {/* Right Controls: Download */}
         <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+          <MarkDoneButton kind="section" id={currentId} />
           {/* Download Button */}
           <button
             type="button"
