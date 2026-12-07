@@ -327,6 +327,73 @@ export const toggleLectureWatched = (lectureId, courseId = null) => {
   return updated;
 };
 
+const lectureFields = (status) => ({
+  status,
+  progressPercent: status === 'watched' ? 100 : status === 'in_progress' ? 50 : 0,
+  badgeText: status === 'watched' ? '100% Watched' : status === 'in_progress' ? '50% In Progress' : 'Not Started',
+  badgeVariant: status,
+  numberVariant: status === 'watched' ? 'dark' : status === 'in_progress' ? 'lime' : 'gray',
+});
+
+/**
+ * Explicitly set a lecture done (watched) or not done, so "Mark as done" can be undone.
+ */
+export const setLectureDone = (lectureId, done, courseId = null) => {
+  const activeCourse = courseId || getActiveCourseId();
+  const current = getProgressData(activeCourse);
+  const idStr = String(lectureId);
+
+  const updatedLectures = current.lectures.map((lec) =>
+    lec.id === idStr || lec.number?.endsWith(idStr)
+      ? { ...lec, ...lectureFields(done ? 'watched' : 'not_started') }
+      : lec
+  );
+
+  const updated = generateCourseProgressData(activeCourse, { ...current, lectures: updatedLectures });
+  saveProgressData(updated, activeCourse);
+  return updated;
+};
+
+/**
+ * Mark a lecture as started (in progress) without overriding a finished lecture.
+ */
+export const markLectureStarted = (lectureId, courseId = null) => {
+  const activeCourse = courseId || getActiveCourseId();
+  const current = getProgressData(activeCourse);
+  const idStr = String(lectureId);
+  const lec = current.lectures.find((l) => l.id === idStr || l.number?.endsWith(idStr));
+  if (!lec || lec.status !== 'not_started') return current;
+
+  const updatedLectures = current.lectures.map((l) =>
+    l === lec ? { ...l, ...lectureFields('in_progress') } : l
+  );
+  const updated = generateCourseProgressData(activeCourse, { ...current, lectures: updatedLectures });
+  saveProgressData(updated, activeCourse);
+  return updated;
+};
+
+/**
+ * Mark a whole section done (all topics completed) or not done (all pending).
+ */
+export const setSectionDone = (sectionId, done, courseId = null) => {
+  const activeCourse = courseId || getActiveCourseId();
+  const current = getProgressData(activeCourse);
+
+  const updatedSections = current.sections.map((sec) => {
+    if (sec.id !== String(sectionId) && sec.number !== sectionId) return sec;
+    const topics = (sec.topics || []).map((t) => ({ ...t, status: done ? 'completed' : 'pending' }));
+    return { ...sec, topics, statusText: done ? 'Completed' : `${topics.length} Topic${topics.length > 1 ? 's' : ''} Left` };
+  });
+
+  const updated = generateCourseProgressData(activeCourse, { ...current, sections: updatedSections });
+  saveProgressData(updated, activeCourse);
+  return updated;
+};
+
+/** True when every topic of the section is completed. */
+export const isSectionDone = (section) =>
+  !!section && (section.topics || []).length > 0 && section.topics.every((t) => t.status === 'completed');
+
 /**
  * Toggle a practical section topic status (completed <-> pending)
  */
@@ -536,6 +603,21 @@ export const useProgress = (initialOverride = null, courseIdOverride = null) => 
     [courseIdOverride]
   );
 
+  const setLectureDoneCb = useCallback(
+    (id, done) => setLectureDone(id, done, courseIdOverride || getActiveCourseId()),
+    [courseIdOverride]
+  );
+
+  const startLecture = useCallback(
+    (id) => markLectureStarted(id, courseIdOverride || getActiveCourseId()),
+    [courseIdOverride]
+  );
+
+  const setSectionDoneCb = useCallback(
+    (id, done) => setSectionDone(id, done, courseIdOverride || getActiveCourseId()),
+    [courseIdOverride]
+  );
+
   const retakeQuiz = useCallback(
     (quizId, score) => {
       const currentCourse = courseIdOverride || getActiveCourseId();
@@ -556,6 +638,9 @@ export const useProgress = (initialOverride = null, courseIdOverride = null) => 
     progressData: data,
     markLectureWatched: setWatched,
     toggleLectureWatched: toggleWatched,
+    setLectureDone: setLectureDoneCb,
+    markLectureStarted: startLecture,
+    setSectionDone: setSectionDoneCb,
     toggleTopicStatus: toggleTopic,
     markTopicCompleted: setTopicCompleted,
     submitQuizRetake: retakeQuiz,

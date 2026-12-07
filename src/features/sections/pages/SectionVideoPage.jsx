@@ -10,6 +10,7 @@ import {
 import VideoPlayerFrame from '../components/VideoPlayerFrame';
 import UniversalVideoPlayer from '../../../components/common/UniversalVideoPlayer';
 import { getSectionById } from '../data/mockSections';
+import { MarkDoneButton } from '../../progress/components/MarkDoneButton';
 import { useCourse } from '../../courses/context/CourseContext';
 import { recordActivity } from '../../../services/activityTracker';
 
@@ -76,9 +77,12 @@ export const SectionVideoPage = () => {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 text-xs text-[#2F5968] font-medium self-start sm:self-center px-3.5 py-1 rounded-full bg-[#E5EEF1] border border-[#D0DFE5]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#1F5467]" />
-            <span>Interactive Video Frame</span>
+          <div className="flex items-center gap-3 self-start sm:self-center">
+            <MarkDoneButton kind="section" id={currentId} />
+            <div className="inline-flex items-center gap-1.5 text-xs text-[#2F5968] font-medium px-3.5 py-1 rounded-full bg-[#E5EEF1] border border-[#D0DFE5]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1F5467]" />
+              <span>Interactive Video Frame</span>
+            </div>
           </div>
         </div>
       </div>

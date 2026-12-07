@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Search, Layers, ArrowRight } from 'lucide-react';
 import { useCourse } from '../../courses/context/CourseContext';
 import { getSectionsByCourse } from '../data/mockSections';
+import { DoneBadge } from '../../progress/components/MarkDoneButton';
 
 /**
  * Mock data for DSP Sections
@@ -144,6 +145,7 @@ export const SectionsListPage = () => {
                   PDF
                 </span>
               )}
+              <DoneBadge kind="section" id={sec.id} />
             </div>
           </Link>
         ))}

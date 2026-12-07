@@ -12,13 +12,13 @@ import {
   ArrowRight,
   ChevronRight,
   ExternalLink,
-  Check,
 } from 'lucide-react';
 
 import { getLectureById } from '../data/mockLectures';
 import UniversalVideoPlayer from '../../../components/common/UniversalVideoPlayer';
 import { useCourse } from '../../courses/context/CourseContext';
 import { useProgress } from '../../progress/services/progressService';
+import { MarkDoneButton } from '../../progress/components/MarkDoneButton';
 import { recordActivity } from '../../../services/activityTracker';
 
 /**
@@ -51,17 +51,13 @@ export const LectureVideoPage = () => {
     }
   }, [currentId, courseId, lecture]);
 
-  const { progressData, markLectureWatched, toggleLectureWatched } = useProgress();
-  const currentLectureProgress = progressData.lectures?.find(
-    (l) => l.id === String(currentId) || l.number?.endsWith(String(currentId))
-  );
-  const isWatched = currentLectureProgress?.status === 'watched';
+  const { markLectureStarted } = useProgress();
 
   const handleTogglePlay = () => {
     const next = !isPlaying;
     setIsPlaying(next);
     if (next) {
-      markLectureWatched(currentId);
+      markLectureStarted(currentId);
     }
   };
 
@@ -130,25 +126,7 @@ export const LectureVideoPage = () => {
                 <span className="px-3 py-0.5 rounded-full text-xs font-medium bg-[#F5F8F9] border border-[#D7E0E3] text-[#3A5560]">
                   PDF
                 </span>
-                <button
-                  type="button"
-                  onClick={() => toggleLectureWatched(currentId)}
-                  className={`px-3 py-0.5 rounded-full text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${
-                    isWatched
-                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                      : 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100'
-                  }`}
-                  title="Click to toggle watched completion status"
-                >
-                  {isWatched ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                      <span>Watched</span>
-                    </>
-                  ) : (
-                    <span>Mark as Watched</span>
-                  )}
-                </button>
+                <MarkDoneButton kind="lecture" id={currentId} />
               </div>
             </div>
 

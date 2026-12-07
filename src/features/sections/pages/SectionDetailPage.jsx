@@ -12,6 +12,7 @@ import {
 import VideoPlayerFrame from '../components/VideoPlayerFrame';
 import UniversalVideoPlayer from '../../../components/common/UniversalVideoPlayer';
 import { getSectionById } from '../data/mockSections';
+import { MarkDoneButton } from '../../progress/components/MarkDoneButton';
 import { useCourse } from '../../courses/context/CourseContext';
 import { recordActivity } from '../../../services/activityTracker';
 
@@ -111,10 +112,12 @@ export const SectionDetailPage = () => {
           </p>
         </div>
 
-        {/* Top Right Sample Placeholders Badge */}
-        <div className="inline-flex items-center gap-1.5 text-xs text-[#6B8089] font-medium self-start sm:self-center px-3.5 py-1 rounded-full bg-[#EAF0F2]/60 border border-[#D7E0E3]/70">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#15313C]" />
-          <span>Sample placeholders</span>
+        <div className="flex items-center gap-3 self-start sm:self-center">
+          <MarkDoneButton kind="section" id={secNum} />
+          <div className="inline-flex items-center gap-1.5 text-xs text-[#6B8089] font-medium px-3.5 py-1 rounded-full bg-[#EAF0F2]/60 border border-[#D7E0E3]/70">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#15313C]" />
+            <span>Sample placeholders</span>
+          </div>
         </div>
       </div>
 

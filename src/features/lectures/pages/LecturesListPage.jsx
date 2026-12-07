@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Search, BookOpen, ArrowRight } from 'lucide-react';
 import { useCourse } from '../../courses/context/CourseContext';
 import { getLecturesByCourse } from '../data/mockLectures';
+import { DoneBadge } from '../../progress/components/MarkDoneButton';
 
 /**
  * Lectures List Page matching Figma screen/lectures/list/default
@@ -138,6 +139,7 @@ export const LecturesListPage = () => {
                     PDF
                   </span>
                 )}
+                <DoneBadge kind="lecture" id={lecture.id} />
               </div>
             </Link>
           );
