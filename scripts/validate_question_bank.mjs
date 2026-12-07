@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 
 
-/* 
-
-validator for signals question bank 
-
-
+/*
+  Validator for the question bank (DSP and Signals).
+  Usage: npm run validate:bank
 */
 
 
@@ -16,15 +14,18 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(scriptDir, '..');
 const defaultBankRoot = path.join(projectRoot, 'src/features/assessment/data/bank');
-const subjectFolder = 'signals';
-const subjectName = 'Signals';
+const SUBJECTS = [
+  { folder: 'dsp', name: 'DSP' },
+  { folder: 'signals', name: 'Signals' },
+];
+const ID_PATTERN = /^[a-z]+-l\d{2,}-\d{3}$/;
 
 function printUsage() {
   console.log(`Usage: node scripts/validate_question_bank.mjs [--root <bank-directory>]
 
-Validates JSON question files from the "signals" folder only.
-By default, the folder is src/features/assessment/data/bank/signals.
-If --root is provided, it must be the parent bank directory containing signals/.`);
+Validates JSON question files from the "dsp" and "signals" folders.
+By default, the root is src/features/assessment/data/bank.
+If --root is provided, it must be the parent bank directory containing dsp/ and/or signals/.`);
 }
 
 function parseArgs(args) {
@@ -63,12 +64,12 @@ async function listJsonFiles(directory) {
   return files;
 }
 
-function displayPath(filePath, signalsRoot) {
+function displayPath(filePath, subjectRoot) {
   const relativeToProject = path.relative(projectRoot, filePath);
   if (!relativeToProject.startsWith(`..${path.sep}`) && relativeToProject !== '..') {
     return relativeToProject.split(path.sep).join('/');
   }
-  return path.relative(signalsRoot, filePath).split(path.sep).join('/');
+  return path.relative(subjectRoot, filePath).split(path.sep).join('/');
 }
 
 function issue(errors, location, message) {
@@ -81,7 +82,7 @@ function requireString(question, field, location, errors) {
   }
 }
 
-function validateQuestion(question, location, lectureIds, seenIds, errors) {
+function validateQuestion(question, location, subject, lectureIds, seenIds, errors) {
   if (!question || typeof question !== 'object' || Array.isArray(question)) {
     issue(errors, location, 'question must be a JSON object.');
     return;
@@ -101,19 +102,22 @@ function validateQuestion(question, location, lectureIds, seenIds, errors) {
   if (typeof question.id === 'string' && question.id.trim() !== '') {
     const id = question.id.trim();
     if (seenIds.has(id)) {
-      issue(errors, location, `duplicate Signals question id "${id}" (first seen at ${seenIds.get(id)}).`);
+      issue(errors, location, `duplicate question id "${id}" (first seen at ${seenIds.get(id)}).`);
     } else {
       seenIds.set(id, location);
     }
+    if (!ID_PATTERN.test(id)) {
+      issue(errors, location, `id "${id}" must look like "dsp-l01-001".`);
+    }
   }
 
-  if (typeof question.subject !== 'string' || question.subject.trim().toLowerCase() !== subjectName.toLowerCase()) {
-    issue(errors, location, `"subject" must be "${subjectName}" for questions in the ${subjectFolder}/ folder.`);
+  if (typeof question.subject !== 'string' || question.subject.trim().toLowerCase() !== subject.name.toLowerCase()) {
+    issue(errors, location, `"subject" must be "${subject.name}" for questions in the ${subject.folder}/ folder.`);
   }
 
   if (typeof question.lectureId === 'string' && question.lectureId.trim() !== ''
     && !lectureIds.has(question.lectureId)) {
-    issue(errors, location, `lectureId "${question.lectureId}" is not listed for "${subjectFolder}" in examBankData.js.`);
+    issue(errors, location, `lectureId "${question.lectureId}" is not listed for "${subject.folder}" in examBankData.js.`);
   }
 
   switch (question.type) {
@@ -178,67 +182,72 @@ async function main() {
     return;
   }
 
-  const lectureIds = new Set((lecturesByCourse.signals ?? []).map((lecture) => lecture.id));
-  const signalsRoot = path.join(bankRoot, subjectFolder);
-
-  let files;
-  try {
-    const stats = await fs.stat(signalsRoot);
-    if (!stats.isDirectory()) throw new Error('Signals bank path is not a directory');
-    files = await listJsonFiles(signalsRoot);
-  } catch (error) {
-    if (error.code === 'ENOENT') {
-      console.log(`No Signals question-bank directory found at ${signalsRoot}. Nothing to validate yet.`);
-      return;
-    }
-    console.error(`Could not read Signals question-bank directory ${signalsRoot}: ${error.message}`);
-    process.exitCode = 2;
-    return;
-  }
-
-  if (files.length === 0) {
-    console.log(`No Signals question-bank JSON files found under ${signalsRoot}. Nothing to validate yet.`);
-    return;
-  }
-
   const errors = [];
   const seenIds = new Map();
   let questionCount = 0;
+  let fileCount = 0;
 
-  for (const file of files) {
-    const fileLocation = displayPath(file, signalsRoot);
-    let questions;
+  for (const subject of SUBJECTS) {
+    const lectureIds = new Set((lecturesByCourse[subject.folder] ?? []).map((lecture) => lecture.id));
+    const subjectRoot = path.join(bankRoot, subject.folder);
+
+    let files;
     try {
-      questions = JSON.parse(await fs.readFile(file, 'utf8'));
+      const stats = await fs.stat(subjectRoot);
+      if (!stats.isDirectory()) throw new Error('path is not a directory');
+      files = await listJsonFiles(subjectRoot);
     } catch (error) {
-      issue(errors, fileLocation, `invalid JSON (${error.message}).`);
-      continue;
+      if (error.code === 'ENOENT') {
+        console.log(`Note: no ${subject.name} folder at ${subjectRoot}, skipping.`);
+        continue;
+      }
+      console.error(`Could not read ${subject.name} question-bank directory ${subjectRoot}: ${error.message}`);
+      process.exitCode = 2;
+      return;
     }
 
-    if (!Array.isArray(questions)) {
-      issue(errors, fileLocation, 'file must contain a JSON array of questions.');
-      continue;
-    }
-    if (questions.length === 0) {
-      issue(errors, fileLocation, 'question array must not be empty.');
-      continue;
-    }
+    for (const file of files) {
+      fileCount += 1;
+      const fileLocation = displayPath(file, subjectRoot);
+      let questions;
+      try {
+        questions = JSON.parse(await fs.readFile(file, 'utf8'));
+      } catch (error) {
+        issue(errors, fileLocation, `invalid JSON (${error.message}).`);
+        continue;
+      }
 
-    questions.forEach((question, index) => {
-      questionCount += 1;
-      validateQuestion(question, `${fileLocation} [${index + 1}]`, lectureIds, seenIds, errors);
-    });
+      if (!Array.isArray(questions)) {
+        issue(errors, fileLocation, 'file must contain a JSON array of questions.');
+        continue;
+      }
+      if (questions.length === 0) {
+        issue(errors, fileLocation, 'question array must not be empty.');
+        continue;
+      }
+
+      questions.forEach((question, index) => {
+        questionCount += 1;
+        validateQuestion(question, `${fileLocation} [${index + 1}]`, subject, lectureIds, seenIds, errors);
+      });
+    }
   }
 
-  if (errors.length > 0) {
-    console.error(`Signals question-bank validation failed: ${errors.length} issue(s) in ${files.length} file(s).`);
-    for (const message of errors) console.error(`- ${message}`);
-    console.error(`Checked ${questionCount} Signals question(s).`);
+  if (fileCount === 0) {
+    console.error(`No question-bank JSON files found under ${bankRoot} (expected dsp/ and/or signals/).`);
     process.exitCode = 1;
     return;
   }
 
-  console.log(`Signals question-bank validation passed: ${questionCount} question(s) across ${files.length} file(s).`);
+  if (errors.length > 0) {
+    console.error(`Question-bank validation failed: ${errors.length} issue(s) in ${fileCount} file(s).`);
+    for (const message of errors) console.error(`- ${message}`);
+    console.error(`Checked ${questionCount} question(s).`);
+    process.exitCode = 1;
+    return;
+  }
+
+  console.log(`Question-bank validation passed: ${questionCount} question(s) across ${fileCount} file(s).`);
 }
 
 await main();
