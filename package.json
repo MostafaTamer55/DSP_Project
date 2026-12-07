@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+"validate:bank": "node scripts/validate_question_bank.mjs",
+
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
