@@ -443,8 +443,8 @@ export const MOCK_SIGNALS_LECTURES = [
         "id": "1lH_RZ8aU3v5taR8XiSYl9ww2HkmCAUAZ"
       }
     ],
-    "pdfDriveId": "1TFW9KXFIeXOYmnY9BkQKMN8xo159amvB",
-    "pdfFileName": "Lec 7.pdf",
+    "pdfDriveId": "1OCnOIOMcXtLuMpVtyJ1FUyXcKKZc1-0o",
+    "pdfFileName": "Sec_9.pdf",
     "externalDriveUrl": "https://drive.google.com/drive/folders/18kDw3wVBxbvg_o_5PQih10CukO2Cpt0A",
     "driveFolderUrl": "https://drive.google.com/drive/folders/18kDw3wVBxbvg_o_5PQih10CukO2Cpt0A"
   },
