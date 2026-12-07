@@ -1,208 +1,253 @@
 #!/usr/bin/env node
-/**
- * scripts/validate_question_bank.mjs
- *
- * يفحص كل ملفات بنك الأسئلة اللي في:
- *   src/features/assessment/data/bank/**\/*.json
- *
- * الاستخدام:  npm run validate:bank
- * كود الخروج 1 لو فيه أخطاء، و0 لو كله تمام.
- */
-import { readdirSync, readFileSync, existsSync } from 'node:fs'
-import { join, basename, relative, sep } from 'node:path'
-import { pathToFileURL } from 'node:url'
 
-const ROOT = process.cwd()
-const BANK_DIR = join(ROOT, 'src/features/assessment/data/bank')
-const EXAM_BANK_DATA = join(ROOT, 'src/features/exams/pages/examBankData.js')
 
-const TYPES = new Set(['mcq', 'true_false', 'numeric'])
-const REQUIRED = ['id', 'subject', 'lectureId', 'type', 'difficulty', 'tags', 'prompt', 'explanation']
-const ID_PATTERN = /^[a-z]+-l\d{2,}-\d{3}$/
+/*
+  Validator for the question bank (DSP and Signals).
+  Usage: npm run validate:bank
+*/
 
-function walkJson(dir) {
-  const out = []
-  if (!existsSync(dir)) return out
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const full = join(dir, entry.name)
-    if (entry.isDirectory()) out.push(...walkJson(full))
-    else if (entry.name.toLowerCase().endsWith('.json')) out.push(full)
-  }
-  return out
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const projectRoot = path.resolve(scriptDir, '..');
+const defaultBankRoot = path.join(projectRoot, 'src/features/assessment/data/bank');
+const SUBJECTS = [
+  { folder: 'dsp', name: 'DSP' },
+  { folder: 'signals', name: 'Signals' },
+];
+const ID_PATTERN = /^[a-z]+-l\d{2,}-\d{3}$/;
+
+function printUsage() {
+  console.log(`Usage: node scripts/validate_question_bank.mjs [--root <bank-directory>]
+
+Validates JSON question files from the "dsp" and "signals" folders.
+By default, the root is src/features/assessment/data/bank.
+If --root is provided, it must be the parent bank directory containing dsp/ and/or signals/.`);
 }
 
-async function loadLectureIds() {
-  if (!existsSync(EXAM_BANK_DATA)) {
-    console.warn('! examBankData.js not found, skipping the lectureId existence check')
-    return null
+function parseArgs(args) {
+  let bankRoot = defaultBankRoot;
+  for (let i = 0; i < args.length; i += 1) {
+    if (args[i] === '--help' || args[i] === '-h') {
+      printUsage();
+      process.exit(0);
+    }
+    if (args[i] === '--root') {
+      if (!args[i + 1]) throw new Error('--root requires a bank directory path.');
+      bankRoot = path.resolve(args[i + 1]);
+      i += 1;
+      continue;
+    }
+    throw new Error(`Unknown argument: ${args[i]}`);
   }
-  try {
-    const mod = await import(pathToFileURL(EXAM_BANK_DATA).href)
-    const ids = new Set()
-    const collect = (value) => {
-      if (!value || typeof value !== 'object') return
-      if (Array.isArray(value)) return value.forEach(collect)
-      for (const [key, val] of Object.entries(value)) {
-        if (['id', 'lectureId', 'lecture', 'lectureNumber'].includes(key) && ['string', 'number'].includes(typeof val)) {
-          ids.add(String(val))
-        }
-        collect(val)
+  return bankRoot;
+}
+
+async function listJsonFiles(directory) {
+  const files = [];
+  async function visit(current) {
+    const entries = await fs.readdir(current, { withFileTypes: true });
+    entries.sort((a, b) => a.name.localeCompare(b.name));
+    for (const entry of entries) {
+      const entryPath = path.join(current, entry.name);
+      if (entry.isDirectory()) {
+        await visit(entryPath);
+      } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.json')) {
+        files.push(entryPath);
       }
     }
-    Object.values(mod).forEach(collect)
-    return ids.size ? ids : null
-  } catch (err) {
-    console.warn(`! could not load examBankData.js (${err.message}), skipping the lectureId existence check`)
-    return null
+  }
+  await visit(directory);
+  return files;
+}
+
+function displayPath(filePath, subjectRoot) {
+  const relativeToProject = path.relative(projectRoot, filePath);
+  if (!relativeToProject.startsWith(`..${path.sep}`) && relativeToProject !== '..') {
+    return relativeToProject.split(path.sep).join('/');
+  }
+  return path.relative(subjectRoot, filePath).split(path.sep).join('/');
+}
+
+function issue(errors, location, message) {
+  errors.push(`${location}: ${message}`);
+}
+
+function requireString(question, field, location, errors) {
+  if (typeof question[field] !== 'string' || question[field].trim() === '') {
+    issue(errors, location, `"${field}" must be a non-empty string.`);
   }
 }
 
-function validateFile(file, seenIds, lectureIds) {
-  const rel = relative(ROOT, file)
-  const errors = []
-  let data
-  try {
-    data = JSON.parse(readFileSync(file, 'utf8'))
-  } catch (err) {
-    return { rel, count: 0, errors: [`invalid JSON: ${err.message}`] }
+function validateQuestion(question, location, subject, lectureIds, seenIds, errors) {
+  if (!question || typeof question !== 'object' || Array.isArray(question)) {
+    issue(errors, location, 'question must be a JSON object.');
+    return;
   }
 
-  const questions = Array.isArray(data) ? data : Array.isArray(data.questions) ? data.questions : null
-  if (!questions) {
-    return { rel, count: 0, errors: ['file must be an array of questions or { "questions": [...] }'] }
+  for (const field of ['id', 'subject', 'lectureId', 'type', 'prompt', 'explanation']) {
+    requireString(question, field, location, errors);
   }
 
-  const parts = rel.split(sep)
-  const folderSubject = parts.length >= 2 ? parts[parts.length - 2] : ''
-  const fileLecture = basename(file, '.json')
+  if (!Number.isInteger(question.difficulty) || ![1, 2, 3].includes(question.difficulty)) {
+    issue(errors, location, '"difficulty" must be an integer from 1 to 3.');
+  }
+  if (!Array.isArray(question.tags) || question.tags.some((tag) => typeof tag !== 'string' || tag.trim() === '')) {
+    issue(errors, location, '"tags" must be an array of non-empty strings.');
+  }
 
-  questions.forEach((q, index) => {
-    const label = q && q.id ? q.id : `#${index + 1}`
-    const where = `${rel} -> ${label}`
-    const err = (message) => errors.push(`${where}: ${message}`)
-
-    if (!q || typeof q !== 'object' || Array.isArray(q)) {
-      err('question is not an object')
-      return
+  if (typeof question.id === 'string' && question.id.trim() !== '') {
+    const id = question.id.trim();
+    if (seenIds.has(id)) {
+      issue(errors, location, `duplicate question id "${id}" (first seen at ${seenIds.get(id)}).`);
+    } else {
+      seenIds.set(id, location);
     }
-
-    for (const field of REQUIRED) {
-      const value = q[field]
-      const empty =
-        value === undefined ||
-        value === null ||
-        (typeof value === 'string' && !value.trim()) ||
-        (Array.isArray(value) && value.length === 0)
-      if (empty) err(`missing required field "${field}"`)
+    if (!ID_PATTERN.test(id)) {
+      issue(errors, location, `id "${id}" must look like "dsp-l01-001".`);
     }
+  }
 
-    if (q.id) {
-      if (seenIds.has(q.id)) err(`duplicate id (already used in ${seenIds.get(q.id)})`)
-      else seenIds.set(q.id, rel)
-      if (!ID_PATTERN.test(String(q.id))) err(`id "${q.id}" should look like dsp-l06-001`)
-    }
+  if (typeof question.subject !== 'string' || question.subject.trim().toLowerCase() !== subject.name.toLowerCase()) {
+    issue(errors, location, `"subject" must be "${subject.name}" for questions in the ${subject.folder}/ folder.`);
+  }
 
-    if (q.subject && folderSubject && String(q.subject).toLowerCase() !== folderSubject.toLowerCase()) {
-      err(`subject "${q.subject}" does not match its folder "${folderSubject}"`)
-    }
+  if (typeof question.lectureId === 'string' && question.lectureId.trim() !== ''
+    && !lectureIds.has(question.lectureId)) {
+    issue(errors, location, `lectureId "${question.lectureId}" is not listed for "${subject.folder}" in examBankData.js.`);
+  }
 
-    if (q.lectureId && String(q.lectureId) !== fileLecture) {
-      err(`lectureId "${q.lectureId}" does not match the file name "${fileLecture}"`)
-    }
-
-    if (q.lectureId && lectureIds && !lectureIds.has(String(q.lectureId))) {
-      err(`lectureId "${q.lectureId}" was not found in examBankData.js`)
-    }
-
-    if (q.type && !TYPES.has(q.type)) {
-      err(`unknown type "${q.type}" (allowed: mcq, true_false, numeric)`)
-      return
-    }
-
-    if (q.type === 'mcq') {
-      const options = q.options
-      if (!Array.isArray(options) || options.length < 2) {
-        err('mcq needs at least 2 options')
-      } else {
-        if (options.some((option) => !String(option).trim())) err('mcq has an empty option')
-        const correctIndex = q.correctIndex
-        if (!Number.isInteger(correctIndex)) err('mcq needs an integer correctIndex')
-        else if (correctIndex < 0 || correctIndex >= options.length) {
-          err(`correctIndex ${correctIndex} is outside the options (0..${options.length - 1})`)
-        }
+  switch (question.type) {
+    case 'mcq': {
+      if (!Array.isArray(question.options) || question.options.length === 0
+        || question.options.some((option) => typeof option !== 'string' || option.trim() === '')) {
+        issue(errors, location, '"options" must be a non-empty array of non-empty strings for an mcq question.');
       }
-      if ('correct' in q) err('mcq should not also have "correct"')
-    }
-
-    if (q.type === 'true_false') {
-      if (typeof q.correct !== 'boolean') err('true_false needs correct: true or false')
-      if (q.options) err('true_false should not have options')
-    }
-
-    if (q.type === 'numeric') {
-      if (typeof q.correctValue !== 'number' || Number.isNaN(q.correctValue)) {
-        err('numeric needs a numeric correctValue')
+      if (!Number.isInteger(question.correctIndex)) {
+        issue(errors, location, '"correctIndex" must be an integer for an mcq question.');
+      } else if (Array.isArray(question.options)
+        && (question.correctIndex < 0 || question.correctIndex >= question.options.length)) {
+        issue(errors, location, `"correctIndex" (${question.correctIndex}) must point to an existing option (0-${question.options.length - 1}).`);
       }
-      if (q.tolerance !== undefined) {
-        if (typeof q.tolerance !== 'number' || Number.isNaN(q.tolerance) || q.tolerance < 0) {
-          err('numeric tolerance must be a non-negative number')
-        }
-      }
+      break;
     }
-
-    if (q.difficulty !== undefined && q.difficulty !== null) {
-      if (!Number.isInteger(q.difficulty) || q.difficulty < 1 || q.difficulty > 5) {
-        err('difficulty must be an integer from 1 to 5')
+    case 'true_false':
+      if (typeof question.correct !== 'boolean') {
+        issue(errors, location, '"correct" must be a boolean for a true_false question.');
       }
-    }
-
-    if (q.tags !== undefined && q.tags !== null) {
-      if (!Array.isArray(q.tags) || q.tags.some((tag) => typeof tag !== 'string')) {
-        err('tags must be an array of strings')
+      break;
+    case 'numeric':
+      if (typeof question.correctValue !== 'number' || !Number.isFinite(question.correctValue)) {
+        issue(errors, location, '"correctValue" must be a finite number for a numeric question.');
       }
-    }
-  })
+      if (typeof question.tolerance !== 'number' || !Number.isFinite(question.tolerance) || question.tolerance < 0) {
+        issue(errors, location, '"tolerance" must be a finite, non-negative number for a numeric question.');
+      }
+      if (question.unit !== undefined && typeof question.unit !== 'string') {
+        issue(errors, location, '"unit" must be a string when provided.');
+      }
+      break;
+    default:
+      issue(errors, location, `unsupported question type "${question.type}" (expected mcq, true_false, or numeric).`);
+  }
 
-  return { rel, count: questions.length, errors }
+  if (question.sourceFileId !== undefined
+    && (typeof question.sourceFileId !== 'string' || question.sourceFileId.trim() === '')) {
+    issue(errors, location, '"sourceFileId" must be a non-empty string when provided.');
+  }
 }
 
 async function main() {
-  if (!existsSync(BANK_DIR)) {
-    console.warn(`! bank folder not found yet: ${relative(ROOT, BANK_DIR)}`)
-    console.warn('  nothing to validate, add question files first')
-    process.exit(0)
+  let bankRoot;
+  try {
+    bankRoot = parseArgs(process.argv.slice(2));
+  } catch (error) {
+    console.error(`Error: ${error.message}`);
+    printUsage();
+    process.exitCode = 2;
+    return;
   }
 
-  const files = walkJson(BANK_DIR)
-  if (files.length === 0) {
-    console.warn(`! no question bank files yet under ${relative(ROOT, BANK_DIR)}`)
+  let lecturesByCourse;
+  try {
+    ({ lecturesByCourse } = await import(pathToFileURL(
+      path.join(projectRoot, 'src/features/exams/pages/examBankData.js'),
+    ).href));
+  } catch (error) {
+    console.error(`Could not load lecture list from examBankData.js: ${error.message}`);
+    process.exitCode = 2;
+    return;
   }
 
-  const lectureIds = await loadLectureIds()
-  const seenIds = new Map()
-  let totalQuestions = 0
-  let totalErrors = 0
+  const errors = [];
+  const seenIds = new Map();
+  let questionCount = 0;
+  let fileCount = 0;
 
-  for (const file of files) {
-    const { rel, count, errors } = validateFile(file, seenIds, lectureIds)
-    totalQuestions += count
-    totalErrors += errors.length
-    const status = errors.length === 0 ? 'OK  ' : 'FAIL'
-    console.log(`${status} ${rel}  (${count} questions)`)
-    for (const error of errors.slice(0, 50)) console.log(`     - ${error}`)
-    if (errors.length > 50) console.log(`     ... and ${errors.length - 50} more`)
+  for (const subject of SUBJECTS) {
+    const lectureIds = new Set((lecturesByCourse[subject.folder] ?? []).map((lecture) => lecture.id));
+    const subjectRoot = path.join(bankRoot, subject.folder);
+
+    let files;
+    try {
+      const stats = await fs.stat(subjectRoot);
+      if (!stats.isDirectory()) throw new Error('path is not a directory');
+      files = await listJsonFiles(subjectRoot);
+    } catch (error) {
+      if (error.code === 'ENOENT') {
+        console.log(`Note: no ${subject.name} folder at ${subjectRoot}, skipping.`);
+        continue;
+      }
+      console.error(`Could not read ${subject.name} question-bank directory ${subjectRoot}: ${error.message}`);
+      process.exitCode = 2;
+      return;
+    }
+
+    for (const file of files) {
+      fileCount += 1;
+      const fileLocation = displayPath(file, subjectRoot);
+      let questions;
+      try {
+        questions = JSON.parse(await fs.readFile(file, 'utf8'));
+      } catch (error) {
+        issue(errors, fileLocation, `invalid JSON (${error.message}).`);
+        continue;
+      }
+
+      if (!Array.isArray(questions)) {
+        issue(errors, fileLocation, 'file must contain a JSON array of questions.');
+        continue;
+      }
+      if (questions.length === 0) {
+        issue(errors, fileLocation, 'question array must not be empty.');
+        continue;
+      }
+
+      questions.forEach((question, index) => {
+        questionCount += 1;
+        validateQuestion(question, `${fileLocation} [${index + 1}]`, subject, lectureIds, seenIds, errors);
+      });
+    }
   }
 
-  console.log('')
-  console.log(`files: ${files.length}   questions: ${totalQuestions}   errors: ${totalErrors}`)
-  if (totalErrors > 0) {
-    console.log('validate:bank failed')
-    process.exit(1)
+  if (fileCount === 0) {
+    console.error(`No question-bank JSON files found under ${bankRoot} (expected dsp/ and/or signals/).`);
+    process.exitCode = 1;
+    return;
   }
-  console.log('validate:bank passed')
+
+  if (errors.length > 0) {
+    console.error(`Question-bank validation failed: ${errors.length} issue(s) in ${fileCount} file(s).`);
+    for (const message of errors) console.error(`- ${message}`);
+    console.error(`Checked ${questionCount} question(s).`);
+    process.exitCode = 1;
+    return;
+  }
+
+  console.log(`Question-bank validation passed: ${questionCount} question(s) across ${fileCount} file(s).`);
 }
 
-main().catch((err) => {
-  console.error(err)
-  process.exit(1)
-})
+await main();
