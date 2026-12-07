@@ -1,0 +1,624 @@
+[
+  {
+    "id": "dsp-l05-001",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "frequency-response",
+      "definitions"
+    ],
+    "prompt": "For an LTI system, the frequency response $H(e^{j\\omega})$ describes the system's response to:",
+    "options": [
+      "A unit step only",
+      "A complex exponential input",
+      "A constant input only",
+      "A random sequence"
+    ],
+    "correctIndex": 1,
+    "explanation": "Complex exponentials are eigenfunctions of LTI systems, and $H(e^{j\\omega})$ is the eigenvalue that scales each one.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-002",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "magnitude-response",
+      "figure"
+    ],
+    "prompt": "Figure: the magnitude response $|H(e^{j\\omega})|$ over $[-\\pi,\\pi]$ is a smooth bell shape. Its maximum is 2 at $\\omega=0$, and it falls to 0 at $\\omega=\\pm\\pi$. What is the value of $|H(e^{j\\omega})|$ at $\\omega=0$?",
+    "options": [
+      "0",
+      "1",
+      "3",
+      "2"
+    ],
+    "correctIndex": 3,
+    "explanation": "The curve peaks at $\\omega=0$ with value 2.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-003",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "complex-exponential",
+      "eigenfunction"
+    ],
+    "prompt": "An LTI system has $H(e^{j\\omega})=2e^{j\\pi/3}$. If the input is $x[n]=e^{j\\omega_0 n}$, the output is:",
+    "options": [
+      "$2e^{j(\\omega_0 n+\\pi/3)}$",
+      "$e^{j\\omega_0 n}$",
+      "$2e^{-j\\omega_0 n}$",
+      "$e^{j(\\omega_0 n-\\pi/3)}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "The output is $H\\cdot e^{j\\omega_0 n}=2e^{j\\pi/3}e^{j\\omega_0 n}=2e^{j(\\omega_0 n+\\pi/3)}$: amplitude scaled by 2 and phase shifted by $\\pi/3$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-004",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "lti",
+      "complex-exponential"
+    ],
+    "prompt": "When a complex exponential is applied to an LTI system, the output has:",
+    "options": [
+      "A different frequency in every case",
+      "The same frequency, scaled by the frequency response",
+      "Always zero amplitude",
+      "Only a real-valued output"
+    ],
+    "correctIndex": 1,
+    "explanation": "An LTI system cannot create new frequencies; it only scales the complex exponential by $H(e^{j\\omega_0})$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-005",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "frequency-response",
+      "dtft"
+    ],
+    "prompt": "The frequency response of a discrete-time LTI system can be obtained from its impulse response using the:",
+    "options": [
+      "Discrete-time Fourier transform",
+      "Laplace transform only",
+      "Derivative",
+      "Unit step function"
+    ],
+    "correctIndex": 0,
+    "explanation": "$H(e^{j\\omega})$ is the DTFT of $h[n]$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-006",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "phase-response",
+      "figure"
+    ],
+    "prompt": "Figure: the phase response $\\angle H(e^{j\\omega})$ is a straight line that falls from 0 at $\\omega=0$ to $-\\pi/2$ at $\\omega=\\pi$. According to the plotted phase response, what phase shift does the system introduce at $\\omega=\\pi/2$?",
+    "options": [
+      "0",
+      "$+\\pi/4$",
+      "$-\\pi/4$",
+      "$-\\pi/2$"
+    ],
+    "correctIndex": 2,
+    "explanation": "The line passes through $-\\pi/4$ at $\\omega=\\pi/2$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-007",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "magnitude-response",
+      "complex-number"
+    ],
+    "prompt": "At a certain frequency, $H(e^{j\\omega})=3+j4$. The magnitude of the frequency response at this frequency is:",
+    "options": [
+      "1",
+      "5",
+      "7",
+      "25"
+    ],
+    "correctIndex": 1,
+    "explanation": "$|3+j4|=\\sqrt{3^2+4^2}=5$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-008",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "periodicity"
+    ],
+    "prompt": "The frequency response $H(e^{j\\omega})$ of a discrete-time LTI system is periodic with period:",
+    "options": [
+      "$\\pi$",
+      "$4\\pi$",
+      "$2\\pi$",
+      "It is not periodic"
+    ],
+    "correctIndex": 2,
+    "explanation": "$e^{-j(\\omega+2\\pi)k}=e^{-j\\omega k}$ for integer $k$, so $H(e^{j\\omega})$ repeats every $2\\pi$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-009",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "frequency-response",
+      "formula"
+    ],
+    "prompt": "Which expression gives the frequency response in terms of the impulse response $h[n]$?",
+    "options": [
+      "$\\sum h[k]e^{-j\\omega k}$",
+      "$\\sum h[k]e^{j\\omega k}$",
+      "$h[n]+x[n]$",
+      "$h[n]-x[n]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$H(e^{j\\omega})=\\sum_k h[k]e^{-j\\omega k}$, the DTFT of $h[n]$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-010",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "sinusoidal-response"
+    ],
+    "prompt": "For a sinusoidal input to an LTI system, the steady-state output is generally:",
+    "options": [
+      "A sinusoid with the same frequency",
+      "A sinusoid with twice the frequency",
+      "Always a constant",
+      "Always an impulse"
+    ],
+    "correctIndex": 0,
+    "explanation": "An LTI system keeps the frequency and changes only the amplitude and phase.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-011",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sinusoidal-response",
+      "amplitude"
+    ],
+    "prompt": "A sinusoidal input has amplitude 4. If $|H(e^{j\\omega_0})|=0.5$, the output sinusoid amplitude is:",
+    "options": [
+      "0.5",
+      "2",
+      "4.5",
+      "8"
+    ],
+    "correctIndex": 1,
+    "explanation": "Output amplitude $=4\\times0.5=2$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-012",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sinusoidal-response",
+      "figure"
+    ],
+    "prompt": "Figure: the input sinusoid and the steady-state output of an LTI system plotted on $[0,2\\pi]$. Both have the same period, but the output has a smaller amplitude and is shifted in phase relative to the input. Which statement is correct?",
+    "options": [
+      "The output has a different frequency",
+      "The output is an impulse",
+      "Same frequency, with changed amplitude and phase",
+      "The output must have smaller amplitude"
+    ],
+    "correctIndex": 2,
+    "explanation": "An LTI system scales the amplitude by $|H|$ and shifts the phase by $\\angle H$, but keeps the frequency. The output is not always smaller, since $|H|$ can exceed 1.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-013",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "magnitude-response",
+      "figure"
+    ],
+    "prompt": "Figure: the magnitude response $|H(e^{j\\omega})|$ over $[-\\pi,\\pi]$ is a bell shape. At $\\omega_2=0$ it is at its peak (about 0.85), and at $\\omega_1\\approx-\\pi/2$ it is about 0.5. For equal-amplitude inputs at $\\omega_1$ and $\\omega_2$, which output has greater amplitude?",
+    "options": [
+      "The output at $\\omega_1$",
+      "The output at $\\omega_2$",
+      "Both outputs have equal amplitude",
+      "Neither output exists"
+    ],
+    "correctIndex": 1,
+    "explanation": "Output amplitude is input amplitude times $|H|$. $|H(\\omega_2)|>|H(\\omega_1)|$, so the output at $\\omega_2$ is larger.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-014",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "real-impulse-response",
+      "symmetry"
+    ],
+    "prompt": "If the impulse response $h[n]$ of a discrete-time LTI system is real-valued, its frequency response satisfies:",
+    "options": [
+      "$H(e^{-j\\omega})=H(e^{j\\omega})$",
+      "$H(e^{-j\\omega})=H^*(e^{j\\omega})$",
+      "$|H(e^{j\\omega})|$ is always zero",
+      "$\\angle H(e^{j\\omega})$ is always zero"
+    ],
+    "correctIndex": 1,
+    "explanation": "For real $h[n]$, $H(e^{-j\\omega})=\\sum h[k]e^{j\\omega k}=H^*(e^{j\\omega})$ (conjugate symmetry).",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-015",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "magnitude-response",
+      "zero-magnitude"
+    ],
+    "prompt": "If the magnitude response is zero at $\\omega=\\pi$, what happens to the output sinusoid?",
+    "options": [
+      "Its amplitude is doubled",
+      "Its amplitude is unchanged",
+      "Its amplitude becomes zero",
+      "Its frequency becomes $\\pi/2$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Output amplitude $=|H|\\times$ input amplitude $=0$ at that frequency.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-016",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse-response",
+      "definitions"
+    ],
+    "prompt": "Given $h[n]=\\delta[n]+\\delta[n-1]$, which expression matches it?",
+    "options": [
+      "$\\delta[n]-\\delta[n-1]$",
+      "$\\delta[n]+\\delta[n-1]$",
+      "$\\delta[n-1]+\\delta[n-2]$",
+      "$2\\delta[n]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Option B is exactly the given impulse response.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-017",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "lti",
+      "impulse-response"
+    ],
+    "prompt": "For a discrete-time LTI system, the impulse response is the output when the input is:",
+    "options": [
+      "A unit impulse $\\delta[n]$",
+      "A unit step $u[n]$",
+      "A cosine of any frequency",
+      "A constant equal to 1"
+    ],
+    "correctIndex": 0,
+    "explanation": "$h[n]=T\\{\\delta[n]\\}$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-018",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution"
+    ],
+    "prompt": "If $h[n]=\\delta[n]+\\delta[n-1]$, the output for an input $x[n]$ is:",
+    "options": [
+      "$x[n]-x[n-1]$",
+      "$x[n]+x[n-1]$",
+      "$x[n]\\,x[n-1]$",
+      "$x[n]+1$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$y[n]=x[n]*h[n]=x[n]+x[n-1]$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-019",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "figure"
+    ],
+    "prompt": "Figure: a stem plot of the input sequence $x[n]$ with $x[0]=1$, $x[1]=2$, $x[2]=1$, $x[3]=0$. If $h[n]=\\delta[n]+\\delta[n-1]$, what is $y[n]$ in terms of $x[n]$?",
+    "options": [
+      "$y[n]=x[n]+x[n-1]$",
+      "$y[n]=x[n]-x[n-1]$",
+      "$y[n]=x[n-1]$ only",
+      "$y[n]=2x[n]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Convolving with $\\delta[n]+\\delta[n-1]$ gives $y[n]=x[n]+x[n-1]$ (for this input, $y=\\{1,3,3,1\\}$).",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-020",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "frequency-response",
+      "magnitude-response"
+    ],
+    "prompt": "An LTI system has $h[n]=\\delta[n]-\\delta[n-1]$. At $\\omega=\\pi/2$, the magnitude of its frequency response is:",
+    "options": [
+      "0",
+      "1",
+      "$\\sqrt{2}$",
+      "2"
+    ],
+    "correctIndex": 2,
+    "explanation": "$H(e^{j\\omega})=1-e^{-j\\omega}$. At $\\omega=\\pi/2$: $1-e^{-j\\pi/2}=1+j$, so $|H|=\\sqrt{2}$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-021",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "frequency-response"
+    ],
+    "prompt": "For $h[n]=2\\delta[n]+\\delta[n-1]$, the frequency response $H(e^{j\\omega})$ is:",
+    "options": [
+      "$2+e^{-j\\omega}$",
+      "$2-e^{-j\\omega}$",
+      "$2e^{-j\\omega}$",
+      "$1+2e^{-j\\omega}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$H(e^{j\\omega})=\\sum h[k]e^{-j\\omega k}=2+e^{-j\\omega}$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-022",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "magnitude-response",
+      "complex-number"
+    ],
+    "prompt": "If $H(e^{j\\omega})=3+j4$, the magnitude $|H(e^{j\\omega})|$ is:",
+    "options": [
+      "7",
+      "5",
+      "25",
+      "1"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\sqrt{3^2+4^2}=5$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-023",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "magnitude-response",
+      "zero-magnitude"
+    ],
+    "prompt": "If $|H(e^{j\\omega_0})|=0$, the steady-state output for a sinusoid at $\\omega_0$ has:",
+    "options": [
+      "The same amplitude",
+      "Twice the input amplitude",
+      "Zero amplitude",
+      "A different frequency"
+    ],
+    "correctIndex": 2,
+    "explanation": "The output amplitude is the input amplitude times $|H|$, which is 0.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-024",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "real-impulse-response",
+      "symmetry"
+    ],
+    "prompt": "For a real-valued impulse response $h[n]$, the frequency response satisfies:",
+    "options": [
+      "$H(e^{-j\\omega})=H(e^{j\\omega})$",
+      "$H(e^{-j\\omega})=H^*(e^{j\\omega})$",
+      "$|H(e^{j\\omega})|$ is always zero",
+      "$\\angle H(e^{j\\omega})$ is always zero"
+    ],
+    "correctIndex": 1,
+    "explanation": "Real $h[n]$ gives conjugate symmetry: $H(e^{-j\\omega})=H^*(e^{j\\omega})$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-025",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sinusoidal-response",
+      "amplitude"
+    ],
+    "prompt": "A sinusoidal input has amplitude 3. If $|H(e^{j\\omega_0})|=2$, the steady-state output amplitude is:",
+    "options": [
+      "1.5",
+      "3",
+      "5",
+      "6"
+    ],
+    "correctIndex": 3,
+    "explanation": "Output amplitude $=3\\times2=6$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-026",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "phase-response"
+    ],
+    "prompt": "If the phase of $H(e^{j\\omega_0})$ is $-\\pi/3$, the system introduces a phase shift of:",
+    "options": [
+      "$+\\pi/3$",
+      "$-\\pi/3$",
+      "$\\pi$",
+      "0"
+    ],
+    "correctIndex": 1,
+    "explanation": "The phase shift equals $\\angle H(e^{j\\omega_0})=-\\pi/3$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-027",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "periodicity",
+      "definitions"
+    ],
+    "prompt": "The frequency response $H(e^{j\\omega})$ of a discrete-time LTI system repeats every:",
+    "options": [
+      "$\\pi$",
+      "$2\\pi$",
+      "$4\\pi$",
+      "It is not periodic"
+    ],
+    "correctIndex": 1,
+    "explanation": "The DTFT of any discrete-time sequence is periodic with period $2\\pi$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-028",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "frequency-response"
+    ],
+    "prompt": "For $h[n]=\\delta[n]+2\\delta[n-1]$, $H(e^{j\\omega})$ equals:",
+    "options": [
+      "$1+2e^{-j\\omega}$",
+      "$1-2e^{-j\\omega}$",
+      "$2+e^{-j\\omega}$",
+      "$1+e^{j\\omega}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$H(e^{j\\omega})=1+2e^{-j\\omega}$.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-029",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sinusoidal-response"
+    ],
+    "prompt": "For a sinusoidal input to an LTI system, the steady-state output frequency is:",
+    "options": [
+      "Always doubled",
+      "Always zero",
+      "The same as the input frequency",
+      "Determined only by the phase"
+    ],
+    "correctIndex": 2,
+    "explanation": "LTI systems do not change the frequency of a sinusoid.",
+    "sourceFileId": "q-dsp-5a"
+  },
+  {
+    "id": "dsp-l05-030",
+    "subject": "DSP",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution"
+    ],
+    "prompt": "If $h[n]=\\delta[n]+\\delta[n-2]$, the output of the LTI system is:",
+    "options": [
+      "$y[n]=x[n]+x[n-2]$",
+      "$y[n]=x[n]-x[n-2]$",
+      "$y[n]=2x[n]$",
+      "$y[n]=x[n-1]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$y[n]=x[n]*h[n]=x[n]+x[n-2]$.",
+    "sourceFileId": "q-dsp-5a"
+  }
+]
