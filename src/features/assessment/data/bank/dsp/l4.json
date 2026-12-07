@@ -417,5 +417,628 @@
     "correctIndex": 3,
     "explanation": "$h[n]=-2h[n-1]+\\delta[n]+\\delta[n-1]$. So $h[0]=1$, $h[1]=-2+1=-1$, $h[2]=2$, $h[3]=-4$.",
     "sourceFileId": "q-dsp-4a"
+  },
+  {
+    "id": "dsp-l04-021",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse-response",
+      "definitions"
+    ],
+    "prompt": "The impulse response $h[n]$ of an LTI system is the output when the input is:",
+    "options": [
+      "$u[n]$",
+      "$\\delta[n]$",
+      "$x[n]$",
+      "$a^n u[n]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$h[n]=T\\{\\delta[n]\\}$: the response of the system to a unit impulse.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-022",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "lti",
+      "definitions"
+    ],
+    "prompt": "A discrete-time system is called LTI when it satisfies:",
+    "options": [
+      "Causality and stability",
+      "Linearity and memorylessness",
+      "Stability and shift invariance",
+      "Linearity and shift invariance"
+    ],
+    "correctIndex": 3,
+    "explanation": "LTI means linear and time (shift) invariant.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-023",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "definitions"
+    ],
+    "prompt": "The convolution sum $y[n]=x[n]*h[n]$ is defined as:",
+    "options": [
+      "$\\sum x[k]\\cdot h[n-k]$",
+      "$\\sum x[k]\\cdot h[n+k]$",
+      "$\\sum x[n]\\cdot h[k]$",
+      "$\\sum x[k]+h[n-k]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "The sum over all $k$ of $x[k]\\,h[n-k]$ (equivalently $x[n-k]\\,h[k]$).",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-024",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "identity"
+    ],
+    "prompt": "$x[n]*\\delta[n]$ equals:",
+    "options": [
+      "0",
+      "$\\delta[n]$",
+      "$x[n]$",
+      "$2x[n]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\delta[n]$ is the identity sequence for convolution.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-025",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "shifting-property"
+    ],
+    "prompt": "$x[n]*\\delta[n-k]$ equals:",
+    "options": [
+      "$x[n-k]$",
+      "$x[n+k]$",
+      "$x[k]$",
+      "$\\delta[n-k]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Convolving with a delayed impulse just delays the signal by $k$.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-026",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "properties"
+    ],
+    "prompt": "Which equation shows the commutative property of convolution?",
+    "options": [
+      "$x*(y+z)=x*y+x*z$",
+      "$(x*y)*z=x*(y*z)$",
+      "$x[n]*y[n]=y[n]*x[n]$",
+      "$x[n]*\\delta[n]=x[n]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Commutative: the order of the two sequences does not matter.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-027",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "properties"
+    ],
+    "prompt": "$x[n]*(h_1[n]+h_2[n])$ equals:",
+    "options": [
+      "$x*h_1\\cdot x*h_2$",
+      "$x*h_1+x*h_2$",
+      "$h_1*h_2$",
+      "$x+h_1*h_2$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Distributive property over sequence addition.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-028",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "cascade",
+      "interconnection"
+    ],
+    "prompt": "Two LTI systems $h_1[n]$ and $h_2[n]$ are in cascade. The overall $h[n]$ is:",
+    "options": [
+      "$h_1[n]+h_2[n]$",
+      "$h_1[n]-h_2[n]$",
+      "$h_1[n]\\cdot h_2[n]$",
+      "$h_1[n]*h_2[n]$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cascade: $h[n]=h_1[n]*h_2[n]$ (convolution of the two).",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-029",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "parallel",
+      "interconnection"
+    ],
+    "prompt": "Two LTI systems $h_1[n]$ and $h_2[n]$ are in parallel. The overall $h[n]$ is:",
+    "options": [
+      "$h_1[n]*h_2[n]$",
+      "$h_1[n]+h_2[n]$",
+      "$h_1[n]\\cdot h_2[n]$",
+      "$h_1[n]/h_2[n]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Parallel: $h[n]=h_1[n]+h_2[n]$ (outputs are summed).",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-030",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "cascade",
+      "interconnection"
+    ],
+    "prompt": "A cascade has $h_1[n]=\\delta[n-1]$ and $h_2[n]=\\delta[n-2]$. The overall $h[n]$ is:",
+    "options": [
+      "$\\delta[n-3]$",
+      "$\\delta[n-2]$",
+      "$\\delta[n-1]$",
+      "$\\delta[n+1]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$\\delta[n-1]*\\delta[n-2]=\\delta[n-3]$: the delays add up.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-031",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "graphical-method"
+    ],
+    "prompt": "In the graphical method, the first operation on $h[k]$ is to:",
+    "options": [
+      "Square every sample",
+      "Add $x[k]$ to it",
+      "Delete the zero samples",
+      "Flip it to get $h[-k]$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Flip $h[k]\\to h[-k]$, shift by $n$, multiply with $x[k]$, then sum.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-032",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "memoryless"
+    ],
+    "prompt": "Which impulse response belongs to a memoryless system?",
+    "options": [
+      "$\\delta[n]+2\\delta[n-1]$",
+      "$u[n]$",
+      "$2\\delta[n]$",
+      "$\\delta[n-1]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Memoryless means $h[n]=k\\,\\delta[n]$, nonzero only at $n=0$.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-033",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality"
+    ],
+    "prompt": "Which impulse response belongs to a causal system?",
+    "options": [
+      "$u[n+1]$",
+      "$u[n]$",
+      "$\\delta[n+1]$",
+      "$\\delta[n]+\\delta[n+1]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$u[n]$ is zero for $n<0$. The others are nonzero at $n=-1$.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-034",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality",
+      "theorem"
+    ],
+    "prompt": "An LTI system is causal if and only if:",
+    "options": [
+      "$h[n]=0$ for $n>0$",
+      "$h[n]=1$ for $n<0$",
+      "$\\sum|h[n]|<\\infty$",
+      "$h[n]=0$ for $n<0$"
+    ],
+    "correctIndex": 3,
+    "explanation": "A causal LTI system has an impulse response that is zero for $n<0$, and vice versa.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-035",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "bibo",
+      "stability",
+      "theorem"
+    ],
+    "prompt": "An LTI system is BIBO stable if and only if:",
+    "options": [
+      "$\\sum|h[k]|<\\infty$",
+      "$h[n]=0$ for $n<0$",
+      "$\\sum h[k]=0$",
+      "$h[0]=1$"
+    ],
+    "correctIndex": 0,
+    "explanation": "The sum of $|h[k]|$ over all $k$ must be finite.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-036",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability",
+      "causality"
+    ],
+    "prompt": "$h[n]=(0.5)^n u[n]$ is:",
+    "options": [
+      "Unstable",
+      "Non-causal",
+      "Stable and causal",
+      "Memoryless"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\sum(0.5)^n=2$ is finite, and $h[n]=0$ for $n<0$.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-037",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability"
+    ],
+    "prompt": "$h[n]=(1.2)^n u[n]$ is:",
+    "options": [
+      "Stable",
+      "Unstable",
+      "Non-causal",
+      "FIR"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\sum(1.2)^n=\\infty$, so the system is not BIBO stable.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-038",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "stability",
+      "geometric-series"
+    ],
+    "prompt": "For $h[n]=a^n u[n]$ with $0<a<1$, $\\sum|h[n]|$ equals:",
+    "options": [
+      "$1/(1+a)$",
+      "$a$",
+      "$\\infty$",
+      "$1/(1-a)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Geometric series: $\\sum_{n=0}^{\\infty}a^n=\\frac{1}{1-a}$, so the system is stable.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-039",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fir-iir"
+    ],
+    "prompt": "Which impulse response represents an FIR system?",
+    "options": [
+      "$\\{1,2,3,0,0,\\dots\\}$",
+      "$a^n u[n]$, $0<a<1$",
+      "$u[n]$",
+      "$(-2)^n u[n]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "FIR has finitely many nonzero samples; the others never end.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-040",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fir-iir",
+      "theorem"
+    ],
+    "prompt": "A causal LTI system with $a_0\\neq 0$ and $a_k=0$ for $k=1\\dots N$ is:",
+    "options": [
+      "IIR",
+      "Unstable",
+      "FIR",
+      "Non-causal"
+    ],
+    "correctIndex": 2,
+    "explanation": "No feedback terms $y[n-k]$ means a finite impulse response.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-041",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "step-response"
+    ],
+    "prompt": "The step response $S[n]$ and the impulse response $h[n]$ are related by:",
+    "options": [
+      "$h[n]=S[n]+S[n-1]$",
+      "$h[n]=S[n]\\cdot S[n-1]$",
+      "$h[n]=S[n]-S[n-1]$",
+      "$h[n]=S[n+1]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$h[n]$ is the first difference of the step response.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-042",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "step-response"
+    ],
+    "prompt": "If the step response of an LTI system is $S[n]=u[n]$, then $h[n]$ is:",
+    "options": [
+      "$u[n]$",
+      "$\\delta[n]$",
+      "$n\\,u[n]$",
+      "0"
+    ],
+    "correctIndex": 1,
+    "explanation": "$h[n]=u[n]-u[n-1]=\\delta[n]$.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-043",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "impulse-response",
+      "fir"
+    ],
+    "prompt": "For $y[n]=x[n]-2x[n-2]+x[n-3]$, the impulse response $h[n]$ is:",
+    "options": [
+      "$\\delta[n]+2\\delta[n-2]+\\delta[n-3]$",
+      "$\\delta[n]-2\\delta[n-2]-\\delta[n-3]$",
+      "$\\delta[n-2]-2\\delta[n-3]+\\delta[n-4]$",
+      "$\\delta[n]-2\\delta[n-2]+\\delta[n-3]$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Put $x[n]=\\delta[n]$; then $y[n]=h[n]$.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-044",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fir-iir"
+    ],
+    "prompt": "The system with $h[n]=\\delta[n]-2\\delta[n-2]+\\delta[n-3]$ is:",
+    "options": [
+      "FIR",
+      "IIR",
+      "Non-causal",
+      "Memoryless"
+    ],
+    "correctIndex": 0,
+    "explanation": "It has only three nonzero samples ($n=0,2,3$), so it is FIR.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-045",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "difference-equation",
+      "impulse-response"
+    ],
+    "prompt": "For the causal system $y[n]+2y[n-1]=x[n]+x[n-1]$, $h[0]$ equals:",
+    "options": [
+      "0",
+      "2",
+      "1",
+      "-1"
+    ],
+    "correctIndex": 2,
+    "explanation": "$h[0]+2h[-1]=\\delta[0]+\\delta[-1]=1$, and $h[-1]=0$, so $h[0]=1$.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-046",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "difference-equation",
+      "impulse-response"
+    ],
+    "prompt": "For the same system, $h[1]$ equals:",
+    "options": [
+      "1",
+      "-1",
+      "2",
+      "3"
+    ],
+    "correctIndex": 1,
+    "explanation": "$h[1]=\\delta[1]+\\delta[0]-2h[0]=0+1-2=-1$.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-047",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "fir-iir",
+      "difference-equation"
+    ],
+    "prompt": "The system $y[n]+2y[n-1]=x[n]+x[n-1]$ is:",
+    "options": [
+      "FIR",
+      "Memoryless",
+      "Non-causal",
+      "IIR"
+    ],
+    "correctIndex": 3,
+    "explanation": "The feedback term $y[n-1]$ gives $h[n]=\\{1,-1,2,-4,\\dots\\}$, which never ends.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-048",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "output-length"
+    ],
+    "prompt": "Convolving 4 samples $\\{1,1,1,1\\}$ with 3 samples $\\{1,1,1\\}$ gives how many output samples?",
+    "options": [
+      "7",
+      "5",
+      "6",
+      "4"
+    ],
+    "correctIndex": 2,
+    "explanation": "Length $=4+3-1=6$, so $y[n]=\\{1,2,3,3,2,1\\}$.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-049",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution"
+    ],
+    "prompt": "The largest sample of $y[n]=\\{1,1,1,1\\}*\\{1,1,1\\}$ is:",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "1"
+    ],
+    "correctIndex": 0,
+    "explanation": "$y[n]=\\{1,2,3,3,2,1\\}$, so the maximum value is 3.",
+    "sourceFileId": "q-dsp-4b"
+  },
+  {
+    "id": "dsp-l04-050",
+    "subject": "DSP",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "geometric-series"
+    ],
+    "prompt": "For $x[n]=u[n]$ and $h[n]=a^n u[n]$, $y[n]$ for $n\\ge 0$ equals:",
+    "options": [
+      "$\\dfrac{1-a^{n+1}}{1-a}$",
+      "$\\dfrac{1-a^{n}}{1-a}$",
+      "$a^n$",
+      "$\\dfrac{1}{1-a}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$y[n]=\\sum_{k=0}^{n}a^{n-k}$, a finite geometric sum equal to $\\frac{1-a^{n+1}}{1-a}$.",
+    "sourceFileId": "q-dsp-4b"
   }
 ]
