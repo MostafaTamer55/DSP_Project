@@ -38,9 +38,7 @@ import PastExamsPage from '../features/exams/pages/PastExamsPage';
 import PastExamPdfPage from '../features/exams/pages/PastExamPdfPage';
 import PdfViewerPage from '../features/exams/pages/PdfViewerPage';
 import ExamRunnerPage from '../features/exams/pages/ExamRunnerPage';
-import ExamResultsPage from '../features/exams/pages/ExamResultsPage';
-import { ASSESSMENT_ENGINE_ENABLED, AssessmentPlaceholderPage, AssessmentPage } from '../features/assessment';
-
+import { ASSESSMENT_ENGINE_ENABLED, AssessmentPlaceholderPage, AssessmentPage, ExamResultsPage } from '../features/assessment';
 // Progress (Figma 09)
 import ProgressPage from '../features/progress/pages/ProgressPage';
 
