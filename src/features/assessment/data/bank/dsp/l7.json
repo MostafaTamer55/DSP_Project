@@ -1,0 +1,920 @@
+[
+  {
+    "id": "dsp-l07-001",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dtft",
+      "definitions"
+    ],
+    "prompt": "The DTFT of a sequence $x[n]$ is defined as:",
+    "options": [
+      "$X(e^{j\\omega})=\\sum x[n]\\,e^{j\\omega n}$, summed over $n=-\\infty$ to $\\infty$",
+      "$X(e^{j\\omega})=\\sum x[n]\\,e^{-j\\omega n}$, summed over $n=-\\infty$ to $\\infty$",
+      "$X(e^{j\\omega})=\\sum x[n]\\,e^{-j\\omega n}$, summed over $n=0$ to $N-1$ only",
+      "$X(e^{j\\omega})=\\sum x[n]\\,\\omega n$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$X(e^{j\\omega})=\\sum_{n=-\\infty}^{\\infty}x[n]e^{-j\\omega n}$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-002",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dtft",
+      "definitions"
+    ],
+    "prompt": "In general, the DTFT $X(e^{j\\omega})$ is:",
+    "options": [
+      "A real function of the integer $n$",
+      "A complex function of the integer $n$",
+      "Always a real function of $\\omega$",
+      "A complex function of the real variable $\\omega$"
+    ],
+    "correctIndex": 3,
+    "explanation": "It can be written as $X_{re}+jX_{im}$, both real functions of the continuous variable $\\omega$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-003",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dtft",
+      "magnitude-phase"
+    ],
+    "prompt": "Writing $X(e^{j\\omega})=|X(e^{j\\omega})|e^{j\\theta(\\omega)}$, the quantities $|X|$ and $\\theta(\\omega)$ are called:",
+    "options": [
+      "The phase function and the magnitude function",
+      "The real part and the imaginary part",
+      "The magnitude function and the phase function",
+      "The energy and the power"
+    ],
+    "correctIndex": 2,
+    "explanation": "$|X|$ is the magnitude spectrum and $\\theta(\\omega)$ is the phase spectrum; both are real functions of $\\omega$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-004",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dtft",
+      "periodicity"
+    ],
+    "prompt": "The DTFT $X(e^{j\\omega})$ of a sequence is periodic in $\\omega$ with period:",
+    "options": [
+      "$\\pi$",
+      "$4\\pi$",
+      "It is not periodic",
+      "$2\\pi$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$e^{-j(\\omega+2\\pi k)n}=e^{-j\\omega n}$ for integer $k$, so $X(e^{j(\\omega+2\\pi k)})=X(e^{j\\omega})$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-005",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dtft",
+      "symmetry"
+    ],
+    "prompt": "For a real sequence $x[n]$, which statement about the DTFT is correct?",
+    "options": [
+      "$|X(e^{j\\omega})|$ is odd and $\\theta(\\omega)$ is even",
+      "Both $|X|$ and $\\theta(\\omega)$ are even functions",
+      "$|X(e^{j\\omega})|$ is an even function of $\\omega$ and $\\theta(\\omega)$ is an odd function of $\\omega$",
+      "Both $|X|$ and $\\theta(\\omega)$ are odd functions"
+    ],
+    "correctIndex": 2,
+    "explanation": "For real $x[n]$, $X(e^{-j\\omega})=X^*(e^{j\\omega})$, so the magnitude is even and the phase is odd.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-006",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dtft",
+      "unwrapping"
+    ],
+    "prompt": "The process of removing the $2\\pi$ discontinuities in the phase response to get a continuous phase function is called:",
+    "options": [
+      "Sampling",
+      "Windowing",
+      "Unwrapping",
+      "Folding"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unwrapping gives the continuous phase $\\theta_c(\\omega)$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-007",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dtft",
+      "basic-pairs"
+    ],
+    "prompt": "The DTFT of the unit sample sequence $\\delta[n]$ is:",
+    "options": [
+      "0",
+      "$\\delta(\\omega)$",
+      "$e^{-j\\omega}$",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\sum\\delta[n]e^{-j\\omega n}=\\delta[0]=1$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-008",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dtft",
+      "exponential"
+    ],
+    "prompt": "For $x[n]=\\alpha^n\\mu[n]$ with $|\\alpha|<1$, the DTFT is:",
+    "options": [
+      "$\\dfrac{1}{1-\\alpha e^{-j\\omega}}$",
+      "$\\dfrac{1}{1+\\alpha e^{-j\\omega}}$",
+      "$\\dfrac{1}{1-\\alpha e^{j\\omega}}$",
+      "$\\dfrac{\\alpha}{1-\\alpha e^{-j\\omega}}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$\\sum_{n=0}^{\\infty}(\\alpha e^{-j\\omega})^n=\\frac{1}{1-\\alpha e^{-j\\omega}}$, since $|\\alpha e^{-j\\omega}|=|\\alpha|<1$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-009",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dtft",
+      "exponential"
+    ],
+    "prompt": "For $x[n]=(1/2)^n\\mu[n]$, the value of the DTFT at $\\omega=0$ is:",
+    "options": [
+      "2",
+      "1",
+      "1/2",
+      "$\\infty$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$X(e^{j0})=\\frac{1}{1-0.5}=2$, which also equals $\\sum x[n]$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-010",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "dtft",
+      "exponential"
+    ],
+    "prompt": "For $x[n]=(1/2)^n\\mu[n]$, the magnitude $|X(e^{j\\omega})|$ at $\\omega=\\pi$ is:",
+    "options": [
+      "2",
+      "2/3",
+      "1/2",
+      "3/2"
+    ],
+    "correctIndex": 1,
+    "explanation": "At $\\omega=\\pi$, $e^{-j\\pi}=-1$, so $X=\\frac{1}{1+0.5}=\\frac{2}{3}$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-011",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dtft",
+      "inverse"
+    ],
+    "prompt": "The inverse DTFT is given by:",
+    "options": [
+      "$x[n]=\\frac{1}{2\\pi}\\int X(e^{j\\omega})e^{-j\\omega n}\\,d\\omega$, over $-\\pi$ to $\\pi$",
+      "$x[n]=\\frac{1}{2\\pi}\\int X(e^{j\\omega})e^{j\\omega n}\\,d\\omega$, over $-\\pi$ to $\\pi$",
+      "$x[n]=\\int X(e^{j\\omega})e^{j\\omega n}\\,d\\omega$, over $-\\pi$ to $\\pi$ (no $1/2\\pi$)",
+      "$x[n]=\\frac{1}{2\\pi}\\int X(e^{j\\omega})e^{j\\omega n}\\,d\\omega$, over $0$ to $\\pi$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$x[n]=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}X(e^{j\\omega})e^{j\\omega n}d\\omega$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-012",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dtft",
+      "convergence"
+    ],
+    "prompt": "A sufficient condition for the existence (uniform convergence) of the DTFT of $x[n]$ is that $x[n]$ is:",
+    "options": [
+      "Real-valued",
+      "Causal",
+      "Periodic",
+      "Absolutely summable: $\\sum|x[n]|<\\infty$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Absolute summability guarantees $|X(e^{j\\omega})|\\le\\sum|x[n]|<\\infty$ for all $\\omega$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-013",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convergence",
+      "energy"
+    ],
+    "prompt": "An absolutely summable sequence always has:",
+    "options": [
+      "Infinite energy",
+      "Zero energy",
+      "Finite energy",
+      "Finite duration"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\sum|x[n]|^2\\le(\\sum|x[n]|)^2<\\infty$. The converse is not true.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-014",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "convergence",
+      "energy"
+    ],
+    "prompt": "Consider $x[n]=1/n$ for $n\\ge 1$ and $0$ for $n\\le 0$. Which statement is correct?",
+    "options": [
+      "It has finite energy but is not absolutely summable",
+      "It is absolutely summable but has infinite energy",
+      "It is both absolutely summable and of finite energy",
+      "It is neither absolutely summable nor of finite energy"
+    ],
+    "correctIndex": 0,
+    "explanation": "$\\sum 1/n^2=\\pi^2/6$ is finite (finite energy), but $\\sum 1/n$ diverges.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-015",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy"
+    ],
+    "prompt": "The energy of $x[n]=1/n$ for $n\\ge 1$ (zero otherwise) is:",
+    "options": [
+      "$\\pi^2/6$",
+      "1",
+      "$\\infty$",
+      "$\\pi/6$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$E=\\sum_{n=1}^{\\infty}1/n^2=\\pi^2/6$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-016",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "gibbs"
+    ],
+    "prompt": "The Gibbs phenomenon refers to:",
+    "options": [
+      "A $2\\pi$ discontinuity in the phase response",
+      "The overlap of spectra caused by sampling",
+      "The periodicity of the DTFT",
+      "Oscillatory behavior of the approximation near a point of discontinuity"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mean-square convergence at a discontinuity (such as the ideal low-pass edge) produces ripples.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-017",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "gibbs"
+    ],
+    "prompt": "In the partial-sum approximation of the ideal low-pass DTFT, as $K$ increases the ripples near the discontinuity:",
+    "options": [
+      "Decrease in height until they vanish",
+      "Keep the same number but grow unbounded",
+      "Disappear completely for large $K$",
+      "Increase in number, while the height of the largest ripple stays the same"
+    ],
+    "correctIndex": 3,
+    "explanation": "The number of ripples grows with $K$, but the height of the largest ripple does not decrease.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-018",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dtft",
+      "special-sequences"
+    ],
+    "prompt": "DTFT representation of sequences that are neither absolutely summable nor square summable (e.g. $\\mu[n]$, sinusoids) uses:",
+    "options": [
+      "The Dirac delta function $\\delta(\\omega)$",
+      "The Kronecker delta $\\delta[n]$ only",
+      "The region of convergence",
+      "The Taylor series"
+    ],
+    "correctIndex": 0,
+    "explanation": "These DTFTs contain impulses in $\\omega$ (periodic impulse trains).",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-019",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dtft",
+      "complex-exponential"
+    ],
+    "prompt": "For $x[n]=e^{j\\omega_0 n}$, the DTFT is:",
+    "options": [
+      "$\\sum_k 2\\pi\\,\\delta(\\omega-\\omega_0+2\\pi k)$",
+      "$\\sum_k 2\\pi\\,\\delta(\\omega+\\omega_0+2\\pi k)$",
+      "$\\sum_k \\delta(\\omega-\\omega_0+2\\pi k)$ (no $2\\pi$ factor)",
+      "$\\dfrac{1}{1-e^{-j(\\omega-\\omega_0)}}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "A periodic impulse train of weight $2\\pi$ located at $\\omega=\\omega_0$ (mod $2\\pi$).",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-020",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse-train"
+    ],
+    "prompt": "The function $\\sum_k\\delta(\\omega+2\\pi k)$ is called a periodic impulse train. Its period is:",
+    "options": [
+      "$\\pi$",
+      "1",
+      "$2\\pi$",
+      "It is not periodic"
+    ],
+    "correctIndex": 2,
+    "explanation": "The impulses repeat every $2\\pi$ along the $\\omega$-axis.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-021",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dtft",
+      "unit-step"
+    ],
+    "prompt": "The DTFT of the unit step $\\mu[n]$ is:",
+    "options": [
+      "$\\dfrac{1}{1-e^{-j\\omega}}$ only",
+      "$\\sum_k 2\\pi\\,\\delta(\\omega+2\\pi k)$",
+      "$\\dfrac{1}{1+e^{-j\\omega}}$",
+      "$\\dfrac{1}{1-e^{-j\\omega}}+\\sum_k\\pi\\,\\delta(\\omega+2\\pi k)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\mu[n]$ is not absolutely summable, so an impulse train appears in addition to $\\frac{1}{1-e^{-j\\omega}}$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-022",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dtft",
+      "time-shifting"
+    ],
+    "prompt": "If $g[n]\\leftrightarrow G(e^{j\\omega})$, then $g[n-n_0]\\leftrightarrow$",
+    "options": [
+      "$e^{j\\omega n_0}G(e^{j\\omega})$",
+      "$G(e^{j(\\omega-n_0)})$",
+      "$n_0\\,G(e^{j\\omega})$",
+      "$e^{-j\\omega n_0}G(e^{j\\omega})$"
+    ],
+    "correctIndex": 3,
+    "explanation": "A time shift multiplies the spectrum by the linear-phase factor $e^{-j\\omega n_0}$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-023",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dtft",
+      "frequency-shifting"
+    ],
+    "prompt": "If $g[n]\\leftrightarrow G(e^{j\\omega})$, then $e^{j\\omega_0 n}g[n]\\leftrightarrow$",
+    "options": [
+      "$G(e^{j(\\omega+\\omega_0)})$",
+      "$e^{j\\omega_0}G(e^{j\\omega})$",
+      "$G(e^{j(\\omega-\\omega_0)})$",
+      "$G(e^{j\\omega})\\,\\delta(\\omega-\\omega_0)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multiplying by a complex exponential shifts the spectrum by $\\omega_0$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-024",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dtft",
+      "differentiation"
+    ],
+    "prompt": "If $g[n]\\leftrightarrow G(e^{j\\omega})$, then $n\\cdot g[n]\\leftrightarrow$",
+    "options": [
+      "$\\dfrac{dG(e^{j\\omega})}{d\\omega}$",
+      "$j\\,\\dfrac{dG(e^{j\\omega})}{d\\omega}$",
+      "$-\\dfrac{dG(e^{j\\omega})}{d\\omega}$",
+      "$\\omega\\,G(e^{j\\omega})$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Differentiation-in-frequency property: $n\\,g[n]\\leftrightarrow j\\,dG/d\\omega$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-025",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dtft",
+      "convolution"
+    ],
+    "prompt": "If $y[n]=x[n]*h[n]$, then the DTFT of $y[n]$ is:",
+    "options": [
+      "$Y=X+H$",
+      "$Y=X\\,H$",
+      "$Y=X*H$",
+      "$Y=X/H$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Convolution theorem: convolution in time corresponds to multiplication in frequency, $Y(e^{j\\omega})=X(e^{j\\omega})H(e^{j\\omega})$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-026",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dtft",
+      "modulation"
+    ],
+    "prompt": "The DTFT of the product $g[n]h[n]$ is:",
+    "options": [
+      "$G(e^{j\\omega})H(e^{j\\omega})$",
+      "$\\frac{1}{2\\pi}\\int G(e^{j\\theta})H(e^{j(\\omega-\\theta)})\\,d\\theta$, over $-\\pi$ to $\\pi$",
+      "$G(e^{j\\omega})+H(e^{j\\omega})$",
+      "$\\sum G(e^{j\\theta})H(e^{j(\\omega-\\theta)})$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multiplication in time corresponds to periodic convolution (scaled by $1/2\\pi$) in frequency.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-027",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dtft",
+      "parseval"
+    ],
+    "prompt": "Parseval's relation for a finite-energy sequence $g[n]$ states that $\\sum|g[n]|^2$ equals:",
+    "options": [
+      "$\\frac{1}{2\\pi}\\int|G(e^{j\\omega})|^2\\,d\\omega$, over $-\\pi$ to $\\pi$",
+      "$\\int|G(e^{j\\omega})|^2\\,d\\omega$, over $-\\pi$ to $\\pi$ (no $1/2\\pi$)",
+      "$\\frac{1}{2\\pi}\\int|G(e^{j\\omega})|\\,d\\omega$, over $-\\pi$ to $\\pi$",
+      "$|G(e^{j0})|^2$"
+    ],
+    "correctIndex": 0,
+    "explanation": "The total energy can be computed in either domain.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-028",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "dtft",
+      "differentiation"
+    ],
+    "prompt": "The DTFT of $y[n]=(n+1)\\alpha^n\\mu[n]$, $|\\alpha|<1$, is:",
+    "options": [
+      "$\\dfrac{\\alpha e^{-j\\omega}}{(1-\\alpha e^{-j\\omega})^2}$",
+      "$\\dfrac{1}{1-\\alpha e^{-j\\omega}}$",
+      "$\\dfrac{1}{1-\\alpha^2e^{-j2\\omega}}$",
+      "$\\dfrac{1}{(1-\\alpha e^{-j\\omega})^2}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$y[n]=n\\,x[n]+x[n]$ with $x[n]=\\alpha^n\\mu[n]$, so $Y=\\frac{\\alpha e^{-j\\omega}}{(1-\\alpha e^{-j\\omega})^2}+\\frac{1}{1-\\alpha e^{-j\\omega}}=\\frac{1}{(1-\\alpha e^{-j\\omega})^2}$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-029",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "dtft",
+      "difference-equation"
+    ],
+    "prompt": "For $d_0v[n]+d_1v[n-1]=p_0\\delta[n]+p_1\\delta[n-1]$, the DTFT $V(e^{j\\omega})$ is:",
+    "options": [
+      "$\\dfrac{d_0+d_1e^{-j\\omega}}{p_0+p_1e^{-j\\omega}}$",
+      "$\\dfrac{p_0+p_1e^{j\\omega}}{d_0+d_1e^{j\\omega}}$",
+      "$\\dfrac{p_0+p_1e^{-j\\omega}}{d_0+d_1e^{-j\\omega}}$",
+      "$p_0+p_1e^{-j\\omega}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "By linearity and time shift: $d_0V+d_1e^{-j\\omega}V=p_0+p_1e^{-j\\omega}$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-030",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy-density"
+    ],
+    "prompt": "The energy density spectrum of a finite-energy sequence $g[n]$ is:",
+    "options": [
+      "$G(e^{j\\omega})$",
+      "$\\theta(\\omega)$",
+      "$|G(e^{j\\omega})|^2$",
+      "$|G(e^{j\\omega})|$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Its area over $-\\pi$ to $\\pi$, divided by $2\\pi$, gives the total energy.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-031",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy-density",
+      "parseval"
+    ],
+    "prompt": "The area under the energy density spectrum from $-\\pi$ to $\\pi$, divided by $2\\pi$, equals:",
+    "options": [
+      "The DC value of the sequence",
+      "The total energy of the sequence",
+      "The number of samples of the sequence",
+      "The peak magnitude of the spectrum"
+    ],
+    "correctIndex": 1,
+    "explanation": "This is Parseval's relation: $E=\\frac{1}{2\\pi}\\int|G|^2d\\omega$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-032",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "ideal-lowpass",
+      "inverse"
+    ],
+    "prompt": "The ideal low-pass DTFT ($H_{LP}=1$ for $|\\omega|\\le\\omega_c$, $0$ for $\\omega_c<|\\omega|\\le\\pi$) has the inverse DTFT $h_{LP}[n]=$",
+    "options": [
+      "$\\sin(\\omega_c n)/n$",
+      "$\\sin(\\omega_c n)/(\\pi n)$, $-\\infty<n<\\infty$",
+      "$\\cos(\\omega_c n)/(\\pi n)$",
+      "$\\sin(\\omega_c n)/(2\\pi n)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$h_{LP}[n]=\\frac{1}{2\\pi}\\int_{-\\omega_c}^{\\omega_c}e^{j\\omega n}d\\omega=\\frac{\\sin(\\omega_c n)}{\\pi n}$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-033",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "ideal-lowpass",
+      "energy"
+    ],
+    "prompt": "The energy of $h_{LP}[n]=\\sin(\\omega_c n)/(\\pi n)$ is:",
+    "options": [
+      "$\\omega_c$",
+      "$2\\omega_c/\\pi$",
+      "$\\omega_c/\\pi$",
+      "$\\pi/\\omega_c$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$E=\\frac{1}{2\\pi}\\int_{-\\omega_c}^{\\omega_c}1\\,d\\omega=\\frac{\\omega_c}{\\pi}$ (finite, although $h_{LP}$ is not absolutely summable).",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-034",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "procedure"
+    ],
+    "prompt": "Linear convolution $y[n]=x[n]*h[n]$ using the DTFT is done by:",
+    "options": [
+      "Adding $X$ and $H$, then taking the inverse DTFT",
+      "Computing $X$ and $H$, multiplying them, then taking the inverse DTFT",
+      "Convolving $X$ and $H$ in frequency, then taking the DTFT",
+      "Taking the inverse DTFT of $X$ only"
+    ],
+    "correctIndex": 1,
+    "explanation": "$Y(e^{j\\omega})=X(e^{j\\omega})H(e^{j\\omega})$, then $y[n]=\\mathrm{IDTFT}\\{Y\\}$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-035",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dft",
+      "definition"
+    ],
+    "prompt": "The $N$-point DFT of a length-$N$ sequence is obtained by sampling the DTFT uniformly at:",
+    "options": [
+      "$\\omega_k=2\\pi k/N$, $k=0,1,\\dots,N-1$",
+      "$\\omega_k=\\pi k/N$, $k=0,1,\\dots,N-1$",
+      "$\\omega_k=2\\pi k$, $k=0,1,\\dots,N-1$",
+      "$\\omega_k=k/N$, $k=0,1,\\dots,N-1$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$N$ equally spaced samples of $X(e^{j\\omega})$ over $0\\le\\omega<2\\pi$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-036",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dft",
+      "definition"
+    ],
+    "prompt": "The $N$-point DFT is $X[k]=\\sum_{n=0}^{N-1}x[n]\\,W_N^{kn}$, where $W_N=$",
+    "options": [
+      "$e^{-j2\\pi/N}$",
+      "$e^{j2\\pi/N}$",
+      "$e^{-j\\pi/N}$",
+      "$e^{-j2\\pi N}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$W_N=e^{-j2\\pi/N}$ (the $N$-th root of unity).",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-037",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dft",
+      "inverse"
+    ],
+    "prompt": "The inverse DFT (IDFT) is given by $x[n]=$",
+    "options": [
+      "$\\frac{1}{N}\\sum X[k]\\,W_N^{kn}$",
+      "$\\sum X[k]\\,W_N^{-kn}$ (no $1/N$)",
+      "$\\frac{1}{N^2}\\sum X[k]\\,W_N^{-kn}$",
+      "$\\frac{1}{N}\\sum_{k=0}^{N-1}X[k]\\,W_N^{-kn}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The IDFT uses $W_N^{-kn}$ and the scale factor $1/N$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-038",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dft",
+      "examples"
+    ],
+    "prompt": "The $N$-point DFT of the length-$N$ sequence $x[n]=\\delta[n]$ is:",
+    "options": [
+      "$X[k]=N$ for all $k$",
+      "$X[k]=0$ for all $k$",
+      "$X[k]=1$ for all $k$",
+      "$X[k]=W_N^k$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$X[k]=x[0]W_N^0=1$ for $0\\le k\\le N-1$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-039",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dft",
+      "examples"
+    ],
+    "prompt": "The $N$-point DFT of the length-$N$ sequence $y[n]=\\delta[n-m]$, $0\\le m\\le N-1$, is:",
+    "options": [
+      "$Y[k]=1$",
+      "$Y[k]=W_N^{-km}$",
+      "$Y[k]=W_N^{km}$",
+      "$Y[k]=N\\delta[k-m]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$Y[k]=y[m]W_N^{km}=W_N^{km}$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-040",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "dft",
+      "examples"
+    ],
+    "prompt": "For $g[n]=\\cos(2\\pi rn/N)$, $0\\le n\\le N-1$, $0<r<N/2$, the $N$-point DFT $G[k]$ is:",
+    "options": [
+      "$N/2$ at $k=r$ and at $k=N-r$, and $0$ otherwise",
+      "$N$ at $k=r$ only",
+      "$N/2$ at $k=r$ only",
+      "$N$ at both $k=r$ and $k=N-r$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$g[n]=\\frac{1}{2}(W_N^{-rn}+W_N^{rn})$; the orthogonality identity gives $N/2$ at $k=r$ and $k=N-r$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-041",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dft",
+      "matrix"
+    ],
+    "prompt": "Writing $\\mathbf{X}=D_N\\mathbf{x}$, the DFT matrix $D_N$ has size and first row:",
+    "options": [
+      "$N\\times 1$, with first row all ones",
+      "$N\\times N$, with first row all zeros",
+      "$2N\\times N$, with first row all ones",
+      "$N\\times N$, with first row (and first column) all ones"
+    ],
+    "correctIndex": 3,
+    "explanation": "Entry $(k,n)$ is $W_N^{kn}$, so row 0 and column 0 are $W_N^0=1$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-042",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dft",
+      "roots-of-unity"
+    ],
+    "prompt": "For $N=4$, the value of $W_4=e^{-j2\\pi/4}$ is:",
+    "options": [
+      "$j$",
+      "$-j$",
+      "1",
+      "-1"
+    ],
+    "correctIndex": 1,
+    "explanation": "$e^{-j\\pi/2}=\\cos(\\pi/2)-j\\sin(\\pi/2)=-j$.",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-043",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "dft",
+      "examples"
+    ],
+    "prompt": "The 4-point DFT of $x[n]=[1,1,1,1]$ is:",
+    "options": [
+      "[1, 1, 1, 1]",
+      "[4, 0, 0, 0]",
+      "[0, 4, 0, 0]",
+      "[4, 4, 4, 4]"
+    ],
+    "correctIndex": 1,
+    "explanation": "$X[k]=\\sum_n W_4^{kn}=4$ for $k=0$ and $0$ otherwise (orthogonality).",
+    "sourceFileId": "q-dsp-7a"
+  },
+  {
+    "id": "dsp-l07-044",
+    "subject": "DSP",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dft"
+    ],
+    "prompt": "For any length-$N$ sequence, $X[0]$ of its $N$-point DFT equals:",
+    "options": [
+      "The sum of all samples, $\\sum x[n]$",
+      "$x[0]$",
+      "$N\\cdot x[0]$",
+      "The average of the samples"
+    ],
+    "correctIndex": 0,
+    "explanation": "$X[0]=\\sum x[n]W_N^0=\\sum x[n]$.",
+    "sourceFileId": "q-dsp-7a"
+  }
+]
