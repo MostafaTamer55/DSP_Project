@@ -4,10 +4,6 @@ import { getSectionById } from '../data/mockSections';
 import { useCourse } from '../../courses/context/CourseContext';
 import {
   ArrowLeft,
-  ChevronLeft,
-  ChevronRight,
-  Minus,
-  Plus,
   Download,
   Check,
 } from 'lucide-react';
@@ -30,30 +26,11 @@ export const SectionPdfPage = () => {
   const { sectionId = '1' } = useParams();
   const currentId = parseInt(sectionId, 10) || 1;
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 'N'; // Matches design screenshot "1/N"
-  const [zoomLevel, setZoomLevel] = useState(100);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
 
   const { courseId } = useCourse();
   const section = getSectionById(currentId, courseId);
   const sectionNumberStr = section.number || `Section ${currentId.toString().padStart(2, '0')}`;
-
-  const handleZoomIn = () => {
-    setZoomLevel((prev) => Math.min(prev + 10, 150));
-  };
-
-  const handleZoomOut = () => {
-    setZoomLevel((prev) => Math.max(prev - 10, 70));
-  };
-
-  const handlePrevPage = () => {
-    setCurrentPage((prev) => Math.max(prev - 1, 1));
-  };
-
-  const handleNextPage = () => {
-    setCurrentPage((prev) => prev + 1);
-  };
 
   const handleDownload = () => {
     setDownloadSuccess(true);
@@ -102,55 +79,8 @@ export const SectionPdfPage = () => {
           <p className="text-[11px] text-[#6B8089]">Section PDF</p>
         </div>
 
-        {/* Right Controls: Pagination, Zoom, and Download */}
+        {/* Right Controls: Download */}
         <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
-          {/* Pagination Controls (< 1/N >) */}
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={handlePrevPage}
-              disabled={currentPage === 1}
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[#D7E0E3] text-[#15313C] hover:bg-slate-50 flex items-center justify-center text-xs transition-colors disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
-              title="Previous Page"
-            >
-              <ChevronLeft className="w-3.5 h-3.5" />
-            </button>
-            <span className="text-xs font-semibold text-[#15313C] px-1 whitespace-nowrap">
-              {currentPage}/{totalPages}
-            </span>
-            <button
-              type="button"
-              onClick={handleNextPage}
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[#D7E0E3] text-[#15313C] hover:bg-slate-50 flex items-center justify-center text-xs transition-colors cursor-pointer"
-              title="Next Page"
-            >
-              <ChevronRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          {/* Zoom Controls (- 100% +) */}
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={handleZoomOut}
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[#D7E0E3] text-[#15313C] hover:bg-slate-50 flex items-center justify-center text-xs transition-colors cursor-pointer"
-              title="Zoom Out"
-            >
-              <Minus className="w-3.5 h-3.5 stroke-[2.5]" />
-            </button>
-            <span className="text-xs font-semibold text-[#15313C] px-1 min-w-[38px] text-center">
-              {zoomLevel}%
-            </span>
-            <button
-              type="button"
-              onClick={handleZoomIn}
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[#D7E0E3] text-[#15313C] hover:bg-slate-50 flex items-center justify-center text-xs transition-colors cursor-pointer"
-              title="Zoom In"
-            >
-              <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-            </button>
-          </div>
-
           {/* Download Button */}
           <button
             type="button"
@@ -192,7 +122,6 @@ export const SectionPdfPage = () => {
         ) : (
           <div
             className="w-full max-w-[580px] sm:max-w-[620px] bg-white rounded-2xl shadow-[0_10px_35px_rgba(0,0,0,0.05)] border border-[#EAF0F2] p-8 sm:p-14 min-h-[720px] transition-transform duration-200 select-none text-center"
-            style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: 'top center' }}
           >
             <div className="py-20">
               <p className="text-base font-bold text-[#15313C] mb-2">{section.title}</p>
