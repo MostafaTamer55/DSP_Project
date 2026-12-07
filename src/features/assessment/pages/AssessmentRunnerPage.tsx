@@ -31,6 +31,38 @@ function formatTime(totalSeconds: number) {
   return `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 
+// Deterministic option shuffle per attempt + question (stable across refreshes, differs between attempts).
+// Responses are always stored as the ORIGINAL option index, so grading and the results page are unaffected.
+function hashSeed(text: string) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+// Options that refer to each other ("All of the above", "Both A and B", ...) must keep their order.
+const ORDER_DEPENDENT = /\b(above|below|both|all of|none of|neither|a and b|b and c|a and c)\b|\b[a-d]\s*(,|and|&)\s*[a-d]\b/i;
+
+/** Returns display position -> original option index. */
+function optionOrder(q: Question, attemptId: string): number[] {
+  if (q.type !== 'mcq') return [];
+  const identity = q.options.map((_, i) => i);
+  if (q.options.length < 3 || q.options.some((o) => ORDER_DEPENDENT.test(o))) return identity;
+  let seed = hashSeed(`${attemptId}:${q.id}`);
+  const rand = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const order = [...identity];
+  for (let i = order.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rand() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
 function isAnswered(r?: Response) {
   if (!r) return false;
   if ('choice' in r) return true;
@@ -177,6 +209,7 @@ export default function AssessmentRunnerPage() {
   }
 
   const total = ready.questions.length;
+  const order = optionOrder(current, ready.attempt.id);
   const response = responses[current.id];
   const unanswered = total - answeredCount;
   const optionClass = (selected: boolean) =>
@@ -220,15 +253,15 @@ export default function AssessmentRunnerPage() {
 
           {current.type === 'mcq' && (
             <div className="space-y-2">
-              {current.options.map((opt, i) => (
+              {order.map((original, position) => (
                 <button
-                  key={i}
+                  key={original}
                   type="button"
-                  className={optionClass(!!response && 'choice' in response && response.choice === i)}
-                  onClick={() => answer(current, { choice: i })}
+                  className={optionClass(!!response && 'choice' in response && response.choice === original)}
+                  onClick={() => answer(current, { choice: original })}
                 >
-                  <span className="mr-2 font-mono text-slate-400">{String.fromCharCode(65 + i)}.</span>
-                  <span className="inline-block align-top">{md(opt)}</span>
+                  <span className="mr-2 font-mono text-slate-400">{String.fromCharCode(65 + position)}.</span>
+                  <span className="inline-block align-top">{md(current.options[original])}</span>
                 </button>
               ))}
             </div>

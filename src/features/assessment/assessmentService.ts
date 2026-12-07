@@ -26,6 +26,16 @@ const allQuestions: Question[] = bankQuestions.length > 0 ? bankQuestions : samp
 
 const SUBJECTS: Subject[] = ['DSP', 'Signals'];
 
+/** Fisher-Yates shuffle (returns a new array). */
+function shuffled<T>(items: T[]): T[] {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 function buildQuizzes(subject: Subject): Quiz[] {
   const byLecture = new Map<string, Question[]>();
   for (const q of allQuestions) {
@@ -75,7 +85,9 @@ export const assessmentService: AssessmentService = {
     const quiz = (await this.listQuizzes(subject)).find((q) => q.id === quizId);
     if (!quiz) throw new Error(`Unknown quiz: ${quizId}`);
     const attempt: Attempt = {
-      id: crypto.randomUUID(), quizId, subject, questionIds: quiz.questionIds,
+      id: crypto.randomUUID(), quizId, subject,
+      // New random order per attempt; it is stored in the attempt, so a refresh keeps the same order.
+      questionIds: shuffled(quiz.questionIds),
       responses: {}, flagged: [], startedAt: new Date().toISOString(), status: 'in_progress',
     };
     attempts.set(attempt.id, attempt);
