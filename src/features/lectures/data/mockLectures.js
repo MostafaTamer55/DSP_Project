@@ -21,8 +21,8 @@ export const MOCK_DSP_LECTURES = [
         "id": "1nFiqwGLlugl3TKjKEG4CFAlaqulZ1FDo"
       }
     ],
-    "pdfDriveId": "11pDgsgZb-c2k1a7IjFUythOfgPbQcU93",
-    "pdfFileName": "Lecture 1.pdf",
+    "pdfDriveId": "1yg2NEmIllTyG9rv2pqeJd5anWbpBrrKs",
+    "pdfFileName": "Copy of Lecture 1.pdf",
     "externalDriveUrl": "https://drive.google.com/drive/folders/1TazPK6spLrdckunKmB8Pb0-1LccDABvc",
     "driveFolderUrl": "https://drive.google.com/drive/folders/1TazPK6spLrdckunKmB8Pb0-1LccDABvc"
   },
@@ -69,8 +69,8 @@ export const MOCK_DSP_LECTURES = [
         "id": "81SjSzZaS70"
       }
     ],
-    "pdfDriveId": "1Ewwut5gZuKAqn1wOHhpwHmwALk83CN3V",
-    "pdfFileName": "Section 2 DSP.pdf",
+    "pdfDriveId": "11aHkzVCmx1iyURQhqp8j1BvRo3ZOtjRg",
+    "pdfFileName": "Lecture 2 (DSP).pdf",
     "externalDriveUrl": "https://drive.google.com/drive/folders/1cRJ0GXHk167i1q0BMcFj5oE0juzeRnm-",
     "driveFolderUrl": "https://drive.google.com/drive/folders/1cRJ0GXHk167i1q0BMcFj5oE0juzeRnm-"
   },
@@ -165,8 +165,8 @@ export const MOCK_DSP_LECTURES = [
         "id": "1Gkm06ZBlOwDDpVM1d9XqFlcNo1hSPNWj"
       }
     ],
-    "pdfDriveId": "17IXTsTUzWnVh3F81azD1OWQUB3XVd1Q0",
-    "pdfFileName": "Lecture 5 .pdf",
+    "pdfDriveId": "12ioFSCjnhrr44iVfj4ewkwWczL_SfwLe",
+    "pdfFileName": "Copy of Lecture 5 .pdf",
     "externalDriveUrl": "https://drive.google.com/drive/folders/1U8tBRYISVgY8nnH-xjzF5q3SZMGS1qhG",
     "driveFolderUrl": "https://drive.google.com/drive/folders/1U8tBRYISVgY8nnH-xjzF5q3SZMGS1qhG"
   },
