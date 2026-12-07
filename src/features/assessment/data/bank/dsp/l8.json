@@ -1,0 +1,910 @@
+[
+  {
+    "id": "dsp-l08-001",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft"
+    ],
+    "prompt": "FFT stands for:",
+    "options": [
+      "Fast Fourier Transform",
+      "Fixed Frequency Transform",
+      "Fast Filter Transform",
+      "Finite Fourier Transform"
+    ],
+    "correctIndex": 0,
+    "explanation": "FFT = Fast Fourier Transform, a fast way to compute the DFT.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-002",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "history"
+    ],
+    "prompt": "The FFT was proposed in 1965 by:",
+    "options": [
+      "Fourier and Laplace",
+      "Nyquist and Shannon",
+      "Cooley and Tukey",
+      "Euler and Gauss"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cooley and Tukey proposed the FFT in 1965.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-003",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "dft"
+    ],
+    "prompt": "The FFT is an efficient way to compute the:",
+    "options": [
+      "Z-transform",
+      "Laplace transform",
+      "Convolution only",
+      "DFT"
+    ],
+    "correctIndex": 3,
+    "explanation": "It computes the DFT with far fewer operations.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-004",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dft",
+      "complexity"
+    ],
+    "prompt": "Direct computation of an $N$-point DFT needs how many complex multiplications?",
+    "options": [
+      "$N$",
+      "$2N$",
+      "$N^2$",
+      "$N(N-1)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$N$ multiplications for each of $N$ outputs gives $N^2$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-005",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dft",
+      "complexity"
+    ],
+    "prompt": "Direct computation of an $N$-point DFT needs how many complex additions?",
+    "options": [
+      "$N^2$",
+      "$N(N-1)$",
+      "$N$",
+      "$N/2$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$(N-1)$ additions for each of $N$ outputs gives $N(N-1)$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-006",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dft",
+      "complexity"
+    ],
+    "prompt": "For $x(n)=\\{1,2,3,4\\}$, the value of $N$ is:",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctIndex": 2,
+    "explanation": "The sequence has 4 samples, so $N=4$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-007",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dft",
+      "complexity"
+    ],
+    "prompt": "Direct DFT with $N=4$ needs how many complex multiplications ($4\\times4$)?",
+    "options": [
+      "4",
+      "8",
+      "12",
+      "16"
+    ],
+    "correctIndex": 3,
+    "explanation": "4 samples $\\times$ 4 outputs = 16.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-008",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dft",
+      "complexity"
+    ],
+    "prompt": "Direct DFT with $N=4$ needs how many complex additions ($3\\times4$)?",
+    "options": [
+      "12",
+      "16",
+      "4",
+      "7"
+    ],
+    "correctIndex": 0,
+    "explanation": "3 additions $\\times$ 4 outputs = 12.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-009",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dft",
+      "complexity"
+    ],
+    "prompt": "A direct 8-point DFT needs how many complex multiplications?",
+    "options": [
+      "8",
+      "24",
+      "64",
+      "12"
+    ],
+    "correctIndex": 2,
+    "explanation": "$N^2=8^2=64$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-010",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "twiddle-factor"
+    ],
+    "prompt": "The twiddle factor is defined as $W_N=$",
+    "options": [
+      "$e^{j2\\pi/N}$",
+      "$e^{-j\\pi/N}$",
+      "$e^{-j2\\pi/N}$",
+      "$e^{-j2\\pi N}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$W_N=e^{-j2\\pi/N}$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-011",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "twiddle-factor",
+      "symmetry"
+    ],
+    "prompt": "Symmetry property: $W_N^{k+N/2}$ equals:",
+    "options": [
+      "$W_N^k$",
+      "$-W_N^k$",
+      "$0$",
+      "$2W_N^k$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shifting $k$ by $N/2$ flips the sign.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-012",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "twiddle-factor",
+      "periodicity"
+    ],
+    "prompt": "Periodicity property: $W_N^{k+N}$ equals:",
+    "options": [
+      "$-W_N^k$",
+      "$0$",
+      "$2W_N^k$",
+      "$W_N^k$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Shifting $k$ by $N$ gives the same value.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-013",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "twiddle-factor"
+    ],
+    "prompt": "$W_N^2$ equals:",
+    "options": [
+      "$W_{N/2}$",
+      "$W_{2N}$",
+      "$W_N$",
+      "$1$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$W_N^2=e^{-j2\\pi/(N/2)}=W_{N/2}$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-014",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "twiddle-factor"
+    ],
+    "prompt": "$W_4^1=e^{-j2\\pi/4}$ equals:",
+    "options": [
+      "$j$",
+      "$-j$",
+      "$1$",
+      "$-1$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$e^{-j\\pi/2}=-j$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-015",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "twiddle-factor"
+    ],
+    "prompt": "$W_2^0$ equals:",
+    "options": [
+      "$0$",
+      "$-1$",
+      "$1$",
+      "$j$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Any twiddle factor with exponent 0 equals 1.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-016",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "complexity"
+    ],
+    "prompt": "The FFT reduces the complex multiplications from $N^2$ to:",
+    "options": [
+      "$N^3$",
+      "$N+1$",
+      "$(N/2)\\log_2 N$",
+      "$N/2$"
+    ],
+    "correctIndex": 2,
+    "explanation": "The FFT needs $(N/2)\\log_2 N$ complex multiplications.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-017",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "complexity"
+    ],
+    "prompt": "An 8-point radix-2 FFT needs how many complex multiplications?",
+    "options": [
+      "12",
+      "24",
+      "64",
+      "8"
+    ],
+    "correctIndex": 0,
+    "explanation": "$(N/2)\\log_2 N=4\\times3=12$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-018",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "radix"
+    ],
+    "prompt": "In radix-2 FFT, the length $N$ is usually a power of:",
+    "options": [
+      "3",
+      "5",
+      "10",
+      "2"
+    ],
+    "correctIndex": 3,
+    "explanation": "$N=2^M$, where $M$ is an integer.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-019",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "radix"
+    ],
+    "prompt": "In $N=r^L$, the number $r$ is called the:",
+    "options": [
+      "Twiddle factor",
+      "Radix",
+      "Butterfly",
+      "Stage"
+    ],
+    "correctIndex": 1,
+    "explanation": "$r$ is the radix of the FFT algorithm.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-020",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "radix"
+    ],
+    "prompt": "In radix-2 FFT, each split divides the sequence into how many parts?",
+    "options": [
+      "Two",
+      "Three",
+      "Four",
+      "Eight"
+    ],
+    "correctIndex": 0,
+    "explanation": "Radix-2 means base-2 splitting.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-021",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "radix"
+    ],
+    "prompt": "A 16-point sequence is split in radix-2 as:",
+    "options": [
+      "$16\\to12\\to8$",
+      "$16\\to10\\to5$",
+      "$16\\to4\\to1$",
+      "$16\\to8\\to4\\to2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Halve each time until reaching 2-point groups.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-022",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "dit",
+      "dif"
+    ],
+    "prompt": "The two main types of FFT algorithms are:",
+    "options": [
+      "DIT and DIF",
+      "DFT and IDFT",
+      "FIR and IIR",
+      "DIT and DIS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Decimation in Time and Decimation in Frequency.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-023",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dit"
+    ],
+    "prompt": "In DIT (Decimation-In-Time) we divide:",
+    "options": [
+      "The input $x(n)$",
+      "The output $X(k)$",
+      "The twiddle factor",
+      "The sampling rate"
+    ],
+    "correctIndex": 0,
+    "explanation": "DIT splits the time sequence $x(n)$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-024",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dif"
+    ],
+    "prompt": "In DIF (Decimation-In-Frequency) we divide:",
+    "options": [
+      "The input $x(n)$",
+      "The output $X(k)$",
+      "The filter",
+      "The noise"
+    ],
+    "correctIndex": 1,
+    "explanation": "DIF splits the frequency sequence $X(k)$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-025",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dit"
+    ],
+    "prompt": "DIT stands for:",
+    "options": [
+      "Digital In Time",
+      "Discrete Input Transform",
+      "Decimation In Time",
+      "Direct In Time"
+    ],
+    "correctIndex": 2,
+    "explanation": "DIT = Decimation In Time.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-026",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dit"
+    ],
+    "prompt": "In DIT, the $N$-point sequence is split into:",
+    "options": [
+      "Positive and negative parts",
+      "Even-indexed and odd-indexed samples",
+      "First and last samples only",
+      "Real and imaginary parts"
+    ],
+    "correctIndex": 1,
+    "explanation": "$f_1(n)=x(2n)$ and $f_2(n)=x(2n+1)$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-027",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dit"
+    ],
+    "prompt": "In DIT, each of the two new sequences has length:",
+    "options": [
+      "$N$",
+      "$2N$",
+      "$N-1$",
+      "$N/2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each half has $N/2$ samples.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-028",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dit"
+    ],
+    "prompt": "In DIT, the even part is:",
+    "options": [
+      "$x(2m+1)$",
+      "$x(m)$",
+      "$x(2m)$",
+      "$x(m/2)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$f_1(m)=x(2m)$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-029",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dit"
+    ],
+    "prompt": "In DIT, the odd part is:",
+    "options": [
+      "$x(2m)$",
+      "$x(2m+1)$",
+      "$x(m+1)$",
+      "$x(m-1)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$f_2(m)=x(2m+1)$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-030",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dit",
+      "butterfly"
+    ],
+    "prompt": "In DIT, for $k<N/2$, $X(k)$ equals:",
+    "options": [
+      "$F_1(k)+W_N^kF_2(k)$",
+      "$F_1(k)-F_2(k)$",
+      "$W_N^kF_1(k)\\cdot F_2(k)$",
+      "$F_1(k)\\cdot F_2(k)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "The $N$-point DFT equals the even DFT plus the twiddle factor times the odd DFT.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-031",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dit",
+      "butterfly"
+    ],
+    "prompt": "For the second half, $X(N/2+k)$ equals:",
+    "options": [
+      "$G(k)+W_N^kH(k)$",
+      "$G(k)-W_N^kH(k)$",
+      "$G(k)\\cdot H(k)$",
+      "$H(k)-G(k)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "The sign of the odd term flips.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-032",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dit",
+      "stages"
+    ],
+    "prompt": "For $N=2^M$, the number of stages is:",
+    "options": [
+      "$N$",
+      "$N/2$",
+      "$N^2$",
+      "$\\log_2 N$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$M=\\log_2 N$ stages.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-033",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dit",
+      "butterfly"
+    ],
+    "prompt": "How many butterflies are in each stage?",
+    "options": [
+      "$N$",
+      "$N^2$",
+      "$N/2$",
+      "$2N$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Each stage has $N/2$ butterflies.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-034",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "dit",
+      "bit-reversal"
+    ],
+    "prompt": "Before the DIT flow graph, the input sequence is shuffled by:",
+    "options": [
+      "Bit reversal",
+      "Squaring",
+      "Zero padding",
+      "Convolution"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bit reversal gives output in natural order.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-035",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "stages"
+    ],
+    "prompt": "An 8-point radix-2 FFT has how many stages?",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\log_2 8=3$ stages.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-036",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "butterfly"
+    ],
+    "prompt": "In an 8-point DIT FFT, each stage has how many butterflies?",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "16"
+    ],
+    "correctIndex": 1,
+    "explanation": "$N/2=8/2=4$ butterflies.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-037",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "bit-reversal"
+    ],
+    "prompt": "After bit reversal, the 8-point input order is:",
+    "options": [
+      "$x(0),x(1),x(2),x(3),x(4),x(5),x(6),x(7)$",
+      "$x(0),x(4),x(2),x(6),x(1),x(5),x(3),x(7)$",
+      "$x(7),x(6),x(5),x(4),x(3),x(2),x(1),x(0)$",
+      "$x(0),x(2),x(4),x(6),x(1),x(3),x(5),x(7)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Index 1 (001) goes to 4 (100), 3 (011) goes to 6 (110), and so on.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-038",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "butterfly"
+    ],
+    "prompt": "A butterfly with $W=1$ and inputs $a=3$, $b=1$ gives $a+b$ and $a-b$:",
+    "options": [
+      "3 and 1",
+      "4 and 4",
+      "2 and 4",
+      "4 and 2"
+    ],
+    "correctIndex": 3,
+    "explanation": "$3+1=4$ and $3-1=2$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-039",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "example"
+    ],
+    "prompt": "For $x(n)=\\{1,2,3,4\\}$, the even-indexed samples are:",
+    "options": [
+      "$\\{1,3\\}$",
+      "$\\{2,4\\}$",
+      "$\\{1,2\\}$",
+      "$\\{3,4\\}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$x(0)=1$ and $x(2)=3$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-040",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "example"
+    ],
+    "prompt": "For $x(n)=\\{1,2,3,4\\}$, the odd-indexed samples are:",
+    "options": [
+      "$\\{1,3\\}$",
+      "$\\{1,4\\}$",
+      "$\\{2,4\\}$",
+      "$\\{3,4\\}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$x(1)=2$ and $x(3)=4$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-041",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "example"
+    ],
+    "prompt": "In the example $x(n)=\\{1,2,3,4\\}$, the even pair $(1,3)$ gives:",
+    "options": [
+      "4 and $-2$",
+      "4 and 2",
+      "$-2$ and $-2$",
+      "1 and 3"
+    ],
+    "correctIndex": 0,
+    "explanation": "$1+3=4$ and $1-3=-2$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-042",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "example"
+    ],
+    "prompt": "For $x(n)=\\{1,2,3,4\\}$, $X(0)$ equals:",
+    "options": [
+      "6",
+      "$-2$",
+      "10",
+      "4"
+    ],
+    "correctIndex": 2,
+    "explanation": "$X(0)$ is the sum of all samples: $1+2+3+4=10$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-043",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "example"
+    ],
+    "prompt": "For $x(n)=\\{1,2,3,4\\}$, $X(2)$ equals:",
+    "options": [
+      "10",
+      "2",
+      "$-2+2j$",
+      "$-2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$X(2)=4-6=-2$.",
+    "sourceFileId": "q-dsp-8a"
+  },
+  {
+    "id": "dsp-l08-044",
+    "subject": "DSP",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fft",
+      "example"
+    ],
+    "prompt": "For $x(n)=\\{1,2,3,4\\}$, $X(1)$ equals:",
+    "options": [
+      "$-2-2j$",
+      "$-2+2j$",
+      "$2+2j$",
+      "10"
+    ],
+    "correctIndex": 1,
+    "explanation": "$X(1)=-2+W_4^1\\cdot(-2)=-2+2j$.",
+    "sourceFileId": "q-dsp-8a"
+  }
+]
