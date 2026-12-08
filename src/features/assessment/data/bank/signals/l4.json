@@ -1,0 +1,1145 @@
+[
+  {
+    "id": "signals-l04-001",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "lti",
+      "definitions"
+    ],
+    "prompt": "A system that is both linear and time-invariant is called LTI. Which pair of properties defines it?",
+    "options": [
+      "Linearity and shift invariance",
+      "Causality and stability",
+      "Memorylessness and causality",
+      "Linearity and stability"
+    ],
+    "correctIndex": 0,
+    "explanation": "Time invariance is also called shift invariance.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-002",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "lti",
+      "impulse-response"
+    ],
+    "prompt": "The impulse response $h(t)$ of a continuous-time LTI system is the output when the input is:",
+    "options": [
+      "$u(t)$",
+      "$\\delta(t)$",
+      "$1$",
+      "$e^{j\\omega t}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "This is the definition of the impulse response.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-003",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "continuous-time"
+    ],
+    "prompt": "The output of a CT LTI system with impulse response $h(t)$ and input $x(t)$ is $y(t)=$",
+    "options": [
+      "$x(t)\\,h(t)$",
+      "$\\int x(\\tau)\\,h(\\tau-t)\\,d\\tau$",
+      "$\\int_{-\\infty}^{\\infty}x(\\tau)\\,h(t-\\tau)\\,d\\tau$",
+      "$\\frac{dx}{dt}*h(t)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "This is the convolution integral.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-004",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "discrete-time"
+    ],
+    "prompt": "For a DT LTI system, $y[n]=\\sum x[k]\\,h[n-k]$. This is also equal to:",
+    "options": [
+      "$\\sum h[k]\\,x[n-k]$",
+      "$\\sum h[k]\\,x[k-n]$",
+      "$\\sum x[k]\\,h[k-n]$",
+      "$\\sum x[k]\\,h[n+k]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Convolution is commutative.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-005",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "unit-impulse"
+    ],
+    "prompt": "$x(t)*\\delta(t-t_0)$ equals:",
+    "options": [
+      "$x(t+t_0)$",
+      "$x(t)+x(t_0)$",
+      "$x(t_0)$",
+      "$x(t-t_0)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Convolving with a shifted impulse shifts the signal.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-006",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "properties"
+    ],
+    "prompt": "The identity element of convolution ($x*e=x$) is:",
+    "options": [
+      "$\\delta(t)$",
+      "$u(t)$",
+      "$1$",
+      "$0$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$x*\\delta=x$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-007",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "interconnection",
+      "cascade"
+    ],
+    "prompt": "Two LTI systems $h_1$ and $h_2$ in cascade have overall impulse response:",
+    "options": [
+      "$h_1+h_2$",
+      "$h_1\\cdot h_2$",
+      "$h_1*h_2$",
+      "$h_1/h_2$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cascade corresponds to convolution.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-008",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "interconnection",
+      "parallel"
+    ],
+    "prompt": "Two LTI systems in parallel (outputs summed) have overall impulse response:",
+    "options": [
+      "$h_1*h_2$",
+      "$h_1-h_2$",
+      "$h_1/h_2$",
+      "$h_1+h_2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Parallel outputs add.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-009",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "interconnection",
+      "cascade"
+    ],
+    "prompt": "A cascade has $h_1(t)=\\delta(t-1)$ and $h_2(t)=\\delta(t-2)$. The overall $h(t)$ is:",
+    "options": [
+      "$\\delta(t-3)$",
+      "$\\delta(t-1)+\\delta(t-2)$",
+      "$\\delta(t-2)$",
+      "$\\delta(t+3)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "The delays add.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-010",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "interconnection",
+      "parallel"
+    ],
+    "prompt": "$h_1[n]=\\delta[n]$ and $h_2[n]=2\\delta[n-1]$ are connected in parallel. The overall $h[n]$ is:",
+    "options": [
+      "$2\\delta[n-1]$",
+      "$3\\delta[n-1]$",
+      "$\\delta[n]+2\\delta[n-1]$",
+      "$2\\delta[n]\\,\\delta[n-1]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Add the two impulse responses.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-011",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "unit-step"
+    ],
+    "prompt": "The convolution $u(t)*u(t)$ equals:",
+    "options": [
+      "$u(t)$",
+      "$\\delta(t)$",
+      "$t^2u(t)$",
+      "$t\\,u(t)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\int_0^t 1\\,d\\tau=t$ for $t\\ge0$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-012",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "exponential"
+    ],
+    "prompt": "A CT LTI system has $h(t)=e^{-at}u(t)$, $a>0$. For $x(t)=u(t)$, the output is:",
+    "options": [
+      "$(1-e^{-at})u(t)$",
+      "$a(1-e^{-at})u(t)$",
+      "$\\frac1a(1-e^{-at})u(t)$",
+      "$\\frac1a e^{-at}u(t)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\int_0^t e^{-a\\tau}d\\tau=(1-e^{-at})/a$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-013",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "convolution",
+      "exponential"
+    ],
+    "prompt": "$x(t)=e^{at}u(-t)$ is applied to $h(t)=e^{-at}u(t)$, $a>0$. The output at $t=0$ is:",
+    "options": [
+      "$1/(2a)$",
+      "$1/a$",
+      "$2a$",
+      "$0$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$y(0)=\\int_{-\\infty}^{0}e^{2a\\tau}d\\tau=1/(2a)$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-014",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "graphical",
+      "figure"
+    ],
+    "prompt": "$x(t)$ is a pulse of height 1 on $0<t<3$ and $h(t)$ is a pulse of height 1 on $0<t<2$. The output $y(t)=x*h$ is nonzero over an interval of length:",
+    "options": [
+      "5",
+      "3",
+      "2",
+      "6"
+    ],
+    "correctIndex": 0,
+    "explanation": "The widths add: $3+2=5$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-015",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "graphical",
+      "figure"
+    ],
+    "prompt": "$x(t)$ is a pulse of height 1 on $0<t<3$ and $h(t)$ is a pulse of height 1 on $0<t<2$. $y(t)=x*h$ stays at its maximum value for:",
+    "options": [
+      "$0\\le t\\le2$",
+      "$1\\le t\\le3$",
+      "$2\\le t\\le3$",
+      "$3\\le t\\le5$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Full overlap occurs while $2\\le t\\le3$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-016",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "graphical",
+      "figure"
+    ],
+    "prompt": "$x(t)$ and $h(t)$ are identical rectangular pulses of width 2 and height 0.5. The peak of the triangular output is:",
+    "options": [
+      "0.25",
+      "1",
+      "2",
+      "0.5"
+    ],
+    "correctIndex": 3,
+    "explanation": "Peak $=0.5\\times0.5\\times2=0.5$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-017",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "graphical",
+      "figure"
+    ],
+    "prompt": "$x(t)$ is a pulse of height 1 on $-1<t<2$ and $h(t)$ is a pulse of height 2 on $0<t<1$. The maximum value of $y=x*h$ is:",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "6"
+    ],
+    "correctIndex": 1,
+    "explanation": "Maximum $=1\\times2\\times1=2$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-018",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "step-response",
+      "derivative"
+    ],
+    "prompt": "A CT LTI system has step response $s(t)=e^{-t}u(t)$. Its impulse response $h(t)=ds/dt$ is:",
+    "options": [
+      "$-e^{-t}u(t)$",
+      "$e^{-t}u(t)$",
+      "$\\delta(t)-e^{-t}u(t)$",
+      "$\\delta(t)+e^{-t}u(t)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Product rule: the derivative of $u(t)$ gives $\\delta(t)$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-019",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "step-response"
+    ],
+    "prompt": "Which relation between the step response $s(t)$ and impulse response $h(t)$ is correct?",
+    "options": [
+      "$h(t)=ds(t)/dt$",
+      "$s(t)=dh(t)/dt$",
+      "$s(t)=h(t)\\,u(t)$",
+      "$h(t)=\\int s(\\tau)\\,d\\tau$"
+    ],
+    "correctIndex": 0,
+    "explanation": "The impulse response is the derivative of the step response.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-020",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "step-response",
+      "discrete-time"
+    ],
+    "prompt": "A DT LTI system has step response $s[n]=a^nu[n]$. Using $h[n]=s[n]-s[n-1]$, the value of $h[1]$ is:",
+    "options": [
+      "$a$",
+      "$1-a$",
+      "$a^2-1$",
+      "$a-1$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$h[1]=s[1]-s[0]=a-1$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-021",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability",
+      "discrete-time"
+    ],
+    "prompt": "$h[n]=(0.5)^nu[n]$ is BIBO stable. The value of $\\sum|h[n]|$ is:",
+    "options": [
+      "1",
+      "2",
+      "0.5",
+      "$\\infty$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$1/(1-0.5)=2$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-022",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "stability",
+      "discrete-time"
+    ],
+    "prompt": "The DT system with $h[n]=(1.2)^nu[n]$ is:",
+    "options": [
+      "Stable, since it is causal",
+      "Stable, since $|a|>1$",
+      "Unstable, since $\\sum|h[n]|=\\infty$",
+      "Unstable, since $h[n]\\ne0$ for $n<0$"
+    ],
+    "correctIndex": 2,
+    "explanation": "The geometric series diverges.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-023",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability",
+      "continuous-time"
+    ],
+    "prompt": "A CT LTI system is BIBO stable if and only if:",
+    "options": [
+      "$h(t)=0$ for $t<0$",
+      "$\\int|h(\\tau)|\\,d\\tau<\\infty$",
+      "$h(t)=k\\,\\delta(t)$",
+      "$\\int h(\\tau)\\,d\\tau=0$"
+    ],
+    "correctIndex": 1,
+    "explanation": "The impulse response must be absolutely integrable.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-024",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "convolution",
+      "cascade"
+    ],
+    "prompt": "$h_1(t)=e^{-2t}u(t)$ and $h_2(t)=2e^{-t}u(t)$ are cascaded. The overall $h(t)$ is:",
+    "options": [
+      "$2(e^{-2t}-e^{-t})u(t)$",
+      "$2(e^{-t}-e^{-2t})u(t)$",
+      "$2e^{-3t}u(t)$",
+      "$(e^{-t}+e^{-2t})u(t)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Convolving the two exponentials gives $2(e^{-t}-e^{-2t})u(t)$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-025",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "stability",
+      "integral"
+    ],
+    "prompt": "For $h(t)=2(e^{-t}-e^{-2t})u(t)$, the value of $\\int|h(t)|\\,dt$ is:",
+    "options": [
+      "2",
+      "1/2",
+      "$\\infty$",
+      "1"
+    ],
+    "correctIndex": 3,
+    "explanation": "$2(1-\\tfrac12)=1$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-026",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality"
+    ],
+    "prompt": "Which impulse response corresponds to a causal system?",
+    "options": [
+      "$u(t+1)$",
+      "$u(t)$",
+      "$\\delta(t)+\\delta(t+1)$",
+      "$u(t+2)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Causality requires $h(t)=0$ for $t<0$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-027",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "figure"
+    ],
+    "prompt": "The moving-average system $y(t)=\\frac1T\\int_{t-T/2}^{t+T/2}x(\\tau)\\,d\\tau$ has $h(t)=1/T$ on $-T/2<t<T/2$ and 0 elsewhere. The system is:",
+    "options": [
+      "Causal, because $h(t)$ is bounded",
+      "Non-causal, because $h(t)\\ne0$ for some $t<0$",
+      "Causal, because $h(t)$ has finite duration",
+      "Not LTI"
+    ],
+    "correctIndex": 1,
+    "explanation": "$h(t)$ is nonzero for negative time.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-028",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "memory",
+      "discrete-time"
+    ],
+    "prompt": "Which DT LTI system is memoryless?",
+    "options": [
+      "$h[n]=\\delta[n]+2\\delta[n-1]$",
+      "$h[n]=u[n]$",
+      "$h[n]=(0.5)^nu[n]$",
+      "$h[n]=3\\delta[n]$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Memoryless requires $h[n]=K\\delta[n]$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-029",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "fir",
+      "impulse-response"
+    ],
+    "prompt": "For $y[n]=x[n]-2x[n-2]+x[n-3]$, the impulse response and system type are:",
+    "options": [
+      "$\\delta[n]+2\\delta[n-2]+\\delta[n-3]$, IIR",
+      "$\\delta[n]-2\\delta[n-2]+\\delta[n-3]$, IIR",
+      "$\\delta[n]-2\\delta[n-2]-\\delta[n-3]$, FIR",
+      "$\\delta[n]-2\\delta[n-2]+\\delta[n-3]$, FIR"
+    ],
+    "correctIndex": 3,
+    "explanation": "Replace $x$ by $\\delta$; the response has finite length.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-030",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "iir",
+      "difference-equations"
+    ],
+    "prompt": "A causal system obeys $y[n]+2y[n-1]=x[n]+x[n-1]$. With $h[0]=1$, $h[1]=-1$ and $h[2]=2$, the value of $h[3]$ is:",
+    "options": [
+      "4",
+      "$-4$",
+      "$-2$",
+      "8"
+    ],
+    "correctIndex": 1,
+    "explanation": "For $n\\ge2$, $h[n]=-2h[n-1]$.",
+    "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "signals-l04-031",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "lti",
+      "impulse-response"
+    ],
+    "prompt": "In a discrete-time LTI system, $h[n]$ gives enough information to find:",
+    "options": [
+      "Only the step response",
+      "The response to any input",
+      "Only the stability",
+      "Only the input"
+    ],
+    "correctIndex": 1,
+    "explanation": "$h[n]$ characterizes the LTI system completely.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-032",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "lti",
+      "shift-invariance"
+    ],
+    "prompt": "Which property gives $T[\\delta(n-k)]=h(n-k)$ in the proof?",
+    "options": [
+      "Linearity",
+      "Causality",
+      "Shift invariance",
+      "Stability"
+    ],
+    "correctIndex": 2,
+    "explanation": "A shifted impulse produces a shifted impulse response.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-033",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "lti",
+      "linearity"
+    ],
+    "prompt": "Writing $y(n)=\\sum x(k)\\,T[\\delta(n-k)]$ uses which property?",
+    "options": [
+      "Linearity",
+      "Causality",
+      "Memorylessness",
+      "Shift invariance"
+    ],
+    "correctIndex": 0,
+    "explanation": "Linearity lets the output be a weighted sum of impulse responses.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-034",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution"
+    ],
+    "prompt": "Letting $m=n-k$ in the convolution sum is a:",
+    "options": [
+      "Time scaling",
+      "Proof by induction",
+      "Change of variables",
+      "Amplitude scaling"
+    ],
+    "correctIndex": 2,
+    "explanation": "It turns $\\sum x(k)h(n-k)$ into $\\sum x(n-m)h(m)$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-035",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution"
+    ],
+    "prompt": "The summation $\\sum x(k)\\,h(n-k)$ is also called the:",
+    "options": [
+      "Difference equation",
+      "Convolution sum",
+      "Impulse train",
+      "Step response"
+    ],
+    "correctIndex": 1,
+    "explanation": "$y(n)=x(n)*h(n)$ is the convolution sum.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-036",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "properties"
+    ],
+    "prompt": "Which equation shows the associative property?",
+    "options": [
+      "$x*(y*z)=(x*y)*z$",
+      "$x*y=y*x$",
+      "$x*(y+z)=x*y+x*z$",
+      "$x*\\delta=x$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Associativity: grouping does not matter.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-037",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "unit-impulse"
+    ],
+    "prompt": "$x(n)*\\delta(n-3)$ equals:",
+    "options": [
+      "$x(n+3)$",
+      "$x(3)$",
+      "$x(n-3)$",
+      "$\\delta(n-3)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Convolving with a delayed impulse delays $x(n)$ by 3.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-038",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "interconnection",
+      "cascade"
+    ],
+    "prompt": "A cascade has $h_1(n)=\\delta(n)$ and $h_2(n)=u(n)$. The overall $h(n)$ is:",
+    "options": [
+      "$\\delta(n)$",
+      "$u(n)$",
+      "$n\\,u(n)$",
+      "$0$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$h=\\delta*u=u$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-039",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "interconnection",
+      "parallel"
+    ],
+    "prompt": "A parallel connection has $h_1(n)=\\delta(n)$ and $h_2(n)=\\delta(n-1)$. $h(n)$ is:",
+    "options": [
+      "$\\delta(n)*\\delta(n-1)$",
+      "$\\delta(n-1)$",
+      "$\\delta(n)+\\delta(n-1)$",
+      "$2\\delta(n-1)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Parallel: $h=h_1+h_2$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-040",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability",
+      "definitions"
+    ],
+    "prompt": "A sequence $x(n)$ is bounded if:",
+    "options": [
+      "$x(n)=0$ for $n<0$",
+      "There is a finite $M$ with $|x(n)|<M$ for all $n$",
+      "$\\sum x(n)=0$",
+      "$x(n)$ is periodic"
+    ],
+    "correctIndex": 1,
+    "explanation": "Its magnitude never exceeds some finite $M$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-041",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability"
+    ],
+    "prompt": "A system is BIBO stable if every bounded input produces:",
+    "options": [
+      "A zero output",
+      "A causal output",
+      "An impulse",
+      "A bounded output"
+    ],
+    "correctIndex": 3,
+    "explanation": "BIBO means bounded input, bounded output.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-042",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability"
+    ],
+    "prompt": "In Theorem 2, the quantity $S$ is defined as:",
+    "options": [
+      "$\\sum h(k)$",
+      "$\\sum|h(k)|$",
+      "$\\sum h(k)^2$",
+      "$\\sum x(k)h(k)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "The system is stable iff $S=\\sum|h(k)|$ is finite.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-043",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability",
+      "proof"
+    ],
+    "prompt": "The proof of Theorem 2 uses that the magnitude of a sum is:",
+    "options": [
+      "Equal to the product of the magnitudes",
+      "Greater than the sum of the magnitudes",
+      "Always zero",
+      "Less than or equal to the sum of the magnitudes"
+    ],
+    "correctIndex": 3,
+    "explanation": "This is the triangle inequality.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-044",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "stability",
+      "proof"
+    ],
+    "prompt": "For a bounded input $|x(n)|<M$, the proof shows $|y(n)|$ is less than:",
+    "options": [
+      "$M\\cdot S$",
+      "$M+S$",
+      "$S/M$",
+      "$M-S$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$|y(n)|<M\\sum|h(k)|=MS$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-045",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability"
+    ],
+    "prompt": "If $S=\\infty$, then:",
+    "options": [
+      "The system is stable",
+      "The system is memoryless",
+      "Some bounded input gives an unbounded output",
+      "$h(n)=0$"
+    ],
+    "correctIndex": 2,
+    "explanation": "The system is not BIBO stable.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-046",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability"
+    ],
+    "prompt": "For $h(n)=\\delta(n)+\\delta(n-1)+\\delta(n-2)$, $S$ equals:",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "$S=1+1+1=3$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-047",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality"
+    ],
+    "prompt": "A system is causal if the output at $n=n_0$ depends only on the input for:",
+    "options": [
+      "$n\\le n_0$",
+      "$n>n_0$",
+      "$n=0$ only",
+      "All $n$"
+    ],
+    "correctIndex": 0,
+    "explanation": "A causal system does not use future inputs.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-048",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality",
+      "definitions"
+    ],
+    "prompt": "A discrete-time sequence is called causal if it is zero for:",
+    "options": [
+      "$n>0$",
+      "$n\\ge0$",
+      "$n=0$",
+      "$n<0$"
+    ],
+    "correctIndex": 3,
+    "explanation": "A causal sequence has zero values for negative $n$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-049",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality"
+    ],
+    "prompt": "Which impulse response gives a causal system?",
+    "options": [
+      "$\\delta(n+2)$",
+      "$\\delta(n+1)$",
+      "$\\delta(n-2)$",
+      "$u(n+3)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Only $\\delta(n-2)$ is zero for all $n<0$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-050",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "difference-equations"
+    ],
+    "prompt": "In $\\sum a_k\\,y(n-k)=\\sum b_r\\,x(n-r)$, the coefficient $a_0$ must be:",
+    "options": [
+      "Zero",
+      "Nonzero",
+      "Equal to 1 only",
+      "Negative"
+    ],
+    "correctIndex": 1,
+    "explanation": "$a_0\\ne0$ so that $y(n)$ can be solved for.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-051",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "difference-equations"
+    ],
+    "prompt": "In the causal form, the terms $y(n-k)$ with $k=1,\\dots,N$ are:",
+    "options": [
+      "Future outputs",
+      "Future inputs",
+      "Past inputs",
+      "Past outputs"
+    ],
+    "correctIndex": 3,
+    "explanation": "They are previously computed outputs.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-052",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "iir"
+    ],
+    "prompt": "An IIR system has an impulse response that is:",
+    "options": [
+      "Zero for $n<0$",
+      "Of finite duration",
+      "Always negative",
+      "Of infinite duration"
+    ],
+    "correctIndex": 3,
+    "explanation": "IIR means infinite impulse response.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-053",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fir"
+    ],
+    "prompt": "An FIR system has an impulse response that is:",
+    "options": [
+      "Of finite duration",
+      "Nonzero for infinitely many samples",
+      "Always unbounded",
+      "Non-causal"
+    ],
+    "correctIndex": 0,
+    "explanation": "FIR means finite impulse response.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-054",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fir"
+    ],
+    "prompt": "The system $y(n)=x(n)+x(n-1)$ is:",
+    "options": [
+      "IIR",
+      "Unstable",
+      "Non-causal",
+      "FIR"
+    ],
+    "correctIndex": 3,
+    "explanation": "$h(n)=\\delta(n)+\\delta(n-1)$ is finite.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "signals-l04-055",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse-response"
+    ],
+    "prompt": "To find $h(n)$ of a system, apply the input:",
+    "options": [
+      "$\\delta(n)$",
+      "$u(n)$",
+      "$x(n)=1$",
+      "$n\\,u(n)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$h(n)$ is the output when the input is $\\delta(n)$.",
+    "sourceFileId": "q-sig-4b"
+  }
+]

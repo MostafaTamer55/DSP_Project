@@ -1,0 +1,1254 @@
+[
+  {
+    "id": "signals-l03-001",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "system-properties",
+      "memory"
+    ],
+    "prompt": "A system is classified as memoryless (static) if its output at any instant $t_0$ (or $n_0$) depends only on:",
+    "options": [
+      "Past and present values of the input signal",
+      "The input value at that exact same instant $t_0$ (or $n_0$)",
+      "Future values of the input signal",
+      "Past values of the output signal"
+    ],
+    "correctIndex": 1,
+    "explanation": "A memoryless output uses only the present input.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-002",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "memory",
+      "causality"
+    ],
+    "prompt": "An ideal capacitor is modeled by $y(t)=\\frac1C\\int_{-\\infty}^{t}x(\\tau)\\,d\\tau$. How is this system classified with respect to memory and causality?",
+    "options": [
+      "Memoryless and Causal",
+      "With Memory and Non-causal",
+      "With Memory and Causal",
+      "Memoryless and Non-causal"
+    ],
+    "correctIndex": 2,
+    "explanation": "It uses past and present inputs only.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-003",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality"
+    ],
+    "prompt": "Which of the following discrete-time systems is causal for all integer values of $n$?",
+    "options": [
+      "$y[n]=x[-n]$",
+      "$y[n]=x[3n]$",
+      "$y[n]=x[n^2-1]$",
+      "$y[n]=\\sum_{k=n-3}^{n}e^{x[k]}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Only the window sum uses samples with $k\\le n$ for every $n$.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-004",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "memory"
+    ],
+    "prompt": "For $y(t)=x(t^2)$, the output at $t=-2$ requires the input at $t=4$. Therefore this system is:",
+    "options": [
+      "Causal and Memoryless",
+      "Non-causal and With Memory",
+      "Causal and With Memory",
+      "Non-causal and Memoryless"
+    ],
+    "correctIndex": 1,
+    "explanation": "It needs a future input, which also means it has memory.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-005",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality",
+      "memory"
+    ],
+    "prompt": "Which statement about memory and causality is always true?",
+    "options": [
+      "All causal systems are memoryless",
+      "All systems with memory are non-causal",
+      "All memoryless systems are causal",
+      "Non-causal systems can be memoryless"
+    ],
+    "correctIndex": 2,
+    "explanation": "A memoryless system uses only the present input, so it cannot use the future.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-006",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "linearity"
+    ],
+    "prompt": "An amplifier with a DC bias is described by $y(t)=a\\,x(t)+b$. Under what condition is this system linear?",
+    "options": [
+      "$a=0$ and $b\\ne0$",
+      "$b=0$ for any finite constant $a$",
+      "$a=1$ and $b=1$",
+      "Never linear for any values of $a$ and $b$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Linearity requires zero output for zero input.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-007",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "linearity"
+    ],
+    "prompt": "Which input-output relationship represents a linear continuous-time system?",
+    "options": [
+      "$y(t)=e^{x(t)}$",
+      "$y(t)=\\cos(x(t))$",
+      "$y(t)=dx(t)/dt$",
+      "$y(t)=x^2(t)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Differentiation satisfies superposition.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-008",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "linearity",
+      "causality",
+      "memory"
+    ],
+    "prompt": "Consider $y[n]=a\\,x[n]+b\\,x^2[n-1]$ with $b\\ne0$. Which set of properties describes this system?",
+    "options": [
+      "Non-linear, Causal, With Memory",
+      "Linear, Causal, With Memory",
+      "Non-linear, Non-causal, Memoryless",
+      "Linear, Non-causal, Memoryless"
+    ],
+    "correctIndex": 0,
+    "explanation": "The squared term breaks linearity and the delay gives memory.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-009",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "time-invariance",
+      "linearity"
+    ],
+    "prompt": "For $y[n]=n\\,x[n]$, comparing $y[n-n_0]$ with $T\\{x[n-n_0]\\}$ shows that the system is:",
+    "options": [
+      "Time-Invariant and Non-linear",
+      "Time-Varying and Linear",
+      "Time-Invariant and Linear",
+      "Time-Varying and Non-linear"
+    ],
+    "correctIndex": 1,
+    "explanation": "The gain depends on $n$, but superposition holds.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-010",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability"
+    ],
+    "prompt": "A system is BIBO stable if:",
+    "options": [
+      "$|x(t)|\\le M$ implies $|y(t)|\\to\\infty$ as $t\\to\\infty$",
+      "Every bounded input $|x(t)|\\le M$ produces a bounded output $|y(t)|\\le K$",
+      "At least one bounded input produces a bounded output",
+      "The output depends only on past inputs"
+    ],
+    "correctIndex": 1,
+    "explanation": "This is the definition of BIBO stability.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-011",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "system-properties"
+    ],
+    "prompt": "Consider $y(t)=\\frac1T\\int_{t-T/2}^{t+T/2}x(\\tau)\\,d\\tau$ with $T>0$. Which combination of properties holds?",
+    "options": [
+      "Linear, Time-Invariant, Non-causal",
+      "Linear, Time-Varying, Causal",
+      "Non-linear, Time-Invariant, Causal",
+      "Linear, Time-Invariant, Causal"
+    ],
+    "correctIndex": 0,
+    "explanation": "The window extends $T/2$ into the future.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-012",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "linearity",
+      "time-invariance",
+      "sampling"
+    ],
+    "prompt": "An ideal impulse sampler is $y(t)=\\sum_{k=-\\infty}^{\\infty}x(t)\\,\\delta(t-kT_s)$. How are its linearity and time-invariance classified?",
+    "options": [
+      "Linear and Time-Invariant",
+      "Non-linear and Time-Invariant",
+      "Non-linear and Time-Varying",
+      "Linear and Time-Varying"
+    ],
+    "correctIndex": 3,
+    "explanation": "It multiplies the input by a fixed impulse train.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-013",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "system-properties",
+      "modulation"
+    ],
+    "prompt": "For the modulator $y(t)=x(t)\\cos(\\omega_c t)$, which statement is FALSE?",
+    "options": [
+      "The system is Linear",
+      "The system is Time-Invariant",
+      "The system is Memoryless and Causal",
+      "The system is BIBO Stable"
+    ],
+    "correctIndex": 1,
+    "explanation": "The time-dependent gain makes it time-varying.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-014",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "system-properties",
+      "stability"
+    ],
+    "prompt": "For $y[n]=x[n]-x[n-1]$ with input $u[n]$, the output is bounded. The system is:",
+    "options": [
+      "Linear, Time-Invariant, Causal, and BIBO Stable",
+      "Linear, Time-Varying, Causal, and BIBO Stable",
+      "Linear, Time-Invariant, Non-causal, and Unstable",
+      "Non-linear, Time-Invariant, Causal, and BIBO Stable"
+    ],
+    "correctIndex": 0,
+    "explanation": "The first difference is LTI, causal and $|y|\\le2M$ for $|x|\\le M$.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-015",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "causality"
+    ],
+    "prompt": "The system $y(t)=\\int_{0}^{t+t_0}x(\\tau)\\,d\\tau$ with $t_0>0$ is non-causal because:",
+    "options": [
+      "The lower limit of integration is fixed at zero",
+      "Integration is inherently a non-linear operation",
+      "The upper limit $t+t_0>t$ depends on future values of $x(\\tau)$",
+      "The system output is unbounded for a step input"
+    ],
+    "correctIndex": 2,
+    "explanation": "The integral reaches beyond the present time.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-016",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "system-types"
+    ],
+    "prompt": "A discrete-time system with $m>1$ input sequences and $n>1$ output sequences is called:",
+    "options": [
+      "SISO DT System",
+      "MIMO CT System",
+      "MIMO DT System",
+      "SIMO DT System"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multiple inputs and multiple outputs in discrete time.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-017",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "memory"
+    ],
+    "prompt": "Which of the following represents a memoryless system?",
+    "options": [
+      "$y(t)=x(t)+x(t+1)$",
+      "$y[n]=\\sum_{k=-\\infty}^{n}x[k]$",
+      "$y(t)=a\\,x(t)+b$",
+      "$y[n]=x[n-1]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Only the present input appears.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-018",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "memory"
+    ],
+    "prompt": "How is $y[n]=e^{-x[n]}$ classified?",
+    "options": [
+      "Causal and With Memory",
+      "Non-causal and Memoryless",
+      "Causal and Memoryless",
+      "Non-causal and With Memory"
+    ],
+    "correctIndex": 2,
+    "explanation": "The output uses only the present sample.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-019",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality"
+    ],
+    "prompt": "For $y[n]=x[-n]$, the output at $n=-3$ requires $x[3]$. Consequently the system is:",
+    "options": [
+      "Causal because $-3<0$",
+      "Non-causal because $3>-3$ (depends on future input)",
+      "Memoryless for all $n$",
+      "Causal for negative $n$ only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Index 3 is in the future relative to $n=-3$.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-020",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "memory"
+    ],
+    "prompt": "The accumulator $y[n]=\\sum_{k=0}^{n+n_0}x[k]$ with integer $n_0\\ge1$ is:",
+    "options": [
+      "Causal and Memoryless",
+      "Causal and With Memory",
+      "Non-causal and With Memory",
+      "Non-causal and Memoryless"
+    ],
+    "correctIndex": 2,
+    "explanation": "It sums samples up to $n_0$ steps in the future.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-021",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "linearity",
+      "superposition"
+    ],
+    "prompt": "For $T\\{\\cdot\\}$ to satisfy superposition for inputs $x_1,x_2$ and constants $a_1,a_2$, which condition must hold?",
+    "options": [
+      "$T\\{a_1x_1+a_2x_2\\}=a_1T\\{x_1\\}+a_2T\\{x_2\\}$",
+      "$T\\{x_1x_2\\}=T\\{x_1\\}\\,T\\{x_2\\}$",
+      "$T\\{x(t-t_0)\\}=y(t-t_0)$",
+      "$T\\{a_1x_1+a_2x_2\\}=(a_1+a_2)\\,T\\{x_1+x_2\\}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "This combines additivity and homogeneity.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-022",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "system-properties"
+    ],
+    "prompt": "The squarer $y(t)=[x(t)]^2$ is classified as:",
+    "options": [
+      "Linear, Causal, Memoryless",
+      "Non-linear, Non-causal, With Memory",
+      "Non-linear, Causal, Memoryless",
+      "Linear, Non-causal, Memoryless"
+    ],
+    "correctIndex": 2,
+    "explanation": "Squaring is non-linear and instantaneous.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-023",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "linearity",
+      "causality"
+    ],
+    "prompt": "Which description of $y(t)=\\cos(x(t))$ is accurate?",
+    "options": [
+      "Linear, Causal, Memoryless",
+      "Non-linear, Causal, Memoryless",
+      "Non-linear, Causal, With Memory",
+      "Linear, Non-causal, Memoryless"
+    ],
+    "correctIndex": 1,
+    "explanation": "The cosine is a non-linear instantaneous mapping.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-024",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "linearity"
+    ],
+    "prompt": "A linear system must give zero output for zero input. Why does $y(t)=3x(t)+5$ violate linearity?",
+    "options": [
+      "Because $T\\{a_1x_1+a_2x_2\\}$ produces $+5$ instead of $+5(a_1+a_2)$",
+      "Because the gain factor 3 is greater than unity",
+      "Because the system is time-varying",
+      "Because the system is non-causal"
+    ],
+    "correctIndex": 0,
+    "explanation": "The constant offset does not scale with the inputs.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-025",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "time-invariance"
+    ],
+    "prompt": "When testing $y[n]=n\\,x[n]$ for time-invariance, what are $y[n-n_0]$ and $T\\{x[n-n_0]\\}$?",
+    "options": [
+      "$y[n-n_0]=n\\,x[n-n_0]$ and $T\\{x[n-n_0]\\}=(n-n_0)\\,x[n-n_0]$",
+      "$y[n-n_0]=(n-n_0)\\,x[n-n_0]$ and $T\\{x[n-n_0]\\}=n\\,x[n-n_0]$",
+      "Both equal $(n-n_0)\\,x[n-n_0]$",
+      "Both equal $n\\,x[n-n_0]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shifting the output shifts the factor $n$; shifting the input does not.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-026",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "time-invariance",
+      "sampling"
+    ],
+    "prompt": "Why is $y(t)=\\sum_{k=-\\infty}^{\\infty}x(t)\\,\\delta(t-kT_s)$ time-varying?",
+    "options": [
+      "Shifting the input leaves the impulse train at $\\delta(t-kT_s)$ instead of $\\delta(t-t_0-kT_s)$",
+      "The Dirac delta function is non-linear",
+      "The summation limits extend from $-\\infty$ to $+\\infty$",
+      "The sampling period $T_s$ varies with input amplitude"
+    ],
+    "correctIndex": 0,
+    "explanation": "The sampling instants do not move with the input.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-027",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "time-invariance",
+      "modulation"
+    ],
+    "prompt": "In $y(t)=x(t)\\cos(\\omega_c t)$, delaying the input gives $x(t-t_0)\\cos(\\omega_c t)$, whereas $y(t-t_0)$ equals:",
+    "options": [
+      "$x(t)\\cos(\\omega_c(t-t_0))$",
+      "$x(t-t_0)\\cos(\\omega_c t)$",
+      "$x(t-t_0)\\cos(\\omega_c(t-t_0))$",
+      "$x(t+t_0)\\cos(\\omega_c(t+t_0))$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Replace every $t$ in the output by $t-t_0$.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-028",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "stability",
+      "unit-step"
+    ],
+    "prompt": "If the input to $y[n]=a\\,(x[n]-x[n-1])$ is $x[n]=u[n]$, the output is:",
+    "options": [
+      "$y[n]=a\\,u[n]$ (bounded by $|a|$)",
+      "$y[n]=a\\,\\delta[n]$ (bounded by $|a|$)",
+      "$y[n]=a\\,n\\,u[n]$ (unbounded ramp)",
+      "$y[n]=0$ for all $n$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$u[n]-u[n-1]=\\delta[n]$.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-029",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "time-scaling"
+    ],
+    "prompt": "Which statement explains why $y[n]=x[3n]$ is non-causal?",
+    "options": [
+      "For $n=0$, $y[0]=x[0]$",
+      "For $n=-1$, $y[-1]=x[-3]$",
+      "For $n=1$, $y[1]=x[3]$ which depends on a future sample",
+      "Because the factor 3 is an odd integer"
+    ],
+    "correctIndex": 2,
+    "explanation": "At $n=1$ the system needs the sample at index 3.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-030",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "memory"
+    ],
+    "prompt": "For $y[n]=x[n^2-1]$, $y[2]=x[3]$ and $y[0]=x[-1]$. How is this system classified?",
+    "options": [
+      "Causal and With Memory",
+      "Non-causal and With Memory",
+      "Non-causal and Memoryless",
+      "Causal and Memoryless"
+    ],
+    "correctIndex": 1,
+    "explanation": "It uses both future and past samples.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-031",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "causality",
+      "memory",
+      "linearity"
+    ],
+    "prompt": "Which classification of $y[n]=\\sum_{k=n-3}^{n}e^{x[k]}$ is completely true?",
+    "options": [
+      "Linear, Causal, With Memory",
+      "Non-linear, Non-causal, With Memory",
+      "Non-linear, Causal, With Memory",
+      "Non-linear, Causal, Memoryless"
+    ],
+    "correctIndex": 2,
+    "explanation": "It sums exponentials of present and past samples.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-032",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "time-invariance"
+    ],
+    "prompt": "In proving time-invariance of $y(t)=\\frac1T\\int_{t-T/2}^{t+T/2}x(\\tau)\\,d\\tau$, substituting $m=\\tau-t_0$ in $\\frac1T\\int_{t-T/2}^{t+T/2}x(\\tau-t_0)\\,d\\tau$ gives the limits:",
+    "options": [
+      "Lower $t+t_0-T/2$, upper $t+t_0+T/2$",
+      "Lower $t-t_0-T/2$, upper $t-t_0+T/2$",
+      "Lower $-T/2$, upper $+T/2$",
+      "Lower $t-T/2$, upper $t+T/2$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Subtract $t_0$ from both limits.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-033",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "stability"
+    ],
+    "prompt": "For $y(t)=\\int_{-\\infty}^{t}x(\\tau)\\,d\\tau$ with $x(t)=u(t)$, the output is $t\\,u(t)$. Therefore the system is:",
+    "options": [
+      "BIBO Stable because $u(t)$ is bounded",
+      "BIBO Unstable because $y(t)=t\\,u(t)\\to\\infty$ as $t\\to\\infty$",
+      "Memoryless and BIBO Stable",
+      "Non-causal and BIBO Stable"
+    ],
+    "correctIndex": 1,
+    "explanation": "A bounded input produces an unbounded output.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-034",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "system-properties"
+    ],
+    "prompt": "The delay line $y(t)=3x(t-1)$ is classified as:",
+    "options": [
+      "Memoryless, Causal, Linear, Time-Invariant",
+      "With Memory, Non-causal, Linear, Time-Invariant",
+      "With Memory, Causal, Linear, Time-Invariant",
+      "With Memory, Causal, Non-linear, Time-Varying"
+    ],
+    "correctIndex": 2,
+    "explanation": "A constant-gain delay is LTI and uses the past.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-035",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality",
+      "memory"
+    ],
+    "prompt": "The one-step predictor $y[n]=x[n+1]$ is classified as:",
+    "options": [
+      "Causal and Memoryless",
+      "Non-causal and With Memory",
+      "Causal and With Memory",
+      "Non-causal and Memoryless"
+    ],
+    "correctIndex": 1,
+    "explanation": "It needs the next input sample.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-036",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "linearity",
+      "time-invariance"
+    ],
+    "prompt": "Which system is both linear and time-varying?",
+    "options": [
+      "$y[n]=x[n]-x[n-1]$",
+      "$y(t)=x(t)\\cos(\\omega_c t)$",
+      "$y(t)=3x(t)+5$",
+      "$y[n]=x^2[n]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "The modulator obeys superposition but its gain varies with time.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-037",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "time-invariance",
+      "derivative"
+    ],
+    "prompt": "The differentiator $y(t)=dx(t)/dt$ is linear. Is it also time-invariant?",
+    "options": [
+      "Yes, because $\\frac{d}{dt}[x(t-t_0)]=y(t-t_0)$",
+      "No, because differentiation introduces a factor of $-t_0$",
+      "No, because it is non-causal",
+      "Yes, only when $t_0=0$"
+    ],
+    "correctIndex": 0,
+    "explanation": "A shifted input gives an equally shifted output.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-038",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "stability",
+      "modulation"
+    ],
+    "prompt": "If $|x(t)|\\le M$ for $y(t)=x(t)\\cos(\\omega_c t)$, what is the tight upper bound $K$ on $|y(t)|$?",
+    "options": [
+      "$K=M/2$",
+      "$K=M$ (since $|\\cos(\\omega_c t)|\\le1$)",
+      "$K=\\omega_c M$",
+      "No finite bound exists"
+    ],
+    "correctIndex": 1,
+    "explanation": "$|y(t)|\\le|x(t)|\\le M$.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-039",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "definitions"
+    ],
+    "prompt": "In $y(t)=T\\{x(t)\\}$, what does the operator $T$ represent?",
+    "options": [
+      "The sampling period in seconds",
+      "The transformation rule mapping the input $x(t)$ to the output $y(t)$",
+      "The maximum amplitude bound of the input",
+      "The time-shift delay constant"
+    ],
+    "correctIndex": 1,
+    "explanation": "$T$ denotes the system itself.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-040",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "system-properties",
+      "stability"
+    ],
+    "prompt": "Which system is non-linear, time-invariant, causal, with memory and BIBO stable?",
+    "options": [
+      "$y[n]=x[n]-x[n-1]$",
+      "$y[n]=n\\,x[n]$",
+      "$y[n]=a\\,x[n]+b\\,x^2[n-1]$ ($b\\ne0$)",
+      "$y[n]=\\cos(x[n])$"
+    ],
+    "correctIndex": 2,
+    "explanation": "It has a squared delayed term with constant coefficients.",
+    "sourceFileId": "q-sig-3a"
+  },
+  {
+    "id": "signals-l03-041",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy",
+      "power",
+      "definitions"
+    ],
+    "prompt": "A signal is defined as an energy signal if it has:",
+    "options": [
+      "Infinite energy and finite average power",
+      "Finite energy ($0<E<\\infty$) and zero average power ($P=0$)",
+      "Infinite energy and zero average power",
+      "Finite energy and finite average power"
+    ],
+    "correctIndex": 1,
+    "explanation": "Finite total energy averaged over infinite time gives zero power.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-042",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy",
+      "power",
+      "definitions"
+    ],
+    "prompt": "A signal is defined as a power signal if it has:",
+    "options": [
+      "Finite energy and zero average power",
+      "Infinite energy ($E=\\infty$) and finite average power ($0<P<\\infty$)",
+      "Zero energy and infinite average power",
+      "Finite energy and infinite average power"
+    ],
+    "correctIndex": 1,
+    "explanation": "This is the definition of a power signal.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-043",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy",
+      "definitions"
+    ],
+    "prompt": "Which describes the duration of an energy signal?",
+    "options": [
+      "It exists forever",
+      "It exists for a short time and then disappears",
+      "It repeats every period $T$",
+      "It grows infinitely over time"
+    ],
+    "correctIndex": 1,
+    "explanation": "Energy signals are typically short-lived or decaying.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-044",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "power",
+      "definitions"
+    ],
+    "prompt": "Which describes the duration of a power signal?",
+    "options": [
+      "It exists for a short time and then disappears",
+      "It exists forever",
+      "It decays to zero quickly",
+      "It only exists at $t=0$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Power signals persist for all time.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-045",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy",
+      "examples"
+    ],
+    "prompt": "Which pair are examples of energy signals?",
+    "options": [
+      "AC voltage and Sine wave",
+      "Radar Pulse and Electrical Discharge",
+      "Sine wave and Periodic signals",
+      "AC voltage and Radar Pulse"
+    ],
+    "correctIndex": 1,
+    "explanation": "Both are short-duration events.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-046",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "power",
+      "examples"
+    ],
+    "prompt": "Which are examples of power signals?",
+    "options": [
+      "Radar Pulse",
+      "Electrical Discharge",
+      "AC voltage, sine wave, and periodic signals",
+      "Signals that disappear after a short time"
+    ],
+    "correctIndex": 2,
+    "explanation": "They continue indefinitely with finite average power.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-047",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "power",
+      "periodicity"
+    ],
+    "prompt": "Which statement is true regarding periodic signals, as given in the lecture?",
+    "options": [
+      "All periodic signals are energy signals",
+      "All periodic signals are power signals",
+      "Periodic signals are neither energy nor power signals",
+      "Periodic signals have zero average power"
+    ],
+    "correctIndex": 1,
+    "explanation": "A nonzero periodic signal with finite energy per period has finite average power.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-048",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "formula"
+    ],
+    "prompt": "What is the energy equation for a continuous-time signal $x(t)$?",
+    "options": [
+      "$E=\\int_{-\\infty}^{\\infty}|x(t)|^2dt$",
+      "$E=\\sum_{n=-\\infty}^{\\infty}|x[n]|^2$",
+      "$E=\\lim_{T\\to\\infty}\\frac1T\\int_{-T/2}^{T/2}|x(t)|^2dt$",
+      "$E=\\lim_{N\\to\\infty}\\frac{1}{2N+1}\\sum_{-N}^{N}|x[n]|^2$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Energy integrates $|x(t)|^2$ over all time.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-049",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "formula"
+    ],
+    "prompt": "What is the energy equation for a discrete-time signal $x[n]$?",
+    "options": [
+      "$E=\\int_{-\\infty}^{\\infty}|x(t)|^2dt$",
+      "$E=\\sum_{n=-\\infty}^{\\infty}|x[n]|^2$",
+      "$E=\\lim_{N\\to\\infty}\\frac{1}{2N+1}\\sum_{-N}^{N}|x[n]|^2$",
+      "$E=\\lim_{T\\to\\infty}\\frac1T\\int_{-T/2}^{T/2}|x(t)|^2dt$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Energy sums $|x[n]|^2$ over all samples.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-050",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "power",
+      "formula"
+    ],
+    "prompt": "What is the average power equation for a continuous-time signal $x(t)$?",
+    "options": [
+      "$P=\\int_{-\\infty}^{\\infty}|x(t)|^2dt$",
+      "$P=\\lim_{T\\to\\infty}\\frac1T\\int_{-T/2}^{T/2}|x(t)|^2dt$",
+      "$P=\\lim_{N\\to\\infty}\\frac{1}{2N+1}\\sum_{-N}^{N}|x[n]|^2$",
+      "$P=\\sum_{n=-\\infty}^{\\infty}|x[n]|^2$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Power is the time average of $|x(t)|^2$.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-051",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "power",
+      "formula"
+    ],
+    "prompt": "What is the average power equation for a discrete-time signal $x[n]$?",
+    "options": [
+      "$P=\\sum_{n=-\\infty}^{\\infty}|x[n]|^2$",
+      "$P=\\lim_{N\\to\\infty}\\frac{1}{2N+1}\\sum_{-N}^{N}|x[n]|^2$",
+      "$P=\\lim_{T\\to\\infty}\\frac1T\\int_{-T/2}^{T/2}|x(t)|^2dt$",
+      "$P=\\int_{-\\infty}^{\\infty}|x(t)|^2dt$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Average over $2N+1$ samples and take the limit.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-052",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy",
+      "power",
+      "classification"
+    ],
+    "prompt": "When testing whether a signal is an energy or power signal, what should you check first?",
+    "options": [
+      "Check power first; if it is $\\infty$, then check energy",
+      "Check energy first; if it is $\\infty$, then check power",
+      "Check power only",
+      "Check energy only"
+    ],
+    "correctIndex": 1,
+    "explanation": "A finite energy already settles the classification.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-053",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "classification"
+    ],
+    "prompt": "The signal $x(t)=e^{-at}u(t)$ with $a>0$ is:",
+    "options": [
+      "An energy signal with $E=1/(2a)$",
+      "A power signal with $P=1/(2a)$",
+      "An energy signal with $E=1/a$",
+      "Neither an energy nor a power signal"
+    ],
+    "correctIndex": 0,
+    "explanation": "$E=\\int_0^\\infty e^{-2at}dt=1/(2a)$.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-054",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "power",
+      "sinusoid"
+    ],
+    "prompt": "What is the average power of $x(t)=A\\cos(\\omega_0 t+\\theta)$?",
+    "options": [
+      "$P=A^2$",
+      "$P=A^2/2$",
+      "$P=0$",
+      "$P=\\infty$"
+    ],
+    "correctIndex": 1,
+    "explanation": "The average of $\\cos^2$ is $1/2$ (for $\\omega_0\\ne0$).",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-055",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "power",
+      "periodicity"
+    ],
+    "prompt": "Why is $x(t)=A\\cos(\\omega_0 t+\\theta)$ classified as a power signal?",
+    "options": [
+      "Because it exists for a short time",
+      "Because all periodic signals are power signals",
+      "Because its energy equals $A^2/2$",
+      "Because its power equals zero"
+    ],
+    "correctIndex": 1,
+    "explanation": "It is periodic with finite nonzero average power.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-056",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "energy",
+      "power",
+      "ramp"
+    ],
+    "prompt": "For $x(t)=t\\,u(t)$, the energy $E$ and power $P$ are:",
+    "options": [
+      "$E=0$, $P=\\infty$",
+      "$E=\\infty$, $P=0$",
+      "$E=\\infty$, $P=\\infty$",
+      "$E$ finite, $P=0$"
+    ],
+    "correctIndex": 2,
+    "explanation": "The ramp grows without bound.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-057",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "classification",
+      "ramp"
+    ],
+    "prompt": "Based on its energy and power, $x(t)=t\\,u(t)$ is:",
+    "options": [
+      "An energy signal",
+      "A power signal",
+      "Neither an energy signal nor a power signal",
+      "Both an energy and a power signal"
+    ],
+    "correctIndex": 2,
+    "explanation": "Both quantities are infinite.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-058",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "classification",
+      "discrete-time"
+    ],
+    "prompt": "The signal $x[n]=(-0.5)^n u[n]$ is:",
+    "options": [
+      "A power signal with $P=4/3$",
+      "An energy signal with $E=4/3$",
+      "An energy signal with $E=0.25$",
+      "Neither an energy nor a power signal"
+    ],
+    "correctIndex": 1,
+    "explanation": "$E=\\sum_{n\\ge0}0.25^n=4/3$.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-059",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "power",
+      "unit-step"
+    ],
+    "prompt": "The discrete unit step $x[n]=u[n]$ is:",
+    "options": [
+      "An energy signal with $E=1/2$",
+      "A power signal with $P=1/2$",
+      "A power signal with $P=1$",
+      "Neither an energy nor a power signal"
+    ],
+    "correctIndex": 1,
+    "explanation": "$P=\\lim_{N\\to\\infty}\\frac{N+1}{2N+1}=1/2$.",
+    "sourceFileId": "q-sig-3b"
+  },
+  {
+    "id": "signals-l03-060",
+    "subject": "Signals",
+    "lectureId": "l3",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "power",
+      "complex-exponential"
+    ],
+    "prompt": "The signal $x[n]=2e^{j3n}$ is:",
+    "options": [
+      "An energy signal with $E=4$",
+      "A power signal with $P=4$",
+      "A power signal with $P=2$",
+      "Neither an energy nor a power signal"
+    ],
+    "correctIndex": 1,
+    "explanation": "$|x[n]|^2=4$ for every $n$.",
+    "sourceFileId": "q-sig-3b"
+  }
+]

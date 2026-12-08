@@ -1,0 +1,622 @@
+[
+  {
+    "id": "signals-l05-001",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse-response"
+    ],
+    "prompt": "For a discrete-time LTI system, the impulse response $h[n]$ is the output when the input is:",
+    "options": [
+      "$u[n]$",
+      "$\\delta[n]$",
+      "1 for all $n$",
+      "A ramp signal"
+    ],
+    "correctIndex": 1,
+    "explanation": "This is the definition of $h[n]$.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-002",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution"
+    ],
+    "prompt": "The output of a discrete-time LTI system is related to its input and impulse response by:",
+    "options": [
+      "$y[n]=x[n]+h[n]$",
+      "$y[n]=x[n]\\,h[n]$",
+      "$y[n]=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]$",
+      "$y[n]=x[n-1]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "This is the convolution sum.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-003",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "unit-impulse"
+    ],
+    "prompt": "If $x[n]=\\delta[n-2]$ is applied to an LTI system with impulse response $h[n]$, the output is:",
+    "options": [
+      "$h[n+2]$",
+      "$h[n-2]$",
+      "$2h[n]$",
+      "$\\delta[n-2]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Time invariance shifts the response by 2.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-004",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse-response"
+    ],
+    "prompt": "If $h[0]=1$, $h[1]=2$ and $h[n]=0$ otherwise, what is the output for $x[n]=\\delta[n]$?",
+    "options": [
+      "$y[n]=\\delta[n]$",
+      "$y[n]=\\delta[n-1]$",
+      "$y[n]=h[n]$",
+      "$y[n]=1$"
+    ],
+    "correctIndex": 2,
+    "explanation": "An impulse input gives the impulse response.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-005",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse-response",
+      "difference-equations"
+    ],
+    "prompt": "For the system $y[n]=x[n]+x[n-1]$, the impulse response is:",
+    "options": [
+      "$\\delta[n]-\\delta[n-1]$",
+      "$\\delta[n]+\\delta[n-1]$",
+      "$u[n]$",
+      "$2\\delta[n]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Replace $x$ by $\\delta$.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-006",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "convolution",
+      "calculation"
+    ],
+    "prompt": "Let $x[n]=[1,1]$ and $h[n]=[1,2]$, both starting at $n=0$. The convolution output is:",
+    "options": [
+      "$[1,2]$",
+      "$[1,3,2]$",
+      "$[2,3,1]$",
+      "$[1,1,2]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$y=[1,\\;2+1,\\;2]$.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-007",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "length"
+    ],
+    "prompt": "For two finite sequences of lengths $N_1$ and $N_2$, the maximum length of their linear convolution is:",
+    "options": [
+      "$N_1+N_2$",
+      "$N_1N_2$",
+      "$N_1+N_2-1$",
+      "$\\max(N_1,N_2)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Linear convolution has $N_1+N_2-1$ samples.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-008",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "lti",
+      "shift-invariance"
+    ],
+    "prompt": "For an LTI system, if $x[n]$ produces $y[n]$, then $x[n-n_0]$ produces:",
+    "options": [
+      "$y[n+n_0]$",
+      "$y[n-n_0]$",
+      "$n_0\\,y[n]$",
+      "$y[n]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "This is time invariance.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-009",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "properties"
+    ],
+    "prompt": "Which property states that $x[n]*h[n]=h[n]*x[n]$?",
+    "options": [
+      "Associative",
+      "Distributive",
+      "Commutative",
+      "Causal"
+    ],
+    "correctIndex": 2,
+    "explanation": "The order can be swapped.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-010",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "step-response"
+    ],
+    "prompt": "The step response $s[n]$ of a discrete-time LTI system is the output when the input is:",
+    "options": [
+      "$\\delta[n]$",
+      "$u[n]$",
+      "$n\\,u[n]$",
+      "$0$"
+    ],
+    "correctIndex": 1,
+    "explanation": "This is the definition of the step response.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-011",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "step-response",
+      "impulse-response"
+    ],
+    "prompt": "If $s[n]$ is the step response, the impulse response is obtained by:",
+    "options": [
+      "$h[n]=s[n]+s[n-1]$",
+      "$h[n]=s[n]-s[n-1]$",
+      "$h[n]=s[n-1]$",
+      "$h[n]=s[n]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Since $\\delta[n]=u[n]-u[n-1]$.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-012",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "step-response",
+      "causality"
+    ],
+    "prompt": "For a causal LTI system, the step response is:",
+    "options": [
+      "$s[n]=\\sum_{k=0}^{n}h[k]$",
+      "$s[n]=h[n]-h[n-1]$",
+      "$s[n]=h[n]\\,h[n-1]$",
+      "$s[n]=\\delta[n]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "The step response is the running sum of $h$.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-013",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality"
+    ],
+    "prompt": "A discrete-time LTI system is causal if its impulse response satisfies:",
+    "options": [
+      "$h[n]=0$ for $n>0$",
+      "$h[n]=0$ for $n<0$",
+      "$h[n]=1$ for all $n$",
+      "$h[n]$ is periodic"
+    ],
+    "correctIndex": 1,
+    "explanation": "No response may occur before the impulse.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-014",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "memory"
+    ],
+    "prompt": "An LTI system is memoryless when its impulse response has the form:",
+    "options": [
+      "$h[n]=K\\delta[n]$",
+      "$h[n]=u[n]$",
+      "$h[n]=\\delta[n-1]$",
+      "$h[n]=1$"
+    ],
+    "correctIndex": 0,
+    "explanation": "The output depends only on the present input.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-015",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability"
+    ],
+    "prompt": "A discrete-time LTI system is BIBO stable if:",
+    "options": [
+      "$\\sum|h[n]|$ is finite",
+      "$h[n]$ is always positive",
+      "$h[n]$ is periodic",
+      "$h[n]$ has finite values only"
+    ],
+    "correctIndex": 0,
+    "explanation": "$h[n]$ must be absolutely summable.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-016",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "interconnection",
+      "cascade"
+    ],
+    "prompt": "For two LTI systems in cascade, the equivalent impulse response is:",
+    "options": [
+      "$h_1[n]+h_2[n]$",
+      "$h_1[n]*h_2[n]$",
+      "$h_1[n]-h_2[n]$",
+      "$h_1[n]\\,h_2[n]$ at the same $n$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cascade corresponds to convolution.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-017",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "interconnection",
+      "parallel"
+    ],
+    "prompt": "For two LTI systems in parallel with outputs added, the equivalent impulse response is:",
+    "options": [
+      "$h_1[n]*h_2[n]$",
+      "$h_1[n]-h_2[n]$",
+      "$h_1[n]+h_2[n]$",
+      "$h_1[n]/h_2[n]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Parallel responses add.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-018",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "properties"
+    ],
+    "prompt": "The associative property of convolution is expressed as:",
+    "options": [
+      "$(x*h_1)*h_2=x*(h_1*h_2)$",
+      "$x*h=h*x$",
+      "$x*(h_1+h_2)=x*h_1+x*h_2$",
+      "$x*h=x+h$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Associativity concerns grouping.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-019",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "properties"
+    ],
+    "prompt": "Which expression represents the distributive property of convolution?",
+    "options": [
+      "$x*h=h*x$",
+      "$(x*h_1)*h_2=x*(h_1*h_2)$",
+      "$x*(h_1+h_2)=x*h_1+x*h_2$",
+      "$x*h=xh$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Convolution distributes over addition.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-020",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "interconnection",
+      "properties"
+    ],
+    "prompt": "Two LTI systems in cascade can be interchanged without changing the overall response because convolution is:",
+    "options": [
+      "Causal",
+      "Commutative",
+      "Unstable",
+      "Memoryless"
+    ],
+    "correctIndex": 1,
+    "explanation": "$h_1*h_2=h_2*h_1$.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-021",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "definitions"
+    ],
+    "prompt": "The bilateral Z-transform of $x[n]$ is defined as:",
+    "options": [
+      "$\\sum x[n]\\,z^{n}$",
+      "$\\sum x[n]\\,z^{-n}$",
+      "$\\sum x[n]\\,e^{-jn}$",
+      "$\\sum x[n]$"
+    ],
+    "correctIndex": 1,
+    "explanation": "The sum uses negative powers of $z$.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-022",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "unit-impulse"
+    ],
+    "prompt": "The Z-transform of $\\delta[n]$ is:",
+    "options": [
+      "$z$",
+      "$z^{-1}$",
+      "$1$",
+      "$0$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Only the $n=0$ term is nonzero.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-023",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "time-shifting"
+    ],
+    "prompt": "If $X(z)$ is the Z-transform of $x[n]$, the Z-transform of $x[n-n_0]$ is:",
+    "options": [
+      "$z^{n_0}X(z)$",
+      "$z^{-n_0}X(z)$",
+      "$X(z-n_0)$",
+      "$n_0X(z)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "A delay multiplies by $z^{-n_0}$.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-024",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "transfer-function"
+    ],
+    "prompt": "For zero initial conditions, the transfer function $H(z)$ is:",
+    "options": [
+      "$X(z)/Y(z)$",
+      "$Y(z)/X(z)$",
+      "$X(z)+Y(z)$",
+      "$Y(z)-X(z)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Output over input.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-025",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "transfer-function",
+      "difference-equations"
+    ],
+    "prompt": "For $y[n]-a\\,y[n-1]=x[n]$ with zero initial conditions, $H(z)$ is:",
+    "options": [
+      "$1-az^{-1}$",
+      "$1/(1-az^{-1})$",
+      "$1+az^{-1}$",
+      "$z-a$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$Y(z)(1-az^{-1})=X(z)$.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-026",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "difference-equations",
+      "non-recursive"
+    ],
+    "prompt": "A non-recursive difference equation is one in which the output depends on:",
+    "options": [
+      "Past output samples",
+      "Future output samples",
+      "Input samples only",
+      "Previous system outputs"
+    ],
+    "correctIndex": 2,
+    "explanation": "There is no output feedback.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-027",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "difference-equations",
+      "recursive"
+    ],
+    "prompt": "A recursive difference equation contains:",
+    "options": [
+      "Only present input",
+      "One or more past output samples",
+      "No output terms",
+      "Only impulse terms"
+    ],
+    "correctIndex": 1,
+    "explanation": "Recursion means output feedback.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-028",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fir"
+    ],
+    "prompt": "FIR stands for:",
+    "options": [
+      "Finite Impulse Response",
+      "Final Input Response",
+      "Fixed Impulse Ratio",
+      "Frequency Input Response"
+    ],
+    "correctIndex": 0,
+    "explanation": "FIR systems have finite-length impulse responses.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-029",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "iir"
+    ],
+    "prompt": "An IIR system is characterized by an impulse response that:",
+    "options": [
+      "Is always zero",
+      "Has finite duration only",
+      "Can continue indefinitely",
+      "Contains one sample"
+    ],
+    "correctIndex": 2,
+    "explanation": "IIR means infinite impulse response.",
+    "sourceFileId": "q-sig-5a"
+  },
+  {
+    "id": "signals-l05-030",
+    "subject": "Signals",
+    "lectureId": "l5",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability"
+    ],
+    "prompt": "For $h[n]=(1/2)^nu[n]$, the system is BIBO stable because:",
+    "options": [
+      "Its impulse response is periodic",
+      "The sum of $|h[n]|$ is finite",
+      "$h[n]$ is nonzero for all $n$",
+      "It is non-recursive"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\sum|h[n]|=2$.",
+    "sourceFileId": "q-sig-5a"
+  }
+]

@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "signals-l01-001",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "sequences",
+      "amplitude-scaling"
+    ],
+    "prompt": "For $x(n)=\\{2,\\underline{4},6\\}$ (underlined = origin, $n=0$), the sequence $-2x(n)$ is:",
+    "options": [
+      "$\\{4,\\underline{8},12\\}$",
+      "$\\{-4,\\underline{-8},-12\\}$",
+      "$\\{12,\\underline{8},4\\}$",
+      "$\\{-12,\\underline{-8},-4\\}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multiply every sample by $-2$; the origin does not move.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-002",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sequences",
+      "time-shifting"
+    ],
+    "prompt": "For $x(n)=\\{2,\\underline{4},6\\}$ (underlined = origin, $n=0$), the sequence $-2x(n-2)$ is:",
+    "options": [
+      "$\\{4,\\underline{8},12\\}$",
+      "$\\{-4,-8,-12\\}$",
+      "$\\{4,\\underline{8},16\\}$",
+      "$\\{\\underline{0},-4,-8,-12\\}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Delaying by 2 moves the samples to $n=1,2,3$, so the value at $n=0$ is zero.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-003",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sequences",
+      "time-reversal"
+    ],
+    "prompt": "For $x(n)=\\{2,\\underline{4},6\\}$ (underlined = origin, $n=0$), the sequence $-2x(-n+2)$ is:",
+    "options": [
+      "$\\{4,\\underline{8},12\\}$",
+      "$\\{-4,\\underline{-8},-12\\}$",
+      "$\\{\\underline{0},-12,-8,-4\\}$",
+      "$\\{4,\\underline{8},-12\\}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "The nonzero samples fall at $n=1,2,3$ with values $-12,-8,-4$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-004",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sequences",
+      "time-scaling"
+    ],
+    "prompt": "For $x(n)=\\{2,\\underline{4},6,2\\}$ (underlined = origin, $n=0$), the sequence $x(2n)$ is:",
+    "options": [
+      "$\\{4,\\underline{8},12,4\\}$",
+      "$\\{-4,\\underline{-8},-12,-4\\}$",
+      "$\\{1,\\underline{2},3,1\\}$",
+      "$\\{\\underline{4},2\\}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Only even indices of $x$ are kept: $x(0)=4$ and $x(2)=2$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-005",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sequences",
+      "time-scaling"
+    ],
+    "prompt": "For $x(n)=\\{2,\\underline{4},6\\}$ (underlined = origin, $n=0$), the sequence $-2x(n/2)$ is:",
+    "options": [
+      "$\\{-4,0,\\underline{-8},0,-12\\}$",
+      "$\\{-4,\\underline{-8},-12\\}$",
+      "$\\{2,\\underline{4},6\\}$",
+      "$\\{-2,\\underline{-4},-6\\}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zeros are inserted at odd $n$, then every sample is multiplied by $-2$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-006",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sequences",
+      "multiplication"
+    ],
+    "prompt": "For $x_1(n)=\\{1,2,3,\\underline{4}\\}$ and $x_2(n)=\\{\\underline{5},6\\}$ (underlined = origin, $n=0$), the sequence $y(n)=x_1(n)\\cdot x_2(n)$ is:",
+    "options": [
+      "$\\{0,0,\\underline{15},24\\}$",
+      "$\\{0,0,0,\\underline{20},0\\}$",
+      "$\\{1,2,3,\\underline{20},6\\}$",
+      "$\\{1,2,3,\\underline{4},5,6\\}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "The two signals overlap only at $n=0$, where $4\\times5=20$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-007",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sequences",
+      "addition"
+    ],
+    "prompt": "For $x_1(n)=\\{1,2,3,\\underline{4}\\}$ and $x_2(n)=\\{\\underline{5},6\\}$ (underlined = origin, $n=0$), the sequence $y(n)=2(x_1(n)+x_2(n))$ is:",
+    "options": [
+      "$\\{0,0,\\underline{15},24\\}$",
+      "$\\{0,0,\\underline{15},24,2\\}$",
+      "$\\{1,2,\\underline{3},9,6\\}$",
+      "$\\{2,4,6,\\underline{18},12\\}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Add sample by sample: $\\{1,2,3,9,6\\}$, then multiply by 2.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-008",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sequences",
+      "subtraction"
+    ],
+    "prompt": "For $x_1(n)=\\{1,2,3,\\underline{4}\\}$ and $x_2(n)=\\{\\underline{5},6\\}$ (underlined = origin, $n=0$), the sequence $y(n)=2(x_1(n)-x_2(n))$ is:",
+    "options": [
+      "$\\{2,4,6,\\underline{-2},-12\\}$",
+      "$\\{0,0,\\underline{15},24,2\\}$",
+      "$\\{1,2,\\underline{3},9,6\\}$",
+      "$\\{2,4,6,\\underline{18},12\\}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Subtract sample by sample: $\\{1,2,3,-1,-6\\}$, then multiply by 2.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-009",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "periodicity",
+      "discrete-time"
+    ],
+    "prompt": "The fundamental period of $x(n)=5\\sin(0.05\\pi n)$ is:",
+    "options": [
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "correctIndex": 2,
+    "explanation": "$N=2\\pi/(0.05\\pi)=40$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-010",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "periodicity",
+      "discrete-time"
+    ],
+    "prompt": "The fundamental period of $x(n)=-2\\sin(0.055\\pi n)$ is:",
+    "options": [
+      "100",
+      "200",
+      "350",
+      "400"
+    ],
+    "correctIndex": 3,
+    "explanation": "$2\\pi/(0.055\\pi)=400/11$, so the smallest integer period is $N=400$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-011",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "periodicity",
+      "discrete-time"
+    ],
+    "prompt": "The fundamental period of $x(n)=5\\sin(0.05\\pi n)+3\\sin(0.12\\pi n)$ is:",
+    "options": [
+      "100",
+      "200",
+      "350",
+      "400"
+    ],
+    "correctIndex": 1,
+    "explanation": "$N_1=40$ and $N_2=50$, so $N=\\mathrm{lcm}(40,50)=200$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-012",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-step",
+      "unit-impulse"
+    ],
+    "prompt": "$u(n)-u(n-4)$ is equal to:",
+    "options": [
+      "$\\delta(n)+\\delta(n-4)$",
+      "$\\delta(n)+\\delta(n-3)$",
+      "$\\delta(n)+\\delta(n-2)$",
+      "$\\delta(n)+\\delta(n-1)+\\delta(n-2)+\\delta(n-3)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The difference equals 1 only for $n=0,1,2,3$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-013",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-impulse"
+    ],
+    "prompt": "$\\delta(n-2)$ is equal to one at:",
+    "options": [
+      "$n=0$",
+      "$n=1$",
+      "$n=-1$",
+      "$n=2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The impulse is located where its argument is zero.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-014",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy"
+    ],
+    "prompt": "The energy of $x_1(n)=\\{1,\\underline{0},-2,-3\\}$ (underlined = origin, $n=0$) is:",
+    "options": [
+      "14 Joule",
+      "15 Joule",
+      "16 Joule",
+      "17 Joule"
+    ],
+    "correctIndex": 0,
+    "explanation": "$E=1+0+4+9=14$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-015",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy",
+      "figure"
+    ],
+    "prompt": "A discrete signal $x(n)$ is plotted with $x(-2)=2$, $x(-1)=1$, $x(0)=0$, $x(1)=0$, $x(2)=1$, $x(3)=2$ and zero elsewhere. Its energy is:",
+    "options": [
+      "10 Joule",
+      "3 Joule",
+      "12 Joule",
+      "6 Joule"
+    ],
+    "correctIndex": 0,
+    "explanation": "$E=4+1+1+4=10$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-016",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "complex-exponential"
+    ],
+    "prompt": "The energy of $x(n)=2e^{j3n}$ is:",
+    "options": [
+      "4",
+      "8",
+      "$\\infty$",
+      "2"
+    ],
+    "correctIndex": 2,
+    "explanation": "$|x(n)|^2=4$ for all $n$, so the sum diverges.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-017",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "periodicity",
+      "complex-exponential"
+    ],
+    "prompt": "The fundamental period of $x(n)=e^{j(\\pi/4)n}$ is:",
+    "options": [
+      "4",
+      "2",
+      "8",
+      "16"
+    ],
+    "correctIndex": 2,
+    "explanation": "$N=2\\pi/(\\pi/4)=8$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-018",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "periodicity",
+      "discrete-time"
+    ],
+    "prompt": "The fundamental period of $\\cos^2(\\pi n/8)$ is:",
+    "options": [
+      "2",
+      "4",
+      "16",
+      "8"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\cos^2(\\pi n/8)=\\tfrac12+\\tfrac12\\cos(\\pi n/4)$, so $N=8$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-019",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-step",
+      "figure"
+    ],
+    "prompt": "A discrete signal $x(n)$ equals 1 for $n=-2,-1,0,1,2,3$ and 0 elsewhere. In terms of the unit step it is:",
+    "options": [
+      "$x(n)=u(n+2)+u(n-3)$",
+      "$x(n)=u(n-2)+u(n+3)$",
+      "$x(n)=u(n+2)+u(n+3)$",
+      "$x(n)=u(n+2)-u(n-4)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The pulse starts at $n=-2$ and is switched off from $n=4$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-020",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "periodicity",
+      "discrete-time"
+    ],
+    "prompt": "The fundamental period of $x(n)=5\\sin(0.05\\pi n)+3\\sin(\\pi n/3)$ is:",
+    "options": [
+      "40",
+      "6",
+      "120",
+      "240"
+    ],
+    "correctIndex": 2,
+    "explanation": "$N_1=40$ and $N_2=6$, so $N=\\mathrm{lcm}(40,6)=120$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-021",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "signal-types"
+    ],
+    "prompt": "The type of systems which are characterized by input and output quantized at certain levels are called:",
+    "options": [
+      "analog",
+      "discrete",
+      "continuous",
+      "digital"
+    ],
+    "correctIndex": 1,
+    "explanation": "The source answer key gives \"discrete\". Many textbooks call a signal with quantized amplitude \"digital\".",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-022",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy",
+      "power"
+    ],
+    "prompt": "For an energy signal:",
+    "options": [
+      "$E=0$",
+      "$P=\\infty$",
+      "$E=\\infty$",
+      "$P=0$"
+    ],
+    "correctIndex": 3,
+    "explanation": "An energy signal has finite energy and therefore zero average power.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-023",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "periodicity",
+      "figure"
+    ],
+    "prompt": "A periodic discrete-time wave takes the value $+1$ for $n=0,1,2$ and $-1$ for $n=3,4,5$, repeating in both directions. Its fundamental frequency is:",
+    "options": [
+      "$\\pi/6$",
+      "$\\pi/3$",
+      "$2\\pi/8$",
+      "$\\pi$"
+    ],
+    "correctIndex": 1,
+    "explanation": "The period is $N=6$, so $\\Omega_0=2\\pi/6=\\pi/3$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-024",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "power",
+      "figure"
+    ],
+    "prompt": "A periodic discrete-time wave takes the value $+1$ for $n=0,1,2$ and $-1$ for $n=3,4,5$, repeating in both directions. Its average power is:",
+    "options": [
+      "1",
+      "6",
+      "0",
+      "$-1$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$|x(n)|^2=1$ for every $n$, so $P=1$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-025",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "energy",
+      "figure"
+    ],
+    "prompt": "A discrete signal equals $+1$ for $n=-3,-2,-1$, equals $-1$ for $n=0,1,2$, and is zero elsewhere. Its total energy is:",
+    "options": [
+      "6",
+      "0",
+      "3",
+      "1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Six samples of magnitude 1 give $E=6$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-026",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "amplitude-scaling",
+      "figure"
+    ],
+    "prompt": "$x[n]$ has samples of height 2 at $n=-1,0,1$, and $y[n]$ has samples of height 4 at $n=-1,0,1$. They are related by:",
+    "options": [
+      "$y[n]=2x[n]$",
+      "$y[n]=-2x[n]$",
+      "$y[n]=x[2n]$",
+      "$y[n]=x[-2n]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Every sample is doubled.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-027",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "amplitude-scaling",
+      "figure"
+    ],
+    "prompt": "$x[n]$ equals 1 at $n=-1,0,1$, and $y[n]$ equals $1/3$ at $n=-1,0,1$ (both zero elsewhere). The relationship is:",
+    "options": [
+      "$x[n]=y[n]/3$",
+      "$x[n]=3y[n]$",
+      "$y[n]=x[n]/3$",
+      "$y[n]=3x[n]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Each sample of $y$ is one third of the corresponding sample of $x$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-028",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "time-scaling",
+      "figure"
+    ],
+    "prompt": "$x[n]$ equals 1 for $-5\\le n\\le5$ and $y[n]$ equals 1 for $-2\\le n\\le2$ (both zero elsewhere). Then $y(n)=$",
+    "options": [
+      "$x(n/2)$",
+      "$3x(n)$",
+      "$x(2n)$",
+      "$x(3n)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$x(2n)$ is nonzero when $|2n|\\le5$, that is $|n|\\le2$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-029",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "periodicity",
+      "discrete-time"
+    ],
+    "prompt": "The period of $x(n)=\\cos(n/8)\\cos(\\pi n/8)$ is:",
+    "options": [
+      "$16\\pi$",
+      "$16(\\pi+1)$",
+      "8",
+      "Non-periodic"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\cos(n/8)$ has $2\\pi/\\Omega=16\\pi$, which is irrational, so the product is not periodic.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-030",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "dsp-processor"
+    ],
+    "prompt": "Which of the following is/are features of the digital signal processor?",
+    "options": [
+      "It can handle real-time processing.",
+      "It performs fast processing of arrays.",
+      "On-chip registers of the processor cannot store intermediate results.",
+      "Both (a) and (b)."
+    ],
+    "correctIndex": 3,
+    "explanation": "DSP processors support real-time operation and fast array processing.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-031",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "even-odd",
+      "complex-exponential"
+    ],
+    "prompt": "The even part of $x(t)=e^{j2t}$ is:",
+    "options": [
+      "$\\sin(t)$",
+      "$\\sin(2t)$",
+      "$\\cos(t)$",
+      "$\\cos(2t)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\tfrac12\\left(e^{j2t}+e^{-j2t}\\right)=\\cos 2t$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-032",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "periodicity",
+      "continuous-time"
+    ],
+    "prompt": "The period of $x(t)=\\sin^2 t$ equals:",
+    "options": [
+      "$\\pi/2$",
+      "$\\pi/4$",
+      "$\\pi$",
+      "$2\\pi$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\sin^2 t=\\tfrac12(1-\\cos 2t)$, whose period is $\\pi$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-033",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "periodicity",
+      "complex-exponential"
+    ],
+    "prompt": "The period of $x(n)=e^{j(\\pi/2)n}$ equals:",
+    "options": [
+      "8",
+      "4",
+      "2",
+      "1"
+    ],
+    "correctIndex": 1,
+    "explanation": "$N=2\\pi/(\\pi/2)=4$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-034",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "continuous-time"
+    ],
+    "prompt": "The energy of $x(t)=e^{-3t}u(t)$ equals:",
+    "options": [
+      "1/2",
+      "1/3",
+      "1/5",
+      "1/6"
+    ],
+    "correctIndex": 3,
+    "explanation": "$E=\\int_0^\\infty e^{-6t}\\,dt=1/6$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-035",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "power",
+      "continuous-time"
+    ],
+    "prompt": "The power of $x(t)=2\\sin(2t)$ equals:",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "correctIndex": 1,
+    "explanation": "$P=A^2/2=4/2=2$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-036",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-step",
+      "unit-impulse"
+    ],
+    "prompt": "The signal $x(n)=2u(n)-u(n-1)$ equals:",
+    "options": [
+      "$\\delta(n)+u(n-1)$",
+      "$2\\delta(n)+u(n-1)$",
+      "$\\delta(n)+u(n-2)$",
+      "$2\\delta(n)+u(n-2)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$x(0)=2$ and $x(n)=1$ for $n\\ge1$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-037",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-impulse",
+      "sampling-property"
+    ],
+    "prompt": "For $x(n)=\\{\\underline{1},2,3,-1\\}$ (underlined = origin, $n=0$), what is $x(n)\\,\\delta(n-2)$?",
+    "options": [
+      "$\\delta(n)$",
+      "$2\\delta(n-1)$",
+      "$3\\delta(n-2)$",
+      "$-\\delta(n-3)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$x(n)\\delta(n-2)=x(2)\\delta(n-2)=3\\delta(n-2)$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-038",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-impulse",
+      "sampling-property"
+    ],
+    "prompt": "The product $t\\,\\delta(t)$ equals:",
+    "options": [
+      "$\\delta(t)$",
+      "$t$",
+      "1",
+      "0"
+    ],
+    "correctIndex": 3,
+    "explanation": "$t\\,\\delta(t)=0\\cdot\\delta(t)=0$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-039",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-impulse",
+      "sifting"
+    ],
+    "prompt": "The value of $\\int_{-1}^{1}(3t^2+1)\\,\\delta(t)\\,dt$ is:",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "correctIndex": 0,
+    "explanation": "The interval contains $t=0$, so the integral equals $3(0)^2+1=1$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-040",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "unit-impulse",
+      "sifting"
+    ],
+    "prompt": "The value of $\\int_{1}^{2}(3t^2+1)\\,\\delta(t)\\,dt$ is:",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "correctIndex": 3,
+    "explanation": "The interval does not contain $t=0$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-041",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "unit-impulse",
+      "sifting"
+    ],
+    "prompt": "The value of $\\int_{1}^{2}e^{-2t}\\,\\delta(2t)\\,dt$ is:",
+    "options": [
+      "0.5",
+      "1",
+      "2",
+      "None of the above"
+    ],
+    "correctIndex": 3,
+    "explanation": "The impulse at $t=0$ lies outside $[1,2]$, so the value is 0.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-042",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "derivative",
+      "unit-impulse"
+    ],
+    "prompt": "The derivative of $2u(t-2)$ equals:",
+    "options": [
+      "$\\delta(t)$",
+      "$2\\delta(t)$",
+      "$4\\delta(t)$",
+      "$2\\delta(t-2)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "A step of height 2 at $t=2$ differentiates to $2\\delta(t-2)$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-043",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "derivative",
+      "signum"
+    ],
+    "prompt": "The derivative of $x(t)=\\mathrm{sgn}(t)$ equals:",
+    "options": [
+      "$\\delta(t)$",
+      "$2\\delta(t)$",
+      "$4\\delta(t)$",
+      "$2\\delta(t-2)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\mathrm{sgn}(t)$ jumps by 2 at $t=0$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-044",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "unit-step",
+      "figure"
+    ],
+    "prompt": "A discrete signal is zero for $n<k$ and equals 1 for all $n\\ge k$ (where $k>0$). It can be represented by:",
+    "options": [
+      "$u(n)$",
+      "$u(n-k)$",
+      "$\\delta(n)$",
+      "$\\delta(n-k)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "It is a unit step delayed by $k$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-045",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "true_false",
+    "difficulty": 2,
+    "tags": [
+      "unit-impulse",
+      "scaling"
+    ],
+    "prompt": "$\\delta(at)=a\\,\\delta(t)$",
+    "correct": false,
+    "explanation": "The scaling property is $\\delta(at)=\\frac{1}{|a|}\\delta(t)$.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-046",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "power",
+      "classification"
+    ],
+    "prompt": "If $x(t)=e^{-at}u(t)$ with $a>0$, then $x(t)$ is a:",
+    "options": [
+      "Power signal",
+      "Energy signal",
+      "Neither power nor energy signal"
+    ],
+    "correctIndex": 1,
+    "explanation": "$E=1/(2a)$ is finite.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-047",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "power",
+      "classification"
+    ],
+    "prompt": "If $x[n]=(-0.5)^n u[n]$, then $x[n]$ is a:",
+    "options": [
+      "Power signal",
+      "Energy signal",
+      "Neither power nor energy signal"
+    ],
+    "correctIndex": 1,
+    "explanation": "$E=\\sum_{n\\ge0}0.25^n=4/3$ is finite.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-048",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "energy",
+      "power",
+      "classification"
+    ],
+    "prompt": "If $x(t)=t\\,u(t)$, then $x(t)$ is a:",
+    "options": [
+      "Power signal",
+      "Energy signal",
+      "Neither power nor energy signal"
+    ],
+    "correctIndex": 2,
+    "explanation": "Both the energy and the average power are infinite.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-049",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "elementary-signals"
+    ],
+    "prompt": "The discrete-time function $x(n)=n$ for $n\\ge0$ and $x(n)=0$ for $n<0$ is a:",
+    "options": [
+      "Unit sample signal",
+      "Unit step signal",
+      "Unit ramp signal",
+      "None of the mentioned"
+    ],
+    "correctIndex": 2,
+    "explanation": "This is the definition of the unit ramp.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-050",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "elementary-signals",
+      "unit-impulse"
+    ],
+    "prompt": "The function $x(n)=1$ for $n=0$ and $x(n)=0$ for $n\\ne0$ is a:",
+    "options": [
+      "Step function",
+      "Ramp function",
+      "Triangular function",
+      "Impulse function"
+    ],
+    "correctIndex": 3,
+    "explanation": "This is the definition of the unit impulse.",
+    "sourceFileId": "q-sig-1a"
+  },
+  {
+    "id": "signals-l01-051",
+    "subject": "Signals",
+    "lectureId": "l1",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "sequences",
+      "unit-impulse"
+    ],
+    "prompt": "Resolve $x(n)=\\{2,\\underline{4},0,3\\}$ (underlined = origin, $n=0$) into a sum of weighted impulses:",
+    "options": [
+      "$2\\delta(n)+4\\delta(n-1)+3\\delta(n-3)$",
+      "$2\\delta(n+1)+4\\delta(n)+3\\delta(n-2)$",
+      "$2\\delta(n)+4\\delta(n-1)+3\\delta(n-2)$",
+      "None of the mentioned"
+    ],
+    "correctIndex": 1,
+    "explanation": "The samples are at $n=-1,0,2$.",
+    "sourceFileId": "q-sig-1a"
+  }
+]

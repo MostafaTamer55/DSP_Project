@@ -1,0 +1,733 @@
+[
+  {
+    "id": "signals-l08-001",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform"
+    ],
+    "prompt": "The Z-transform converts a discrete-time signal into the:",
+    "options": [
+      "Complex frequency (z) domain",
+      "Continuous-time domain",
+      "Analog frequency domain",
+      "Binary domain"
+    ],
+    "correctIndex": 0,
+    "explanation": "It maps $x[n]$ to $X(z)$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-002",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "definitions"
+    ],
+    "prompt": "The Z-transform of $x[n]$ is $X(z)=$",
+    "options": [
+      "$\\sum x[n]\\,z^{n}$",
+      "$\\sum x[n]\\,e^{-j\\omega}$",
+      "$\\sum x[n]/n$",
+      "$\\sum x[n]\\,z^{-n}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The sum is over all $n$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-003",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-transform",
+      "definitions"
+    ],
+    "prompt": "The complex variable $z$ is written as:",
+    "options": [
+      "$r+\\omega$",
+      "$e^{-r}$",
+      "$r\\,e^{j\\omega}$",
+      "$r\\sin\\omega$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$z$ has magnitude $r$ and angle $\\omega$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-004",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "frequency-response",
+      "unit-circle"
+    ],
+    "prompt": "The frequency response is found on the circle where $r$ equals:",
+    "options": [
+      "0",
+      "1 (the unit circle)",
+      "2",
+      "$\\infty$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Setting $r=1$ gives $z=e^{j\\omega}$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-005",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-table",
+      "unit-impulse"
+    ],
+    "prompt": "The Z-transform of $\\delta[n]$ is:",
+    "options": [
+      "$z$",
+      "$1$",
+      "$z/(z-1)$",
+      "$0$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Only the $n=0$ term remains.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-006",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-table",
+      "roc"
+    ],
+    "prompt": "The ROC of $\\delta[n]$ is:",
+    "options": [
+      "All $z$",
+      "$|z|>1$",
+      "$|z|<1$",
+      "$z=0$ only"
+    ],
+    "correctIndex": 0,
+    "explanation": "The transform 1 exists everywhere.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-007",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-table",
+      "unit-step"
+    ],
+    "prompt": "The Z-transform of $u[n]$ is:",
+    "options": [
+      "$\\frac{1}{z-1}$",
+      "$\\frac{z}{z+1}$",
+      "$\\frac{z-1}{z}$",
+      "$\\frac{z}{z-1}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\sum_{n\\ge0}z^{-n}=\\frac{1}{1-z^{-1}}$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-008",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-table",
+      "roc",
+      "unit-step"
+    ],
+    "prompt": "The ROC of $u[n]$ is:",
+    "options": [
+      "$|z|<1$",
+      "$|z|>0$",
+      "$|z|>1$",
+      "$|z|=1$"
+    ],
+    "correctIndex": 2,
+    "explanation": "The series converges for $|z^{-1}|<1$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-009",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-table",
+      "exponential"
+    ],
+    "prompt": "The Z-transform of $a^nu[n]$ is:",
+    "options": [
+      "$\\frac{a}{z-a}$",
+      "$\\frac{z}{z+a}$",
+      "$\\frac{z}{z-a}$",
+      "$\\frac{z-a}{z}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\sum(a/z)^n=\\frac{z}{z-a}$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-010",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-table",
+      "roc"
+    ],
+    "prompt": "The ROC of $a^nu[n]$ is:",
+    "options": [
+      "$|z|<|a|$",
+      "$|z|>|a|$",
+      "$|z|>1$",
+      "$|z|=|a|$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Right-sided: outside the pole.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-011",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-table",
+      "roc",
+      "left-sided"
+    ],
+    "prompt": "The ROC of $-a^nu[-n-1]$ is:",
+    "options": [
+      "$|z|<|a|$",
+      "$|z|>|a|$",
+      "$|z|>1$",
+      "All $z$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Left-sided: inside the pole.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-012",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "roc",
+      "right-sided"
+    ],
+    "prompt": "For a right-sided sequence, the ROC is:",
+    "options": [
+      "Inside a circle, $|z|<r_{min}$",
+      "A ring, $r_1<|z|<r_2$",
+      "Only the unit circle",
+      "Outside a circle, $|z|>r_{max}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "It lies outside the outermost pole.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-013",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "roc",
+      "left-sided"
+    ],
+    "prompt": "For a left-sided sequence, the ROC is:",
+    "options": [
+      "Outside a circle, $|z|>r_{max}$",
+      "A ring, $r_1<|z|<r_2$",
+      "The whole plane",
+      "Inside a circle, $|z|<r_{min}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "It lies inside the innermost pole.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-014",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "roc",
+      "two-sided"
+    ],
+    "prompt": "For a two-sided sequence, the ROC is:",
+    "options": [
+      "Outside a circle",
+      "Inside a circle",
+      "A ring, $r_1<|z|<r_2$",
+      "A single point"
+    ],
+    "correctIndex": 2,
+    "explanation": "It is bounded by two circles.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-015",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "roc",
+      "poles-zeros"
+    ],
+    "prompt": "The ROC never contains any:",
+    "options": [
+      "Zeros",
+      "Poles",
+      "Real numbers",
+      "Complex numbers"
+    ],
+    "correctIndex": 1,
+    "explanation": "The transform is infinite at a pole.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-016",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-properties",
+      "linearity"
+    ],
+    "prompt": "For $x_1[n]+x_2[n]$, the ROC is at least:",
+    "options": [
+      "The intersection of $\\mathrm{ROC}_1$ and $\\mathrm{ROC}_2$",
+      "The union of $\\mathrm{ROC}_1$ and $\\mathrm{ROC}_2$",
+      "$\\mathrm{ROC}_1$ only",
+      "Always all $z$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Both transforms must converge.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-017",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-properties",
+      "time-shifting"
+    ],
+    "prompt": "$x[n-n_0]$ corresponds to:",
+    "options": [
+      "$z^{-n_0}X(z)$",
+      "$z^{n_0}X(z)$",
+      "$X(z)+n_0$",
+      "$X(z/n_0)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "A delay multiplies by $z^{-n_0}$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-018",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-properties",
+      "differentiation"
+    ],
+    "prompt": "$n\\,x[n]$ corresponds to:",
+    "options": [
+      "$z\\,\\frac{dX(z)}{dz}$",
+      "$X(z)/n$",
+      "$-X(z)$",
+      "$-z\\,\\frac{dX(z)}{dz}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Differentiation in the z-domain.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-019",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-properties",
+      "scaling"
+    ],
+    "prompt": "$a^nx[n]$ corresponds to:",
+    "options": [
+      "$X(az)$",
+      "$X(z)+a$",
+      "$X(z/a)$",
+      "$a\\,X(z)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Multiplying by $a^n$ scales $z$ by $1/a$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-020",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-properties",
+      "convolution"
+    ],
+    "prompt": "Convolution in the time domain becomes, in the z-domain:",
+    "options": [
+      "Addition",
+      "Multiplication",
+      "Division",
+      "Convolution"
+    ],
+    "correctIndex": 1,
+    "explanation": "$x_1*x_2\\leftrightarrow X_1(z)X_2(z)$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-021",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-table",
+      "ramp"
+    ],
+    "prompt": "The Z-transform of $n\\,u[n]$ is:",
+    "options": [
+      "$\\frac{z}{z-1}$",
+      "$\\frac{z}{(z-1)^2}$",
+      "$\\frac{z^2}{z-1}$",
+      "$\\frac{1}{(z-1)^2}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "From the Z-transform table.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-022",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "z-table",
+      "unit-impulse"
+    ],
+    "prompt": "The Z-transform of $\\delta[n-n_0]$ is:",
+    "options": [
+      "$z^{-n_0}$",
+      "$z^{n_0}$",
+      "$1$",
+      "$n_0z$"
+    ],
+    "correctIndex": 0,
+    "explanation": "A shifted impulse gives a power of $z$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-023",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "frequency-response"
+    ],
+    "prompt": "$H(e^{j\\omega})$ is $H(z)$ evaluated at:",
+    "options": [
+      "$z=0$",
+      "$z=1$ only",
+      "$z=\\omega$",
+      "$z=e^{j\\omega}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Evaluate on the unit circle.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-024",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-z"
+    ],
+    "prompt": "In the inverse Z-transform, the first step is to form:",
+    "options": [
+      "$X(z)\\,z$",
+      "$X(z)+z$",
+      "$X(z)/z$",
+      "$X(z^2)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Divide by $z$, then expand in partial fractions.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-025",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-z",
+      "partial-fractions"
+    ],
+    "prompt": "If the numerator degree is smaller than the denominator degree, use:",
+    "options": [
+      "Long division only",
+      "Differentiation",
+      "Partial fraction expansion",
+      "Bit reversal"
+    ],
+    "correctIndex": 2,
+    "explanation": "Partial fractions apply directly.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-026",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-z",
+      "partial-fractions"
+    ],
+    "prompt": "After expanding $X(z)/z$ in partial fractions, the next step is to:",
+    "options": [
+      "Divide by $z$ again",
+      "Multiply by $z$",
+      "Take the derivative",
+      "Set $z=0$"
+    ],
+    "correctIndex": 1,
+    "explanation": "This gives terms like $\\frac{z}{z-p}$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-027",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-z"
+    ],
+    "prompt": "The inverse Z-transform of $\\frac{z}{z-a}$ with $|z|>|a|$ is:",
+    "options": [
+      "$a^nu[n]$",
+      "$-a^nu[-n-1]$",
+      "$a^{-n}u[n]$",
+      "$\\delta[n-a]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "A right-sided ROC gives the causal exponential.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-028",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "system-function"
+    ],
+    "prompt": "The system function is $H(z)=$",
+    "options": [
+      "$X(z)/Y(z)$",
+      "$X(z)\\,Y(z)$",
+      "$Y(z)-X(z)$",
+      "$Y(z)/X(z)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Output over input.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-029",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "system-function",
+      "convolution"
+    ],
+    "prompt": "For an LTI system, $Y(z)$ equals:",
+    "options": [
+      "$X(z)/H(z)$",
+      "$X(z)+H(z)$",
+      "$X(z)*H(z)$",
+      "$X(z)\\,H(z)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Time convolution becomes multiplication.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-030",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "recursive"
+    ],
+    "prompt": "A recursive system is one whose output depends on:",
+    "options": [
+      "Only the present input",
+      "Only past inputs",
+      "Past outputs",
+      "Only the unit step"
+    ],
+    "correctIndex": 2,
+    "explanation": "Recursion feeds back past outputs.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-031",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fir",
+      "non-recursive"
+    ],
+    "prompt": "A non-recursive system is usually:",
+    "options": [
+      "IIR",
+      "FIR",
+      "Unstable",
+      "Non-causal"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without feedback the response is finite.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-032",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "recursive"
+    ],
+    "prompt": "The system $y(n)=0.5\\,y(n-1)+x(n)$ is:",
+    "options": [
+      "Recursive",
+      "Non-recursive",
+      "Memoryless",
+      "Non-causal"
+    ],
+    "correctIndex": 0,
+    "explanation": "It uses the past output $y(n-1)$.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-033",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality",
+      "roc"
+    ],
+    "prompt": "A causal system's ROC is:",
+    "options": [
+      "Outside the largest pole",
+      "Inside the smallest pole",
+      "A ring between poles",
+      "The whole plane"
+    ],
+    "correctIndex": 0,
+    "explanation": "The ROC lies outside all poles.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-034",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "stability",
+      "roc"
+    ],
+    "prompt": "A stable system's ROC must contain:",
+    "options": [
+      "The origin",
+      "The point $z=2$",
+      "All the poles",
+      "The unit circle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Stability requires the unit circle in the ROC.",
+    "sourceFileId": "q-sig-8a"
+  },
+  {
+    "id": "signals-l08-035",
+    "subject": "Signals",
+    "lectureId": "l8",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality",
+      "stability",
+      "poles-zeros"
+    ],
+    "prompt": "A system that is both causal and stable has all poles:",
+    "options": [
+      "Outside the unit circle",
+      "On the real axis",
+      "Inside the unit circle",
+      "At the origin"
+    ],
+    "correctIndex": 2,
+    "explanation": "All poles satisfy $|p|<1$.",
+    "sourceFileId": "q-sig-8a"
+  }
+]
