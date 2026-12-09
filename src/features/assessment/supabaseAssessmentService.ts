@@ -108,12 +108,22 @@ async function saveResponse(
   if (error) throw new Error(error.message);
 }
 
+async function findQuiz(quizId: string): Promise<Quiz | null> {
+  for (const subject of ['DSP', 'Signals'] as Subject[]) {
+    const quiz = (await listQuizzes(subject)).find((q) => q.id === quizId);
+    if (quiz) return quiz;
+  }
+  return null;
+}
+
 export const supabaseAssessmentService: AssessmentService = {
   listQuizzes,
   getQuestions,
   startAttempt,
   saveResponse,
   submitAttempt: notYet,
+  getAttempt: notYet,
+  findQuiz,
   getResult: notYet,
   listAttempts: notYet,
 };
