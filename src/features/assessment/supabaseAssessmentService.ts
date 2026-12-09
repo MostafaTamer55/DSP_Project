@@ -32,9 +32,10 @@ async function listQuizzes(subject: Subject): Promise<Quiz[]> {
   return [...byLecture.entries()]
     .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
     .map(([lectureId, questionIds]) => ({
-      id: subject.toLowerCase() + '-lecture-' + lectureId + '-practice',
+      // Same id/title format as the local service ('dsp-lecture-6-practice'), so Progress mapping matches.
+      id: subject.toLowerCase() + '-lecture-' + lectureId.replace(/^l/, '') + '-practice',
       subject,
-      title: 'Lecture ' + lectureId + ' practice',
+      title: 'Lecture ' + lectureId.replace(/^l/, '') + ' practice quiz',
       lectureId,
       questionIds,
     }));

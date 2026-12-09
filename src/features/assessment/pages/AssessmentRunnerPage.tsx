@@ -7,6 +7,7 @@ import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 import { Flag, ChevronLeft, ChevronRight, Clock, Loader2, Send } from 'lucide-react';
 import { assessmentService } from '../assessmentService';
+import { reportResultToProgress } from '../progressAdapter';
 // @ts-expect-error SubjectContext.jsx is a JS module without declaration file
 import { useSubject } from '../../../context/SubjectContext';
 import type { Attempt, Question, Quiz, Response, Subject } from '../types';
@@ -166,14 +167,14 @@ export default function AssessmentRunnerPage() {
     setSubmitting(true);
     try {
       const result = await assessmentService.submitAttempt(ready.attempt.id);
-      // TODO(progress): report with useProgress().submitQuizRetake(quizId, Math.round(result.scorePercent)) once the quizId mapping is agreed.
+      await reportResultToProgress(result, activeSubject);
       navigate(`/exams/${ready.quiz.id}/results?attempt=${result.attemptId}`, { replace: true });
     } catch (e) {
       submittedRef.current = false;
       setSubmitting(false);
       setState({ status: 'error', message: e instanceof Error ? e.message : 'Could not submit the quiz.' });
     }
-  }, [ready, navigate]);
+  }, [ready, navigate, activeSubject]);
 
   // Auto-submit when the time limit runs out.
   useEffect(() => {
