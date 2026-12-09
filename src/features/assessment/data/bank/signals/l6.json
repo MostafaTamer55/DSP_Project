@@ -1,0 +1,737 @@
+[
+  {
+    "id": "sig-l06-001",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "definitions"
+    ],
+    "prompt": "The bilateral Laplace transform of a continuous-time signal $x(t)$ is defined as:",
+    "options": [
+      "$\\int_{-\\infty}^{\\infty}x(t)e^{-st}dt$",
+      "$\\int_{0^-}^{\\infty}x(t)e^{-st}dt$",
+      "$\\int_{-\\infty}^{\\infty}x(t)e^{st}dt$",
+      "$\\sum x(n)z^{-n}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$X(s)=\\int_{-\\infty}^{\\infty}x(t)e^{-st}dt$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-002",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "definitions"
+    ],
+    "prompt": "The Laplace transform represents continuous-time signals in which domain?",
+    "options": [
+      "$z$-domain",
+      "Frequency-time domain",
+      "$s$-domain",
+      "Time-only domain"
+    ],
+    "correctIndex": 2,
+    "explanation": "The Laplace transform maps $x(t)$ to the complex $s$-domain.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-003",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "definitions"
+    ],
+    "prompt": "The complex variable used in the Laplace transform is expressed as:",
+    "options": [
+      "$s=\\sigma-\\omega$",
+      "$s=\\omega+j\\sigma$",
+      "$s=j\\sigma\\omega$",
+      "$s=\\sigma+j\\omega$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$s=\\sigma+j\\omega$ with real part $\\sigma$ and imaginary part $\\omega$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-004",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "definitions"
+    ],
+    "prompt": "The bilateral Laplace transform is also known as the:",
+    "options": [
+      "One-sided transform",
+      "Two-sided transform",
+      "Unilateral transform",
+      "Discrete transform"
+    ],
+    "correctIndex": 1,
+    "explanation": "It integrates over all time, so it is the two-sided transform.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-005",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "definitions"
+    ],
+    "prompt": "The unilateral Laplace transform uses which integration limits?",
+    "options": [
+      "$-\\infty$ to $\\infty$",
+      "$-\\infty$ to $0^-$",
+      "$0^+$ to $\\infty$ only",
+      "$0^-$ to $\\infty$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The unilateral transform integrates from $0^-$ to $\\infty$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-006",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "roc"
+    ],
+    "prompt": "The region of convergence (ROC) is the range of $s$-values for which the Laplace transform:",
+    "options": [
+      "Has no zeros",
+      "Is equal to zero",
+      "Converges",
+      "Has only real values"
+    ],
+    "correctIndex": 2,
+    "explanation": "By definition the ROC is where the transform integral converges.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-007",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "transform-pairs"
+    ],
+    "prompt": "For $x(t)=e^{-at}u(t)$, where $a$ is real, $X(s)$ is:",
+    "options": [
+      "$\\dfrac{1}{s-a}$",
+      "$\\dfrac{1}{s+a}$",
+      "$\\dfrac{s}{s+a}$",
+      "$\\dfrac{1}{s^2}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\int_0^\\infty e^{-(s+a)t}dt=\\frac{1}{s+a}$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-008",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "roc"
+    ],
+    "prompt": "For $x(t)=e^{-at}u(t)$, the ROC is:",
+    "options": [
+      "$\\mathrm{Re}(s)<-a$",
+      "$\\mathrm{Re}(s)=-a$",
+      "All $s$",
+      "$\\mathrm{Re}(s)>-a$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The integral converges when $\\mathrm{Re}(s)+a>0$, i.e. $\\mathrm{Re}(s)>-a$ (right-sided signal).",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-009",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "roc"
+    ],
+    "prompt": "The Laplace transform of $-e^{-at}u(-t)$ is:",
+    "options": [
+      "$\\dfrac{1}{s+a},\\ \\mathrm{Re}(s)<-a$",
+      "$\\dfrac{1}{s+a},\\ \\mathrm{Re}(s)>-a$",
+      "$\\dfrac{1}{s-a},\\ \\mathrm{Re}(s)>a$",
+      "$\\dfrac{-1}{s+a}$, all $s$"
+    ],
+    "correctIndex": 0,
+    "explanation": "A left-sided exponential has the same $\\frac{1}{s+a}$ but the ROC is $\\mathrm{Re}(s)<-a$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-010",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "roc"
+    ],
+    "prompt": "For a left-sided signal, the ROC generally has the form:",
+    "options": [
+      "$\\mathrm{Re}(s)>\\sigma_{max}$",
+      "$\\sigma_1<\\mathrm{Re}(s)<\\sigma_2$",
+      "$\\mathrm{Re}(s)<\\sigma_{min}$",
+      "Entire $s$-plane"
+    ],
+    "correctIndex": 2,
+    "explanation": "A left-sided signal has an ROC that is a left half-plane.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-011",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "poles-zeros"
+    ],
+    "prompt": "The roots of the numerator polynomial of a rational $X(s)$ are called:",
+    "options": [
+      "Poles",
+      "Zeros",
+      "ROC boundaries",
+      "Residues"
+    ],
+    "correctIndex": 1,
+    "explanation": "Numerator roots are zeros.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-012",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "poles-zeros"
+    ],
+    "prompt": "The roots of the denominator polynomial of $X(s)$ are called:",
+    "options": [
+      "Zeros",
+      "Time shifts",
+      "Coefficients",
+      "Poles"
+    ],
+    "correctIndex": 3,
+    "explanation": "Denominator roots are poles.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-013",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "rational"
+    ],
+    "prompt": "A rational function $X(s)$ is proper when the denominator degree $n$ and numerator degree $m$ satisfy:",
+    "options": [
+      "$n<m$",
+      "$n=m$",
+      "$n>m$",
+      "$n=0$"
+    ],
+    "correctIndex": 2,
+    "explanation": "The lecture takes the proper case as $n>m$ (more poles than zeros), which is what partial-fraction expansion needs.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-014",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "poles-zeros"
+    ],
+    "prompt": "For $X(s)=\\dfrac{2s+4}{s^2+4s+3}$, the zero is located at:",
+    "options": [
+      "$s=-1$",
+      "$s=-2$",
+      "$s=-3$",
+      "$s=2$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$2s+4=0\\Rightarrow s=-2$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-015",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "poles-zeros"
+    ],
+    "prompt": "For $X(s)=\\dfrac{2s+4}{s^2+4s+3}$, the poles are:",
+    "options": [
+      "$s=-1$ and $s=-3$",
+      "$s=-2$ and $s=-4$",
+      "$s=1$ and $s=3$",
+      "$s=-2$ only"
+    ],
+    "correctIndex": 0,
+    "explanation": "$s^2+4s+3=(s+1)(s+3)$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-016",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "roc"
+    ],
+    "prompt": "Which statement about the ROC is always true?",
+    "options": [
+      "It contains every pole",
+      "It is always the entire $s$-plane",
+      "It contains only zeros",
+      "It does not contain any poles"
+    ],
+    "correctIndex": 3,
+    "explanation": "The transform is unbounded at a pole, so the ROC never contains a pole.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-017",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "roc"
+    ],
+    "prompt": "For a finite-duration signal, the ROC is the entire $s$-plane except possibly:",
+    "options": [
+      "$s=0$ or $s=\\infty$",
+      "$s=1$ only",
+      "The $j\\omega$-axis",
+      "All poles"
+    ],
+    "correctIndex": 0,
+    "explanation": "A finite-duration signal converges everywhere, except possibly at $s=0$ or $s=\\infty$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-018",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "roc"
+    ],
+    "prompt": "For a two-sided infinite-duration signal, the ROC is generally:",
+    "options": [
+      "$\\mathrm{Re}(s)>\\sigma_{max}$",
+      "$\\mathrm{Re}(s)<\\sigma_{min}$",
+      "$\\sigma_1<\\mathrm{Re}(s)<\\sigma_2$",
+      "All $s$"
+    ],
+    "correctIndex": 2,
+    "explanation": "A two-sided signal has a vertical strip as its ROC.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-019",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "transform-pairs"
+    ],
+    "prompt": "The Laplace transform pair for $\\delta(t)$ is:",
+    "options": [
+      "$\\delta(t)\\leftrightarrow\\frac1s$",
+      "$\\delta(t)\\leftrightarrow1$",
+      "$\\delta(t)\\leftrightarrow\\frac{1}{s^2}$",
+      "$\\delta(t)\\leftrightarrow s$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\int\\delta(t)e^{-st}dt=1$, with the whole $s$-plane as ROC.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-020",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "transform-pairs"
+    ],
+    "prompt": "For $u(t)$, the Laplace transform and ROC are:",
+    "options": [
+      "$\\dfrac1s,\\ \\mathrm{Re}(s)>0$",
+      "$\\dfrac1s,\\ \\mathrm{Re}(s)<0$",
+      "$\\dfrac{1}{s^2},\\ \\mathrm{Re}(s)>0$",
+      "$s$, all $s$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$u(t)\\leftrightarrow\\frac1s$, $\\mathrm{Re}(s)>0$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-021",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "transform-pairs"
+    ],
+    "prompt": "The Laplace transform of $t\\,u(t)$ is:",
+    "options": [
+      "$\\dfrac1s$",
+      "$s^2$",
+      "$\\dfrac{2}{s}$",
+      "$\\dfrac{1}{s^2}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ramp: $t\\,u(t)\\leftrightarrow\\frac1{s^2}$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-022",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "transform-pairs"
+    ],
+    "prompt": "The Laplace transform of $\\cos(\\omega_0t)\\,u(t)$ is:",
+    "options": [
+      "$\\dfrac{\\omega_0}{s^2+\\omega_0^2}$",
+      "$\\dfrac{s}{s^2+\\omega_0^2}$",
+      "$\\dfrac{s}{s+\\omega_0}$",
+      "$\\dfrac{1}{s^2-\\omega_0^2}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\cos(\\omega_0t)u(t)\\leftrightarrow\\frac{s}{s^2+\\omega_0^2}$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-023",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "transform-pairs"
+    ],
+    "prompt": "The Laplace transform of $\\sin(\\omega_0t)\\,u(t)$ is:",
+    "options": [
+      "$\\dfrac{s}{s^2+\\omega_0^2}$",
+      "$\\dfrac{1}{s+\\omega_0}$",
+      "$\\dfrac{\\omega_0}{s^2+\\omega_0^2}$",
+      "$\\dfrac{\\omega_0}{s^2}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\sin(\\omega_0t)u(t)\\leftrightarrow\\frac{\\omega_0}{s^2+\\omega_0^2}$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-024",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "properties"
+    ],
+    "prompt": "If $x_1(t)\\leftrightarrow X_1(s)$ and $x_2(t)\\leftrightarrow X_2(s)$, then the transform of $a_1x_1(t)+a_2x_2(t)$ is:",
+    "options": [
+      "$a_1X_1(s)+a_2X_2(s)$",
+      "$X_1(s)X_2(s)$",
+      "$a_1X_1(s)-a_2X_2(s)$",
+      "$X_1(s)+X_2(s)$ only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Linearity.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-025",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "properties"
+    ],
+    "prompt": "The Laplace transform of $x(t-t_0)$ is:",
+    "options": [
+      "$e^{st_0}X(s)$",
+      "$X(-s)$",
+      "$X(s-t_0)$",
+      "$e^{-st_0}X(s)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "A time delay multiplies the transform by $e^{-st_0}$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-026",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "properties"
+    ],
+    "prompt": "The transform of $e^{s_0t}x(t)$ is:",
+    "options": [
+      "$X(s+s_0)$",
+      "$X(s-s_0)$",
+      "$e^{-ss_0}X(s)$",
+      "$X(-s)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multiplication by $e^{s_0t}$ shifts the transform in $s$: $X(s-s_0)$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-027",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "properties"
+    ],
+    "prompt": "The Laplace transform of $x(at)$ for $a\\ne0$ is:",
+    "options": [
+      "$aX(as)$",
+      "$X(s-a)$",
+      "$\\dfrac{1}{|a|}X\\!\\left(\\dfrac sa\\right)$",
+      "$\\dfrac1aX(as)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Time scaling: $x(at)\\leftrightarrow\\frac1{|a|}X(s/a)$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-028",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "properties"
+    ],
+    "prompt": "The Laplace transform of $x(-t)$ is:",
+    "options": [
+      "$X(s)$",
+      "$sX(s)$",
+      "$-X(s)$",
+      "$X(-s)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Time reversal flips $s$: $X(-s)$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-029",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "properties"
+    ],
+    "prompt": "For the bilateral Laplace transform, the transform of $\\dfrac{dx(t)}{dt}$ is:",
+    "options": [
+      "$\\dfrac{X(s)}{s}$",
+      "$sX(s)$",
+      "$\\dfrac{dX(s)}{ds}$",
+      "$-sX(s)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Differentiation in time corresponds to multiplication by $s$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-030",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "properties"
+    ],
+    "prompt": "The transform associated with $-t\\,x(t)$ is:",
+    "options": [
+      "$\\dfrac{dX(s)}{ds}$",
+      "$sX(s)$",
+      "$-\\dfrac{dX(s)}{ds}$",
+      "$\\dfrac{X(s)}{s}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Differentiation in $s$: $-t\\,x(t)\\leftrightarrow\\frac{dX(s)}{ds}$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-031",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "properties"
+    ],
+    "prompt": "The Laplace transform of $x_1(t)*x_2(t)$ is:",
+    "options": [
+      "$X_1(s)+X_2(s)$",
+      "$\\dfrac{X_1(s)}{X_2(s)}$",
+      "$X_1(s)X_2(s)$",
+      "$X_1(-s)X_2(s)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Convolution in time becomes multiplication in $s$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-032",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "inverse"
+    ],
+    "prompt": "A common method in the lecture for finding inverse Laplace transforms of rational functions is:",
+    "options": [
+      "Fourier series",
+      "Partial-fraction expansion",
+      "$Z$-transform",
+      "Time scaling"
+    ],
+    "correctIndex": 1,
+    "explanation": "Expand into simple terms with partial fractions, then use the transform pairs.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-033",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "laplace",
+      "inverse"
+    ],
+    "prompt": "For a simple pole $p_k$, the coefficient $c_k$ in the partial-fraction expansion is found using:",
+    "options": [
+      "$\\lim_{s\\to0}X(s)$",
+      "$\\dfrac{X(p_k)}{s-p_k}$",
+      "$\\dfrac{dX(s)}{ds}$ at $s=p_k$",
+      "$(s-p_k)X(s)$ evaluated at $s=p_k$"
+    ],
+    "correctIndex": 3,
+    "explanation": "The residue of a simple pole is $c_k=[(s-p_k)X(s)]_{s=p_k}$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-034",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "system-function"
+    ],
+    "prompt": "For a continuous-time LTI system, the system function $H(s)$ is:",
+    "options": [
+      "$\\dfrac{X(s)}{Y(s)}$",
+      "$X(s)+Y(s)$",
+      "$\\dfrac{Y(s)}{X(s)}$",
+      "$Y(s)-X(s)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$H(s)=Y(s)/X(s)$.",
+    "sourceFileId": "q-sig-6a"
+  },
+  {
+    "id": "sig-l06-035",
+    "subject": "Signals",
+    "lectureId": "l6",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "stability"
+    ],
+    "prompt": "A continuous-time LTI system is BIBO stable when the ROC of $H(s)$:",
+    "options": [
+      "Contains the $j\\omega$-axis",
+      "Excludes the $j\\omega$-axis",
+      "Contains all poles",
+      "Lies only in the left half-plane"
+    ],
+    "correctIndex": 0,
+    "explanation": "BIBO stability means $h(t)$ is absolutely integrable, i.e. the ROC includes the $j\\omega$-axis.",
+    "sourceFileId": "q-sig-6a"
+  }
+]

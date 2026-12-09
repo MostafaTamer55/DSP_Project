@@ -1,0 +1,885 @@
+[
+  {
+    "id": "sig-l07-001",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "definitions"
+    ],
+    "prompt": "The inverse Laplace transform is used to convert a signal from:",
+    "options": [
+      "The time domain to the $s$-domain",
+      "The time domain to the $z$-domain",
+      "The $s$-domain back to the time domain",
+      "The $s$-domain to the $z$-domain"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\mathcal{L}^{-1}\\{X(s)\\}=x(t)$ takes the $s$-domain back to the time domain.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-002",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "methods"
+    ],
+    "prompt": "Which two methods are used in the lecture to find the inverse Laplace transform?",
+    "options": [
+      "Convolution and Fourier series",
+      "Using the table and using partial fractions",
+      "Using the table and the $z$-transform",
+      "Integration by parts only"
+    ],
+    "correctIndex": 1,
+    "explanation": "The lecture uses the standard table and partial-fraction expansion.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-003",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "long-division"
+    ],
+    "prompt": "If the degree of the numerator $N(s)$ is greater than or equal to the degree of the denominator $D(s)$, the first step is:",
+    "options": [
+      "Directly apply partial fractions",
+      "Complete the square",
+      "Long division, then partial fractions",
+      "Differentiate $X(s)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "When $N\\ge D$ do long division first, then partial fractions on the proper remainder.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-004",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "roc"
+    ],
+    "prompt": "The inverse Laplace transform of $1/s$ with ROC $\\mathrm{Re}(s)>0$ is:",
+    "options": [
+      "$-u(-t)$",
+      "$u(t)$",
+      "$\\delta(t)$",
+      "$t\\,u(t)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "A right-sided ROC gives the right-sided signal $u(t)$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-005",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "roc"
+    ],
+    "prompt": "The inverse Laplace transform of $1/s$ with ROC $\\mathrm{Re}(s)<0$ is:",
+    "options": [
+      "$-u(-t)$",
+      "$u(t)$",
+      "$u(-t)$",
+      "$-u(t)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "A left-sided ROC gives $-u(-t)$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-006",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "table"
+    ],
+    "prompt": "The inverse Laplace transform of $\\dfrac{1}{s-a}$ with ROC $\\mathrm{Re}(s)>a$ is:",
+    "options": [
+      "$e^{at}u(t)$",
+      "$e^{-at}u(t)$",
+      "$-e^{at}u(-t)$",
+      "$t\\,e^{at}u(t)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Right-sided: $e^{at}u(t)$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-007",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "table"
+    ],
+    "prompt": "The inverse Laplace transform of $\\dfrac{1}{s+3}$, $\\mathrm{Re}(s)>-3$, is:",
+    "options": [
+      "$e^{3t}u(t)$",
+      "$-e^{-3t}u(-t)$",
+      "$e^{-3t}u(t)$",
+      "$t\\,e^{-3t}u(t)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Here $a=-3$ and the ROC is right-sided, so $e^{-3t}u(t)$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-008",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "table"
+    ],
+    "prompt": "The inverse Laplace transform of $\\dfrac{1}{(s+1)^2}$, $\\mathrm{Re}(s)>-1$, is:",
+    "options": [
+      "$e^{-t}u(t)$",
+      "$t\\,u(t)$",
+      "$-t\\,e^{-t}u(-t)$",
+      "$t\\,e^{-t}u(t)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\frac{1}{(s-a)^2}\\leftrightarrow t e^{at}u(t)$ with $a=-1$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-009",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "inverse-laplace",
+      "roc"
+    ],
+    "prompt": "The inverse Laplace transform of $\\dfrac{1}{(s-a)^2}$ with ROC $\\mathrm{Re}(s)<a$ is:",
+    "options": [
+      "$t\\,e^{at}u(t)$",
+      "$t\\,e^{at}u(-t)$",
+      "$-t\\,e^{at}u(t)$",
+      "$-t\\,e^{at}u(-t)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "A left-sided ROC flips the sign and time-reverses: $-t e^{at}u(-t)$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-010",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "table"
+    ],
+    "prompt": "The inverse Laplace transform of $\\dfrac{4}{s^2+16}$, $\\mathrm{Re}(s)>0$, is:",
+    "options": [
+      "$\\cos(4t)u(t)$",
+      "$4\\sin(4t)u(t)$",
+      "$\\tfrac14\\sin(4t)u(t)$",
+      "$\\sin(4t)u(t)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$\\frac{\\omega_0}{s^2+\\omega_0^2}\\leftrightarrow\\sin(\\omega_0t)u(t)$ with $\\omega_0=4$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-011",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "table"
+    ],
+    "prompt": "The inverse Laplace transform of $X(s)=1$ (all $s$) is:",
+    "options": [
+      "$u(t)$",
+      "$\\delta(t)$",
+      "$1$",
+      "$\\delta'(t)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$\\delta(t)\\leftrightarrow1$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-012",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "table"
+    ],
+    "prompt": "The inverse Laplace transform of $X(s)=s$ (all $s$) is:",
+    "options": [
+      "$\\delta'(t)$",
+      "$\\delta(t)$",
+      "$u(t)$",
+      "$t\\,u(t)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multiplying by $s$ is differentiation: $\\delta'(t)\\leftrightarrow s$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-013",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "inverse-laplace",
+      "shifting"
+    ],
+    "prompt": "The inverse Laplace transform of $\\dfrac{s+2}{(s+2)^2+9}$, $\\mathrm{Re}(s)>-2$, is:",
+    "options": [
+      "$e^{-2t}\\cos(3t)u(t)$",
+      "$e^{-2t}\\sin(3t)u(t)$",
+      "$e^{2t}\\cos(3t)u(t)$",
+      "$\\cos(3t)u(t)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$\\frac{s-a}{(s-a)^2+\\omega_0^2}\\leftrightarrow e^{at}\\cos(\\omega_0t)u(t)$ with $a=-2$, $\\omega_0=3$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-014",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "inverse-laplace",
+      "long-division"
+    ],
+    "prompt": "$X(s)=\\dfrac{2s+1}{s+2}$, $\\mathrm{Re}(s)>-2$. Then $x(t)=$",
+    "options": [
+      "$2\\delta(t)-3e^{-2t}u(t)$",
+      "$2\\delta(t)+3e^{-2t}u(t)$",
+      "$(2-3e^{-2t})u(t)$",
+      "$2e^{-2t}u(t)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Equal degrees: $\\frac{2s+1}{s+2}=2-\\frac{3}{s+2}$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-015",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "partial-fractions"
+    ],
+    "prompt": "For $\\dfrac{1}{s(s+1)}=\\dfrac As+\\dfrac{B}{s+1}$, the constants are:",
+    "options": [
+      "$A=-1,\\ B=1$",
+      "$A=1,\\ B=1$",
+      "$A=0.5,\\ B=-0.5$",
+      "$A=1,\\ B=-1$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$1=A(s+1)+Bs$: $s=0\\Rightarrow A=1$; $s=-1\\Rightarrow B=-1$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-016",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "inverse-laplace",
+      "roc"
+    ],
+    "prompt": "$X(s)=\\dfrac{1}{s(s+1)}$ with ROC $\\mathrm{Re}(s)>0$. Then $x(t)=$",
+    "options": [
+      "$(1-e^{-t})u(t)$",
+      "$(1+e^{-t})u(t)$",
+      "$(e^{-t}-1)u(t)$",
+      "$-u(-t)-e^{-t}u(t)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$X=\\frac1s-\\frac1{s+1}$; both terms are right-sided for $\\mathrm{Re}(s)>0$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-017",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "inverse-laplace",
+      "roc"
+    ],
+    "prompt": "$X(s)=\\dfrac{1}{s(s+1)}$ with ROC $-1<\\mathrm{Re}(s)<0$. Then $x(t)=$",
+    "options": [
+      "$-u(-t)-e^{-t}u(t)$",
+      "$u(t)-e^{-t}u(t)$",
+      "$-u(-t)+e^{-t}u(-t)$",
+      "$u(-t)+e^{-t}u(t)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$\\frac1s$ with $\\mathrm{Re}(s)<0$ is left-sided: $-u(-t)$. $-\\frac{1}{s+1}$ with $\\mathrm{Re}(s)>-1$ is right-sided: $-e^{-t}u(t)$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-018",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "inverse-laplace",
+      "roc"
+    ],
+    "prompt": "$X(s)=\\dfrac{1}{s(s+1)}$ with ROC $\\mathrm{Re}(s)<-1$. Then $x(t)=$",
+    "options": [
+      "$(1-e^{-t})u(t)$",
+      "$(e^{-t}-1)u(-t)$",
+      "$-u(-t)-e^{-t}u(t)$",
+      "$(1-e^{-t})u(-t)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Both terms are left-sided: $\\frac1s\\to-u(-t)$ and $-\\frac1{s+1}\\to+e^{-t}u(-t)$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-019",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "inverse-laplace",
+      "roc"
+    ],
+    "prompt": "The inverse Laplace transform of $\\dfrac{1}{s+1}$ with ROC $\\mathrm{Re}(s)<-1$ is:",
+    "options": [
+      "$e^{-t}u(t)$",
+      "$e^{-t}u(-t)$",
+      "$-e^{-t}u(t)$",
+      "$-e^{-t}u(-t)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Left-sided ROC: $-e^{at}u(-t)$ with $a=-1$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-020",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "inverse-laplace",
+      "complete-the-square"
+    ],
+    "prompt": "Which technique is used for a quadratic denominator with complex roots such as $s^2+4s+13$?",
+    "options": [
+      "Long division only",
+      "Complete the square",
+      "Differentiating $X(s)$",
+      "Cover-up method with real poles"
+    ],
+    "correctIndex": 1,
+    "explanation": "$s^2+4s+13=(s+2)^2+9$, which matches the damped cosine/sine table entries.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-021",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "inverse-laplace",
+      "complete-the-square"
+    ],
+    "prompt": "$X(s)=\\dfrac{s+1}{s^2+4s+13}$, $\\mathrm{Re}(s)>-2$. Then $x(t)=$",
+    "options": [
+      "$e^{-2t}\\cos(3t)u(t)+\\tfrac13e^{-2t}\\sin(3t)u(t)$",
+      "$e^{-2t}\\cos(3t)u(t)-e^{-2t}\\sin(3t)u(t)$",
+      "$e^{-2t}\\cos(3t)u(t)-\\tfrac13e^{-2t}\\sin(3t)u(t)$",
+      "$e^{2t}\\cos(3t)u(t)-\\tfrac13e^{2t}\\sin(3t)u(t)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "The denominator is $(s+2)^2+3^2$ and $s+1=(s+2)-1$, giving the cosine term minus $\\frac13\\cdot\\frac{3}{(s+2)^2+9}$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-022",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "inverse-laplace",
+      "long-division"
+    ],
+    "prompt": "$X(s)=\\dfrac{s^2+6s+7}{s^2+3s+2}$, $\\mathrm{Re}(s)>-1$. Then $x(t)=$",
+    "options": [
+      "$\\delta(t)+(2e^{-t}-e^{-2t})u(t)$",
+      "$(2e^{-t}+e^{-2t})u(t)$",
+      "$\\delta(t)+(2e^{-t}+e^{-2t})u(t)$",
+      "$\\delta(t)+(e^{-t}+2e^{-2t})u(t)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Long division: $X=1+\\frac{3s+5}{(s+1)(s+2)}=1+\\frac{2}{s+1}+\\frac{1}{s+2}$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-023",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "inverse-laplace",
+      "long-division"
+    ],
+    "prompt": "In the previous example, the $\\delta(t)$ term in $x(t)$ comes from:",
+    "options": [
+      "The pole at $s=-1$",
+      "The pole at $s=-2$",
+      "The ROC $\\mathrm{Re}(s)>-1$",
+      "The constant $1$ obtained by long division"
+    ],
+    "correctIndex": 3,
+    "explanation": "A constant in $X(s)$ corresponds to an impulse; it appears because numerator and denominator have equal degree.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-024",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "laplace",
+      "properties"
+    ],
+    "prompt": "If $x(t)\\leftrightarrow X(s)$, then $t\\,x(t)\\leftrightarrow$",
+    "options": [
+      "$\\dfrac{dX(s)}{ds}$",
+      "$-\\dfrac{dX(s)}{ds}$",
+      "$sX(s)$",
+      "$\\dfrac{X(s)}{s}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Multiplication by $t$ corresponds to $-d/ds$ in the $s$-domain.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-025",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "inverse-laplace",
+      "properties"
+    ],
+    "prompt": "$x(t)=\\mathcal{L}^{-1}\\left\\{\\dfrac{s}{(s^2+4)^2}\\right\\}$, $\\mathrm{Re}(s)>0$, equals:",
+    "options": [
+      "$t\\sin(2t)u(t)$",
+      "$-\\tfrac14t\\sin(2t)u(t)$",
+      "$\\tfrac14t\\sin(2t)u(t)$",
+      "$\\tfrac14t\\cos(2t)u(t)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$-\\frac{d}{ds}\\frac{2}{s^2+4}=\\frac{4s}{(s^2+4)^2}\\leftrightarrow t\\sin(2t)u(t)$, so $\\frac{s}{(s^2+4)^2}\\leftrightarrow\\frac14 t\\sin(2t)u(t)$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-026",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "roc"
+    ],
+    "prompt": "For a right-sided signal, the ROC of $X(s)$ has the form:",
+    "options": [
+      "$\\mathrm{Re}(s)<\\sigma_{min}$ (to the left of all poles)",
+      "A strip between two poles only",
+      "The entire $s$-plane",
+      "$\\mathrm{Re}(s)>\\sigma_{max}$ (to the right of all poles)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Right-sided: the region to the right of the right-most pole.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-027",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "laplace",
+      "roc"
+    ],
+    "prompt": "For a left-sided signal, the ROC of $X(s)$ has the form:",
+    "options": [
+      "$\\mathrm{Re}(s)>\\sigma_{max}$",
+      "$\\mathrm{Re}(s)<\\sigma_{min}$ (to the left of all poles)",
+      "A strip between poles",
+      "The entire $s$-plane"
+    ],
+    "correctIndex": 1,
+    "explanation": "Left-sided: the region to the left of the left-most pole.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-028",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "system-function"
+    ],
+    "prompt": "The system function $H(s)$ of an LTI system is defined as:",
+    "options": [
+      "$Y(s)/X(s)$",
+      "$X(s)/Y(s)$",
+      "$X(s)Y(s)$",
+      "$Y(s)-X(s)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$H(s)=Y(s)/X(s)$, the Laplace transform of $h(t)$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-029",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "system-function",
+      "convolution"
+    ],
+    "prompt": "For an LTI system, $y(t)=x(t)*h(t)$ corresponds in the $s$-domain to:",
+    "options": [
+      "$Y(s)=X(s)+H(s)$",
+      "$Y(s)=X(s)/H(s)$",
+      "$Y(s)=X(s)*H(s)$",
+      "$Y(s)=X(s)H(s)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Convolution in time is multiplication in the $s$-domain.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-030",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "system-function",
+      "causality"
+    ],
+    "prompt": "A causal LTI system has an $H(s)$ whose ROC is:",
+    "options": [
+      "To the left of all system poles",
+      "A strip between two poles",
+      "To the right of all system poles",
+      "Always the entire $s$-plane"
+    ],
+    "correctIndex": 2,
+    "explanation": "Causal means $h(t)=0$ for $t<0$, i.e. right-sided, so the ROC is to the right of all poles.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-031",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "system-function",
+      "stability"
+    ],
+    "prompt": "A continuous-time LTI system is BIBO stable if and only if:",
+    "options": [
+      "All poles are on the $j\\omega$-axis",
+      "The ROC of $H(s)$ contains the $j\\omega$-axis",
+      "The ROC is $\\mathrm{Re}(s)>0$",
+      "$H(s)$ has no zeros"
+    ],
+    "correctIndex": 1,
+    "explanation": "BIBO stable $\\iff\\int|h|dt<\\infty\\iff$ the $j\\omega$-axis is in the ROC.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-032",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "system-function",
+      "stability",
+      "causality"
+    ],
+    "prompt": "If an LTI system is both causal and stable, then all poles of $H(s)$ must lie:",
+    "options": [
+      "In the right half of the $s$-plane",
+      "In the left half of the $s$-plane",
+      "On the $j\\omega$-axis",
+      "At the origin"
+    ],
+    "correctIndex": 1,
+    "explanation": "The ROC is $\\mathrm{Re}(s)>\\sigma_{max}$ and must include $j\\omega$, so $\\sigma_{max}<0$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-033",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "interconnection",
+      "cascade"
+    ],
+    "prompt": "Two LTI systems with $H_1(s)$ and $H_2(s)$ in cascade have an equivalent system function:",
+    "options": [
+      "$H_1(s)H_2(s)$",
+      "$H_1(s)+H_2(s)$",
+      "$H_1(s)-H_2(s)$",
+      "$H_1(s)/H_2(s)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cascade: $h=h_1*h_2\\leftrightarrow H_1H_2$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-034",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "interconnection",
+      "parallel"
+    ],
+    "prompt": "Two LTI systems in parallel (outputs added) have an equivalent system function:",
+    "options": [
+      "$H_1(s)H_2(s)$",
+      "$H_1(s)-H_2(s)$",
+      "$H_1(s)+H_2(s)$",
+      "$H_1(s)/H_2(s)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Parallel: $h=h_1+h_2\\leftrightarrow H_1+H_2$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-035",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "system-function",
+      "differential-equation"
+    ],
+    "prompt": "For $y'(t)+2y(t)=x(t)+x'(t)$ (zero initial conditions), $H(s)$ is:",
+    "options": [
+      "$\\dfrac{s+2}{s+1}$",
+      "$\\dfrac{s-1}{s+2}$",
+      "$\\dfrac{1}{s+2}$",
+      "$\\dfrac{s+1}{s+2}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$(s+2)Y=(1+s)X$, so $H=\\frac{s+1}{s+2}$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-036",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "system-function",
+      "impulse-response"
+    ],
+    "prompt": "For $H(s)=\\dfrac{s+1}{s+2}$ of a causal system, $h(t)=$",
+    "options": [
+      "$\\delta(t)+e^{-2t}u(t)$",
+      "$e^{-2t}u(t)$",
+      "$\\delta(t)-e^{-2t}u(t)$",
+      "$\\delta(t)-e^{2t}u(t)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\frac{s+1}{s+2}=1-\\frac{1}{s+2}$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-037",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "system-function",
+      "differential-equation"
+    ],
+    "prompt": "For $y''(t)+y'(t)-2y(t)=x(t)$, the system function $H(s)$ is:",
+    "options": [
+      "$\\dfrac{1}{(s+1)(s-2)}$",
+      "$\\dfrac{1}{s^2+s+2}$",
+      "$\\dfrac{1}{(s-1)(s+2)}$",
+      "$\\dfrac{s}{s^2+s-2}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$H=\\frac{1}{s^2+s-2}=\\frac{1}{(s-1)(s+2)}$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-038",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "system-function",
+      "stability"
+    ],
+    "prompt": "For $H(s)=\\dfrac{1}{(s-1)(s+2)}$, the ROC that makes the system stable is:",
+    "options": [
+      "$-2<\\mathrm{Re}(s)<1$",
+      "$\\mathrm{Re}(s)>1$",
+      "$\\mathrm{Re}(s)<-2$",
+      "$\\mathrm{Re}(s)>-2$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Only the strip between the poles contains the $j\\omega$-axis (stable but not causal).",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-039",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "system-function",
+      "impulse-response"
+    ],
+    "prompt": "For $H(s)=\\dfrac{1}{(s-1)(s+2)}$, the CAUSAL impulse response is:",
+    "options": [
+      "$\\tfrac13(e^{-2t}-e^{t})u(-t)$",
+      "$\\tfrac13(e^{-t}-e^{2t})u(t)$",
+      "$-\\tfrac13[e^{t}u(-t)+e^{-2t}u(t)]$",
+      "$\\tfrac13(e^{t}-e^{-2t})u(t)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "$H=\\frac{1/3}{s-1}-\\frac{1/3}{s+2}$ with ROC $\\mathrm{Re}(s)>1$, so $h=\\frac13(e^t-e^{-2t})u(t)$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-040",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "system-function",
+      "stability",
+      "causality"
+    ],
+    "prompt": "Can the system $H(s)=\\dfrac{1}{(s-1)(s+2)}$ be BOTH causal and stable?",
+    "options": [
+      "Yes, with ROC $\\mathrm{Re}(s)>-2$",
+      "No, because there is a pole at $s=1$ in the right half-plane",
+      "Yes, with ROC $\\mathrm{Re}(s)>1$",
+      "No, because it has two poles"
+    ],
+    "correctIndex": 1,
+    "explanation": "Causal needs $\\mathrm{Re}(s)>1$, which excludes the $j\\omega$-axis, so it cannot also be stable.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-041",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "system-output",
+      "convolution"
+    ],
+    "prompt": "An LTI system has $h(t)=e^{-2t}u(t)$ and input $x(t)=e^{-t}u(t)$. The output $y(t)$ is:",
+    "options": [
+      "$(e^{-t}+e^{-2t})u(t)$",
+      "$(e^{-t}-e^{-2t})u(t)$",
+      "$e^{-3t}u(t)$",
+      "$(e^{-2t}-e^{-t})u(t)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$Y=\\frac{1}{(s+1)(s+2)}=\\frac1{s+1}-\\frac1{s+2}$.",
+    "sourceFileId": "q-sig-7a"
+  },
+  {
+    "id": "sig-l07-042",
+    "subject": "Signals",
+    "lectureId": "l7",
+    "type": "mcq",
+    "difficulty": 3,
+    "tags": [
+      "system-output",
+      "roc"
+    ],
+    "prompt": "An LTI system has $h(t)=e^{-2t}u(t)$ and input $x(t)=e^{-t}u(-t)$. The output $y(t)$ is:",
+    "options": [
+      "$e^{-t}u(-t)+e^{-2t}u(t)$",
+      "$(e^{-t}-e^{-2t})u(t)$",
+      "$-e^{-t}u(-t)+e^{-2t}u(t)$",
+      "$e^{-t}u(-t)-e^{-2t}u(t)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$X=-\\frac1{s+1}$ ($\\mathrm{Re}(s)<-1$), so $Y=-\\frac1{(s+1)(s+2)}=-\\frac1{s+1}+\\frac1{s+2}$ on $-2<\\mathrm{Re}(s)<-1$, giving $e^{-t}u(-t)+e^{-2t}u(t)$.",
+    "sourceFileId": "q-sig-7a"
+  }
+]
