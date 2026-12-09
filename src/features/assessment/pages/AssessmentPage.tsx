@@ -37,6 +37,8 @@ const statusPill = (status?: string) => {
   return { text: 'Not Started', cls: 'bg-[#EEF3F5] text-[#6B8089]' };
 };
 
+const PASS_PERCENT = 60;
+
 export default function AssessmentPage() {
   const { activeSubject } = useSubject() as { activeSubject: Subject };
   const courseId = activeSubject === 'Signals' ? 'signals' : 'dsp';
@@ -96,8 +98,10 @@ export default function AssessmentPage() {
     if (highlight && highlightRef.current) highlightRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [highlight, groups.length]);
 
-  const attemptedExams = exams.filter((e) => (e.attempts ?? 0) > 0).length;
-  const passedExams = exams.filter((e) => e.status === 'passed').length;
+  // Counters are per lecture quiz (8 for DSP), not per Progress exam (4).
+  const totalQuizzes = quizzes?.length ?? 0;
+  const attemptedQuizzes = (quizzes ?? []).filter((q) => stats[q.id]).length;
+  const passedQuizzes = (quizzes ?? []).filter((q) => (stats[q.id]?.best ?? 0) >= PASS_PERCENT).length;
   const overall = progressData?.stats?.overallScore ?? '—';
 
   return (
@@ -121,8 +125,8 @@ export default function AssessmentPage() {
       {/* Summary */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {[
-          { label: 'Exams & quizzes passed', value: `${passedExams}/${exams.length || '—'}` },
-          { label: 'Started', value: `${attemptedExams}/${exams.length || '—'}` },
+          { label: `Quizzes passed (${PASS_PERCENT}%+)`, value: `${passedQuizzes}/${totalQuizzes || '—'}` },
+          { label: 'Started', value: `${attemptedQuizzes}/${totalQuizzes || '—'}` },
           { label: 'Average score', value: overall },
         ].map((item) => (
           <div key={item.label} className="rounded-[24px] border border-[#EAF0F2] bg-white p-5 shadow-[0_10px_30px_rgba(21,49,60,0.035)]">
