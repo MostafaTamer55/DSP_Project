@@ -8,4 +8,4 @@ export { default as AssessmentRunnerPage } from './pages/AssessmentRunnerPage';
 export { default as AssessmentPage } from './pages/AssessmentPage';
 export const ASSESSMENT_ENGINE_ENABLED = import.meta.env.VITE_ENABLE_ASSESSMENT_ENGINE === 'true';
 export { default as ExamResultsPage } from './pages/ExamResultsPage';
-export { reportResultToProgress, getProgressExamId, QUIZ_TO_PROGRESS_EXAM } from './progressAdapter';
+export { reportResultToProgress, getProgressExamId, getQuizzesForExam, QUIZ_TO_PROGRESS_EXAM } from './progressAdapter';

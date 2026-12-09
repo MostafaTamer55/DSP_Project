@@ -167,7 +167,7 @@ export default function AssessmentRunnerPage() {
     setSubmitting(true);
     try {
       const result = await assessmentService.submitAttempt(ready.attempt.id);
-      reportResultToProgress(result, activeSubject);
+      await reportResultToProgress(result, activeSubject);
       navigate(`/exams/${ready.quiz.id}/results?attempt=${result.attemptId}`, { replace: true });
     } catch (e) {
       submittedRef.current = false;
