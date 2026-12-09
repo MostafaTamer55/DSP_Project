@@ -111,8 +111,7 @@ export const stubAssessmentService: AssessmentService = {
     };
     results.set(attemptId, result);
     persist();
-    // TODO: report to progress: submitQuizRetake(result.quizId, Math.round(result.scorePercent), courseId)
-    //       (src/features/progress/services/progressService.js). Call it from the page layer, see docs.
+    // Progress is reported by the page layer via progressAdapter.reportResultToProgress.
     return result;
   },
   async getAttempt(attemptId) { return attempts.get(attemptId) ?? null; },
