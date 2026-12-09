@@ -27,6 +27,7 @@ import {
 export const QuizRetakePreparation = ({
   quizData,
   onBackToAssessments,
+  onStartRetake,
   onOpenSection,
 }) => {
   // Default values matching Image 2
@@ -279,6 +280,7 @@ export const QuizRetakePreparation = ({
             <div className="space-y-2">
               <button
                 type="button"
+                onClick={onStartRetake}
                 className="bg-[#CCEB74] hover:bg-[#bce64f] active:scale-[0.98] text-[#15313C] font-bold text-sm py-3 px-5 rounded-full w-full flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4 stroke-[2.25]" />

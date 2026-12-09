@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import ProgressSummary from '../components/ProgressSummary';
 import LecturesProgressBreakdown from '../components/LecturesProgressBreakdown';
 import SectionsProgressBreakdown from '../components/SectionsProgressBreakdown';
@@ -20,6 +20,7 @@ export const ProgressPage = () => {
   const { courseId } = useCourse();
   const { progressData } = useProgress(null, courseId);
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const tabParam = searchParams.get('tab') || searchParams.get('view');
 
   const [currentView, setCurrentView] = useState(() => {
@@ -79,9 +80,13 @@ export const ProgressPage = () => {
     setSearchParams({ view: 'quiz-retake' });
   };
 
+  // Quizzes are taken in the Assessment section; results come back here through the progress adapter.
   const handleBackToAssessments = () => {
-    setCurrentView('exams_breakdown');
-    setSearchParams({ view: 'exams' });
+    navigate('/assessment');
+  };
+
+  const handleStartRetake = () => {
+    navigate(selectedQuiz?.id ? `/assessment?exam=${selectedQuiz.id}` : '/assessment');
   };
 
   const handleOpenSection = (sectionId) => {
@@ -147,6 +152,7 @@ export const ProgressPage = () => {
         <QuizRetakePreparation
           quizData={selectedQuiz}
           onBackToAssessments={handleBackToAssessments}
+          onStartRetake={handleStartRetake}
           onOpenSection={handleOpenSection}
         />
       ) : (
