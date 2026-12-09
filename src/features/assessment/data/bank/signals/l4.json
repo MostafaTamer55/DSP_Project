@@ -626,5 +626,524 @@
     "correctIndex": 1,
     "explanation": "For $n\\ge2$, $h[n]=-2h[n-1]$, so $h[3]=-2\\cdot2=-4$.",
     "sourceFileId": "q-sig-4a"
+  },
+  {
+    "id": "sig-l04-031",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "lti",
+      "impulse-response"
+    ],
+    "prompt": "In a discrete-time LTI system, $h[n]$ gives enough information to find:",
+    "options": [
+      "Only the step response",
+      "The response to any input",
+      "Only the stability",
+      "Only the input"
+    ],
+    "correctIndex": 1,
+    "explanation": "$h[n]$ characterizes an LTI system completely: any output is $x*h$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-032",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "lti",
+      "proof"
+    ],
+    "prompt": "Which property gives $T[\\delta(n-k)]=h(n-k)$ in the proof?",
+    "options": [
+      "Linearity",
+      "Causality",
+      "Shift invariance",
+      "Stability"
+    ],
+    "correctIndex": 2,
+    "explanation": "A shifted impulse produces a shifted impulse response, which is shift invariance.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-033",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "lti",
+      "proof"
+    ],
+    "prompt": "Writing $y(n)=\\sum x(k)\\,T[\\delta(n-k)]$ uses which property?",
+    "options": [
+      "Linearity",
+      "Causality",
+      "Memorylessness",
+      "Shift invariance"
+    ],
+    "correctIndex": 0,
+    "explanation": "Linearity lets the output be a weighted sum of the responses to the individual impulses.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-034",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "proof"
+    ],
+    "prompt": "Letting $m=n-k$ in the convolution sum is a:",
+    "options": [
+      "Time scaling",
+      "Proof by induction",
+      "Change of variables",
+      "Amplitude scaling"
+    ],
+    "correctIndex": 2,
+    "explanation": "It turns $\\sum x(k)h(n-k)$ into $\\sum x(n-m)h(m)$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-035",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "definitions"
+    ],
+    "prompt": "The summation $\\sum x(k)\\,h(n-k)$ is also called the:",
+    "options": [
+      "Difference equation",
+      "Convolution sum",
+      "Impulse train",
+      "Step response"
+    ],
+    "correctIndex": 1,
+    "explanation": "$y(n)=x(n)*h(n)$ is the convolution sum.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-036",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "properties"
+    ],
+    "prompt": "Which equation shows the associative property?",
+    "options": [
+      "$x*(y*z)=(x*y)*z$",
+      "$x*y=y*x$",
+      "$x*(y+z)=x*y+x*z$",
+      "$x*\\delta=x$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Associativity: the grouping of the convolutions does not matter.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-037",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "convolution",
+      "impulse"
+    ],
+    "prompt": "$x(n)*\\delta(n-3)$ equals:",
+    "options": [
+      "$x(n+3)$",
+      "$x(3)$",
+      "$x(n-3)$",
+      "$\\delta(n-3)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Convolving with a delayed unit sample delays $x(n)$ by 3.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-038",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "cascade",
+      "interconnection"
+    ],
+    "prompt": "A cascade has $h_1(n)=\\delta(n)$ and $h_2(n)=u(n)$. The overall $h(n)$ is:",
+    "options": [
+      "$\\delta(n)$",
+      "$u(n)$",
+      "$n\\,u(n)$",
+      "$0$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$h=h_1*h_2=\\delta(n)*u(n)=u(n)$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-039",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "parallel",
+      "interconnection"
+    ],
+    "prompt": "A parallel connection has $h_1(n)=\\delta(n)$ and $h_2(n)=\\delta(n-1)$. $h(n)$ is:",
+    "options": [
+      "$\\delta(n)*\\delta(n-1)$",
+      "$\\delta(n-1)$",
+      "$\\delta(n)+\\delta(n-1)$",
+      "$2\\delta(n-1)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Parallel: $h=h_1+h_2$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-040",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "bibo",
+      "definitions"
+    ],
+    "prompt": "A sequence $x(n)$ is bounded if:",
+    "options": [
+      "$x(n)=0$ for $n<0$",
+      "There is a finite $M$ with $|x(n)|<M$ for all $n$",
+      "$\\sum x(n)=0$",
+      "$x(n)$ is periodic"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bounded means the magnitude never exceeds some finite $M$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-041",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "bibo",
+      "definitions"
+    ],
+    "prompt": "A system is BIBO stable if every bounded input produces:",
+    "options": [
+      "A zero output",
+      "A causal output",
+      "An impulse",
+      "A bounded output"
+    ],
+    "correctIndex": 3,
+    "explanation": "BIBO = bounded input, bounded output.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-042",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "bibo",
+      "stability"
+    ],
+    "prompt": "In Theorem 2, the quantity $S$ is defined as:",
+    "options": [
+      "$\\sum h(k)$",
+      "$\\sum|h(k)|$",
+      "$\\sum h(k)^2$",
+      "$\\sum x(k)h(k)$"
+    ],
+    "correctIndex": 1,
+    "explanation": "$S=\\sum_k|h(k)|$; the system is stable if and only if $S$ is finite.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-043",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "bibo",
+      "proof"
+    ],
+    "prompt": "The proof of Theorem 2 uses that the magnitude of a sum is:",
+    "options": [
+      "Equal to the product of the magnitudes",
+      "Greater than the sum of the magnitudes",
+      "Always zero",
+      "Less than or equal to the sum of the magnitudes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Triangle inequality: $|\\sum a|\\le\\sum|a|$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-044",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 2,
+    "tags": [
+      "bibo",
+      "proof"
+    ],
+    "prompt": "For a bounded input $|x(n)|<M$, the proof shows $|y(n)|$ is less than:",
+    "options": [
+      "$M\\cdot S$",
+      "$M+S$",
+      "$S/M$",
+      "$M-S$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$|y(n)|<M\\sum|h(k)|=MS$, which is finite when $S$ is finite.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-045",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "bibo",
+      "stability"
+    ],
+    "prompt": "If $S=\\infty$, then:",
+    "options": [
+      "The system is stable",
+      "The system is memoryless",
+      "Some bounded input gives an unbounded output",
+      "$h(n)=0$"
+    ],
+    "correctIndex": 2,
+    "explanation": "The system is not BIBO stable.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-046",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "bibo",
+      "stability"
+    ],
+    "prompt": "For $h(n)=\\delta(n)+\\delta(n-1)+\\delta(n-2)$, $S$ equals:",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "correctIndex": 3,
+    "explanation": "$S=|1|+|1|+|1|=3$, which is finite, so the system is stable.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-047",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality"
+    ],
+    "prompt": "A system is causal if the output at $n=n_0$ depends only on the input for:",
+    "options": [
+      "$n\\le n_0$",
+      "$n>n_0$",
+      "$n=0$ only",
+      "All $n$"
+    ],
+    "correctIndex": 0,
+    "explanation": "A causal system does not use future inputs.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-048",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality"
+    ],
+    "prompt": "A discrete-time sequence is called causal if it is zero for:",
+    "options": [
+      "$n>0$",
+      "$n\\ge0$",
+      "$n=0$",
+      "$n<0$"
+    ],
+    "correctIndex": 3,
+    "explanation": "A causal sequence is zero for $n<0$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-049",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "causality"
+    ],
+    "prompt": "Which impulse response gives a causal system?",
+    "options": [
+      "$\\delta(n+2)$",
+      "$\\delta(n+1)$",
+      "$\\delta(n-2)$",
+      "$u(n+3)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$\\delta(n-2)$ is zero for $n<0$; the others are nonzero for some $n<0$.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-050",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "difference-equation"
+    ],
+    "prompt": "In $\\sum a_ky(n-k)=\\sum b_rx(n-r)$, the coefficient $a_0$ must be:",
+    "options": [
+      "Zero",
+      "Nonzero",
+      "Equal to 1 only",
+      "Negative"
+    ],
+    "correctIndex": 1,
+    "explanation": "$a_0\\ne0$ so that $y(n)$ can be solved for.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-051",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "difference-equation"
+    ],
+    "prompt": "In the causal form, the terms $y(n-k)$ with $k=1\\ldots N$ are:",
+    "options": [
+      "Future outputs",
+      "Future inputs",
+      "Past inputs",
+      "Past outputs"
+    ],
+    "correctIndex": 3,
+    "explanation": "$y(n)$ is computed from past outputs and the present and past inputs.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-052",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "iir",
+      "fir"
+    ],
+    "prompt": "An IIR system has an impulse response that is:",
+    "options": [
+      "Zero for $n<0$",
+      "Of finite duration",
+      "Always negative",
+      "Of infinite duration"
+    ],
+    "correctIndex": 3,
+    "explanation": "IIR means infinite impulse response.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-053",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "iir",
+      "fir"
+    ],
+    "prompt": "An FIR system has an impulse response that is:",
+    "options": [
+      "Of finite duration",
+      "Nonzero for infinitely many samples",
+      "Always unbounded",
+      "Non-causal"
+    ],
+    "correctIndex": 0,
+    "explanation": "FIR means finite impulse response.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-054",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "fir",
+      "difference-equation"
+    ],
+    "prompt": "The system $y(n)=x(n)+x(n-1)$ is:",
+    "options": [
+      "IIR",
+      "Unstable",
+      "Non-causal",
+      "FIR"
+    ],
+    "correctIndex": 3,
+    "explanation": "There are no $y(n-k)$ terms and $h(n)=\\delta(n)+\\delta(n-1)$ is finite, so it is FIR.",
+    "sourceFileId": "q-sig-4b"
+  },
+  {
+    "id": "sig-l04-055",
+    "subject": "Signals",
+    "lectureId": "l4",
+    "type": "mcq",
+    "difficulty": 1,
+    "tags": [
+      "impulse-response"
+    ],
+    "prompt": "To find $h(n)$ of a system, apply the input:",
+    "options": [
+      "$\\delta(n)$",
+      "$u(n)$",
+      "$x(n)=1$",
+      "$n\\,u(n)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$h(n)=y(n)$ when $x(n)=\\delta(n)$.",
+    "sourceFileId": "q-sig-4b"
   }
 ]
