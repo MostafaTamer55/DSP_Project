@@ -281,48 +281,6 @@ export const pastExamsByCourse = {
       "name": "DSP MTE 2021",
       "meta": "Midterm Exam \u00b7 MTE \u00b7 2021"
     },
-    {
-      "id": "p-dsp-schaum",
-      "driveId": "1C9BzZ5EEkpGwWwNGrPyM6iF7eza088Lb",
-      "name": "Schaum's Outline of Digital Signal Processing (Monson Hayes)",
-      "meta": "Reference & Solved Problems \u00b7 440 Pages",
-      "pages": 440
-    },
-    {
-      "id": "p-dsp-proakis",
-      "driveId": "1jlbwSmcioQVE0f6A5wvQyLG1VVgLio-Y",
-      "name": "DSP Principles, Algorithms & Applications (Proakis & Manolakis)",
-      "meta": "Official Course Textbook \u00b7 1048 Pages",
-      "pages": 1048
-    },
-    {
-      "id": "p-dsp-final-2024",
-      "driveId": "1cwLBCb4J9YmYwGdfPKKp2yijBO_EDt90",
-      "name": "DSP Final Assessment & Solved Comprehensive Exam",
-      "meta": "Final Exam \u00b7 2024",
-      "pages": 8
-    },
-    {
-      "id": "p-dsp-midterm-2024",
-      "driveId": "1IhsRA2Tr6i0Rkh_PhNGAaf5rpTEgRDeH",
-      "name": "DSP Midterm Assessment (Ch 1 - Ch 3)",
-      "meta": "Midterm Exam \u00b7 2024",
-      "pages": 5
-    },
-    {
-      "id": "p-dsp-ztrans-review",
-      "driveId": "1ahQ0vToSE_dnjj_VPlLuYh1DYrcgYsLx",
-      "name": "Z-Transform & Transfer Functions Solved Review Exam",
-      "meta": "Comprehensive Review \u00b7 2023",
-      "pages": 6
-    },
-    {
-      "id": "p-dsp-fft-dft-review",
-      "driveId": "1ngr6UMzMMl5eRbSCGJY0CRdeUyfJHQDS",
-      "name": "DFT & FFT Practical Exam Review",
-      "meta": "Practical Exam \u00b7 2023",
-      "pages": 4
-    }
   ],
   "signals": [
     {
