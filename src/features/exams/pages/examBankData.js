@@ -216,6 +216,72 @@ export const lecturesByCourse = {
 export const pastExamsByCourse = {
   "dsp": [
     {
+      "id": "p-dsp-ece-2026",
+      "driveId": "1bID3V9QzL3xeBN_eaL6oWwtScCqk5iR8",
+      "name": "DSP ECE 2026",
+      "meta": "Final Exam \u00b7 ECE \u00b7 2026"
+    },
+    {
+      "id": "p-dsp-ece-2025",
+      "driveId": "1VT3HYiuNoBYGXFtsB_TFn680aCtpGunK",
+      "name": "DSP ECE 2025",
+      "meta": "Final Exam \u00b7 ECE \u00b7 2025"
+    },
+    {
+      "id": "p-dsp-ece-2024",
+      "driveId": "1RQOt8RRMDs5ZjD1imZyqXgzqMACLbZct",
+      "name": "DSP ECE 2024",
+      "meta": "Final Exam \u00b7 ECE \u00b7 2024"
+    },
+    {
+      "id": "p-dsp-ece-2023",
+      "driveId": "1OQHCqE8cjqzZ4UOpkn7yq9qJ7vfSdl_7",
+      "name": "DSP ECE 2023",
+      "meta": "Final Exam \u00b7 ECE \u00b7 2023"
+    },
+    {
+      "id": "p-dsp-ece-2021",
+      "driveId": "1CRE03CteupYzvFacuHDTXttTvEH7ezXb",
+      "name": "DSP ECE 2021",
+      "meta": "Final Exam \u00b7 ECE \u00b7 2021"
+    },
+    {
+      "id": "p-dsp-aie-2023",
+      "driveId": "1ZMIFaIxxiea59eKbWKf_o55VYov592S3",
+      "name": "DSP AIE 2023",
+      "meta": "Final Exam \u00b7 AIE \u00b7 2023"
+    },
+    {
+      "id": "p-dsp-mte-2025",
+      "driveId": "1ukTwDWrdhF4yeCcuQI_wNgUnVw9IG-xd",
+      "name": "DSP MTE 2025",
+      "meta": "Midterm Exam \u00b7 MTE \u00b7 2025"
+    },
+    {
+      "id": "p-dsp-mte-2024",
+      "driveId": "14QI55uqDJISHJApYNxnC3_UJioYN1Uvl",
+      "name": "DSP MTE 2024",
+      "meta": "Midterm Exam \u00b7 MTE \u00b7 2024"
+    },
+    {
+      "id": "p-dsp-mte-2023",
+      "driveId": "1esctBf2vNS89WCxo9oxyUg0mUj5sfCgj",
+      "name": "DSP MTE 2023",
+      "meta": "Midterm Exam \u00b7 MTE \u00b7 2023"
+    },
+    {
+      "id": "p-dsp-mte-2022",
+      "driveId": "1p2XtApyWKHI9fMdXF1TOZwdrPeiNWMg4",
+      "name": "DSP MTE 2022",
+      "meta": "Midterm Exam \u00b7 MTE \u00b7 2022"
+    },
+    {
+      "id": "p-dsp-mte-2021",
+      "driveId": "1kTefEybtrp4IwlYVH-qkdX-2m_c0tIYC",
+      "name": "DSP MTE 2021",
+      "meta": "Midterm Exam \u00b7 MTE \u00b7 2021"
+    },
+    {
       "id": "p-dsp-schaum",
       "driveId": "1C9BzZ5EEkpGwWwNGrPyM6iF7eza088Lb",
       "name": "Schaum's Outline of Digital Signal Processing (Monson Hayes)",
